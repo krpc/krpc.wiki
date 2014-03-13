@@ -13,6 +13,10 @@ The name of the service is set to the name of the class.
 Alternatively a different name can be specified using the `Name` parameter of
 the attribute.
 
+Multiple services with the same name can be decalred, as long the classes,
+procedures and methods they contain have unique names.
+The services will be merged to appear as a single service on the server.
+
 The type to which this attribute is applied must satisfy the following criteria:
 
  * The type must be a class.
