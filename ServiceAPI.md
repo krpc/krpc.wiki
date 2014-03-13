@@ -30,7 +30,7 @@ The type to which this attribute is applied must satisfy the following criteria:
 
 ### Examples
 
-```
+```cs
 [KRPCService]
 public static class EVA {
   ...
@@ -40,7 +40,7 @@ public static class EVA {
 The following achieves the same as above, but allows you to use a different C#
 class name to the service name.
 
-```
+```cs
 [KRPCService (Name = "EVA")]
 public static class EVAService {
   ...
@@ -63,7 +63,7 @@ The method to which this attribute is applied must satisfy the following criteri
 The following defines an `EVA.PlantFlag` procedure that takes two parameters and
 returns a `Flag` object.
 
-```
+```cs
 [KRPCService]
 public static class EVA {
   [KRPCProcedure]
@@ -98,7 +98,7 @@ The class to which this attribute is applied must satisfy the following criteria
 
 ### Examples
 
-```
+```cs
 [KRPCService]
 public static class Service {
   [KRPCClass]
@@ -111,7 +111,7 @@ public static class Service {
 The following achieves the same as above, but doesn't require the Flag class to
 be declared as a nested class.
 
-```
+```cs
 [KRPCClass (Service = "EVA")]
 public class Flag {
   ...
@@ -132,7 +132,7 @@ The method to which this attribute is applied must satisfy the following criteri
 
 ### Examples
 
-```
+```cs
 [KRPCClass (Service = "EVA")]
 public class Flag {
   [KRPCMethod]
@@ -164,7 +164,7 @@ In this case, the property must satisfy the following criteria:
 ### Examples
 
 A static property in a service:
-```
+```cs
 [KRPCService]
 public static class EVA {
   [KRPCProperty]
@@ -176,7 +176,7 @@ public static class EVA {
 ```
 
 A non-static property in a class:
-```
+```cs
 [KRPCClass (Service = "EVA")]
 public class Flag {
   [KRPCProperty]
@@ -211,7 +211,7 @@ The following types are serializable:
 The following combines all the previous examples into a single example that
 demonstrates the use of all the kRPC attributes.
 
-```
+```cs
 [KRPCService]
 public static class EVA {
   [KRPCProcedure]
