@@ -17,7 +17,7 @@ The type to which this attribute is applied must satisfy the following criteria:
 
  * The type must be a class.
  * The class must be `public static`.
- * The name of the class (or the `Name` parameter) must be a valid (kRPC identifier)[#identifiers].
+ * The name of the class (or the `Name` parameter) must be a valid [kRPC identifier](#identifiers).
  * The class must not be nested within another class that has the `KRPCService`.
    attribute, i.e. services cannot be nested.
 
@@ -37,9 +37,9 @@ This attribute is applied to static methods, to expose them as procedures.
 The method to which this attribute is applied must satisfy the following criteria:
 
  * The method must be `public static`.
- * The name of the method must be a valid (kRPC identifier)[#identifiers].
- * The method must be declared inside a class that is a (kRPC service)[#krpcservice].
- * The parameter types and (optional) return type must be (types that can be serialized)[#serializable-types].
+ * The name of the method must be a valid [kRPC identifier](#identifiers).
+ * The method must be declared inside a class that is a [kRPC service](#krpcservice).
+ * The parameter types and (optional) return type must be [types that can be serialized](#serializable-types).
 
 ### Examples
 
@@ -71,7 +71,7 @@ parameter set to the name of the service that it's in.
 The class to which this attribute is applied must satisfy the following criteria:
 
  * The class must be `public` and not `static`.
- * The name of the class must be a valid (kRPC identifier)[#identifiers].
+ * The name of the class must be a valid [kRPC identifier](#identifiers).
  * The class must either be declared inside a class that is a kRPC service, or
    have it's `Service` parameter set to the name of a service.
 
@@ -86,14 +86,14 @@ public class Flag {
 
 ## KRPCMethod
 
-This attribute is applied to non-static methods inside a (kRPC class)[#krpcclass].
+This attribute is applied to non-static methods inside a [kRPC class](#krpcclass).
 This allows a client to call methods on an instance of a class.
 
 The method to which this attribute is applied must satisfy the following criteria:
 
  * The method must be `public` and not `static`.
- * The name of the method must be a valid (kRPC identifier)[#identifiers].
- * The method must be declared in a (kRPC class)[#krpcclass].
+ * The name of the method must be a valid [kRPC identifier](#identifiers).
+ * The method must be declared in a [kRPC class](#krpcclass).
 
 ### Examples
 
@@ -111,19 +111,19 @@ public class Flag {
 ## KRPCProperty
 
 This attribute is applied to properties.
-This includes static properties in a (kRPC service)[#krpcservice], and
-non-static properties inside a (kRPC class)[#krpcclass]
+This includes static properties in a [kRPC service](#krpcservice), and
+non-static properties inside a [kRPC class](#krpcclass)
 
-When this attribute is applied to a method declared in a (kRPC service)[#krpcservice], it must satisfy the following criteria:
+When this attribute is applied to a method declared in a [kRPC service](#krpcservice), it must satisfy the following criteria:
 
  * Must be `public static` and have a least one publically accessible getter or setter.
- * The name of the property must be a valid (kRPC identifier)[#identifiers].
- * Must be declared inside a (kRPC service)[#krpcservice]
+ * The name of the property must be a valid [kRPC identifier](#identifiers).
+ * Must be declared inside a [kRPC service](#krpcservice)
 
-When this attribute is applied to a method declared in a (kRPC class)[#krpcclass], it must satisfy the following criteria:
+When this attribute is applied to a method declared in a [kRPC class](#krpcclass), it must satisfy the following criteria:
  * Must be `public` and not `static`, and have a least one publically accessible getter or setter.
- * The name of the property must be a valid (kRPC identifier)[#identifiers].
- * Must be declared inside a (kRPC class)[#krpcclass]
+ * The name of the property must be a valid [kRPC identifier](#identifiers).
+ * Must be declared inside a [kRPC class](#krpcclass)
 
 ### Examples
 
