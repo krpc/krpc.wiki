@@ -59,15 +59,15 @@ managing resources.
 
  * OrbitalFlight
 
-   A `Flight` object used to get flight telemetry, in the orbital reference frame.
+   A [Flight](#flight-objects) object used to get flight telemetry, in the orbital reference frame.
 
  * SurfaceFlight
 
-   A `Flight` object used to get flight telemetry, in the surface reference frame.
+   A [Flight](#flight-objects) object used to get flight telemetry, in the surface reference frame.
 
  * TargetFlight
 
-   A `Flight` object used to get flight telemetry, relative to the current target vessel.
+   A [Flight](#flight-objects) object used to get flight telemetry, relative to the current target vessel.
 
  * Target
 
@@ -75,21 +75,21 @@ managing resources.
 
  * Orbit
 
-   An `Orbit` object used to get orbital data. This data is in world coordinates, independent of reference frame.
+   An [Orbit](#orbit-objects) object used to get orbital data. This data is in world coordinates, independent of reference frame.
 
  * Control
 
-   A `Control` object used to manipulate the control inputs, such as
+   A [Control](#control-objects) object used to manipulate the control inputs, such as
    pitch/yaw/roll control and RCS for the vessel.
 
  * Resources
 
-   A `Resources` object, used to get information about resources on the vessel,
+   A `[Resources](#resources-objects) object, used to get information about resources on the vessel,
    and manage them. For example moving resources between parts.
 
  * Parts
 
-   A `Parts` object, used to get information about individual parts on a vessel.
+   A [Parts](#parts-objects) object, used to get information about individual parts on a vessel.
 
 ## Flight Objects
 
