@@ -346,8 +346,6 @@ TODO
 
 ## Body Objects
 
-TODO
-
 Represents a celestial body. Used to get things like the equatorial radius or
 mass of bodies in the Kerbol system.
 
@@ -358,4 +356,4 @@ TODO
 Represents a manoever node.
 Created using a Control object.
 
-TODOWelcome to the krpc wiki!
+TODO
