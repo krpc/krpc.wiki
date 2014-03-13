@@ -82,7 +82,7 @@ managing resources.
 
  * Resources
 
-   A `[Resources](#resources-objects) object, used to get information about resources on the vessel,
+   A [Resources](#resources-objects) object, used to get information about resources on the vessel,
    and manage them. For example moving resources between parts.
 
  * Parts
