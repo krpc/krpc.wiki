@@ -18,8 +18,6 @@ The `conn` object can then be used to run procedures.
 For example, the following prints the altitude of the active vessel:
 
 ```python
-import krpc
-conn = krpc.connect(name='My awesome script')
 vessel = conn.SpaceCenter.ActiveVessel
 print vessel.OrbitalFlight.Altitude
 ```
