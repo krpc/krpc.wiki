@@ -24,7 +24,7 @@ print vessel.OrbitalFlight.Altitude
 
 # SpaceCenter Service
 
-The SpaceCenter service provides a set properties and classes for interacting
+The SpaceCenter service provides a set properties, procedures and classes for interacting
 with stock objects in the game.
 This includes controlling the active vessel, getting orbital and flight data for
 a vessel, managing a vessels resources, basic autopiloting utilities, and
