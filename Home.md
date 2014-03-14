@@ -22,7 +22,8 @@ vessel = conn.SpaceCenter.ActiveVessel
 print vessel.OrbitalFlight.Altitude
 ```
 
-A more detailed example script [can be found here](/djungelorm/krpc/blob/master/python/example.py)
+A more detailed example script [can be found here](/djungelorm/krpc/blob/master/python/example.py).
+API documentation for the SpaceCenter service, that provides access to flight data and basic autopiloting [can be found here](SpaceCenter-Service).
 
 ### Writing 3rd Party Plugins
 
