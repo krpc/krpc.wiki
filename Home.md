@@ -7,10 +7,9 @@ The server is a plugin that runs inside KSP. The core functionality is provided 
 
 The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC includes a Python client library (python/krpc.py), that provides all the functionality needed to write a Python script to execute Remote Procedure Calls. See python/example.py for an example script.
 
-### Writing a Client Script
+### Writing a Python Client Script
 
-For example, in python:
-
+To connect to a server do the following:
 ```python
 import krpc
 conn = krpc.connect(name='My awesome script')
@@ -18,8 +17,9 @@ conn = krpc.connect(name='My awesome script')
 
 The `conn` object can then be used to run procedures.
 For example, the following prints the altitude of the active vessel:
-
 ```python
 vessel = conn.SpaceCenter.ActiveVessel
 print vessel.OrbitalFlight.Altitude
 ```
+
+A more detailed example script [can be found here](/djungelorm/krpc/blob/master/python/example.py)
