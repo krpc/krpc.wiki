@@ -1,4 +1,4 @@
-The mechanism by which C# code can add functionality to the server is called the _Services API_.
+The mechanism by which C# code can add functionality to the server is called the _Service API_.
 It consists of a collection of C# attributes (in namespace `KRPC.Service.Attributes`)
 that are applied to C# classes, methods and properties to add them to the server.
 
