@@ -1,5 +1,3 @@
-# Services API
-
 The mechanism by which C# code can add functionality to the server is called the _Services API_.
 It consists of a collection of C# attributes (in namespace `KRPC.Service.Attributes`)
 that are applied to C# classes, methods and properties to add them to the server.
@@ -7,7 +5,7 @@ that are applied to C# classes, methods and properties to add them to the server
 When the kRPC server starts, it scans all loaded assemblies looking for classes,
 methods and properties with these attributes, and adds them to the server.
 
-## KRPCService
+### KRPCService
 
 This attribute is applied to a static class, to indicate that all methods,
 properties and classes declared within are part of the given service.
@@ -28,7 +26,7 @@ The type to which this attribute is applied must satisfy the following criteria:
  * The class must not be nested within another class that has the `KRPCService`
    attribute, i.e. services cannot be nested.
 
-### Examples
+#### Examples
 
 ```cs
 [KRPCService]
@@ -47,7 +45,7 @@ public static class EVAService {
 }
 ```
 
-## KRPCProcedure
+### KRPCProcedure
 
 This attribute is applied to static methods, to add them to the server as procedures.
 
@@ -58,7 +56,7 @@ The method to which this attribute is applied must satisfy the following criteri
  * The method must be declared inside a class that is a [kRPC service](#krpcservice).
  * The parameter types and return type must be [types that can be serialized](#serializable-types).
 
-### Examples
+#### Examples
 
 The following defines an `EVA.PlantFlag` procedure that takes two parameters and
 returns a `Flag` object.
@@ -74,7 +72,7 @@ public static class EVA {
 }
 ```
 
-## KRPCClass
+### KRPCClass
 
 This attribute is applied to non-static classes.
 It adds registers the class with the server, so that references to instances of
@@ -96,7 +94,7 @@ The class to which this attribute is applied must satisfy the following criteria
  * The class must either be declared inside a class that is a [kRPC service](#krpcservice),
    or have it's `Service` parameter set to the name of the service it is part of.
 
-### Examples
+#### Examples
 
 ```cs
 [KRPCService]
@@ -118,7 +116,7 @@ public class Flag {
 }
 ```
 
-## KRPCMethod
+### KRPCMethod
 
 This attribute is applied to non-static methods inside a [kRPC class](#krpcclass).
 This allows a client to call methods on an instance of a class.
@@ -130,7 +128,7 @@ The method to which this attribute is applied must satisfy the following criteri
  * The method must be declared in a [kRPC class](#krpcclass).
  * The parameter types and return type must be [types that can be serialized](#serializable-types).
 
-### Examples
+#### Examples
 
 ```cs
 [KRPCClass (Service = "EVA")]
@@ -143,7 +141,7 @@ public class Flag {
 }
 ```
 
-## KRPCProperty
+### KRPCProperty
 
 This attribute is applied to properties, and comes in two flavours.
 
@@ -161,7 +159,7 @@ In this case, the property must satisfy the following criteria:
  * The name of the property must be a valid [kRPC identifier](#identifiers).
  * Must be declared inside a [kRPC class](#krpcclass).
 
-### Examples
+#### Examples
 
 A static property in a service:
 ```cs
@@ -187,7 +185,7 @@ public class Flag {
 }
 ```
 
-## Identifiers
+### Identifiers
 
 Everything exposed through the server must have a name that matches the
 following.
@@ -196,7 +194,7 @@ This includes names of services, names of procedures, etc.
 An identifier must start with a letter of the alphabet or number, and this can
 be followed by any number of letters, numbers or underscores.
 
-## Serializable Types
+### Serializable Types
 
 A type can only be used as a parameter or return type if the server knows how to serialize it.
 The following types are serializable:
@@ -206,7 +204,7 @@ The following types are serializable:
  * Any [kRPC class](#krpcclass)
  * Return types can be `void`
 
-## Example
+### Example
 
 The following combines all the previous examples into a single example that
 demonstrates the use of all the kRPC attributes.
