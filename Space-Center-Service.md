@@ -1,12 +1,10 @@
-# SpaceCenter Service
-
 The SpaceCenter service provides a set properties, procedures and classes for interacting
 with stock objects in the game.
 This includes controlling the active vessel, getting orbital and flight data for
 a vessel, managing a vessels resources, basic autopiloting utilities, and
 editing maneover nodes.
 
-## Properties
+### Properties
 
  * ActiveVessel
 
@@ -17,19 +15,19 @@ editing maneover nodes.
 
    The current universal time in seconds.
 
-## Procedures
+### Procedures
 
  * WarpTo (uint64 UT)
 
    Warp to the given universal time in seconds.
 
-## Vessel Objects
+### Vessel Objects
 
 Vessel objects encapsulate everything to do with a vessel.
 This includes getting orbital and flight data, manipulating control inputs and
 managing resources.
 
-### Properties
+#### Properties
 
  * OrbitalFlight
 
@@ -65,7 +63,7 @@ managing resources.
 
    A [Parts](#parts-objects) object, used to get information about individual parts on a vessel.
 
-## Flight Objects
+### Flight Objects
 
 These objects are used to query flight telemetry for a vessel such as altitude, heading and velocity.
 Flight telemetry has a _reference frame_.
@@ -75,7 +73,7 @@ surface of the body you are orbiting.
 This takes into account, for example, the rotation of the body.
 In the orbital reference frame, velocities are in _world coordinates_, relative to the Kerbol system.
 
-### Properties
+#### Properties
 
  * Altitude
 
@@ -145,28 +143,28 @@ In the orbital reference frame, velocities are in _world coordinates_, relative 
 
    Roll angle of the vessel in degrees, relative to the horizon.
 
-### Examples
+#### Examples
 
-#### Getting the orbital speed of a vessel
+##### Getting the orbital speed of a vessel
 ```
 ksp = krpc.connect()
 vessel = ksp.SpaceCenter.ActiveVessel
 orbital_speed = vessel.OrbitalFlight.Speed
 ```
 
-#### Getting the vertical speed of a vessel relative to the surface
+##### Getting the vertical speed of a vessel relative to the surface
 ```
 ksp = krpc.connect()
 vessel = ksp.SpaceCenter.ActiveVessel
 surface_speed = vessel.SurfaceFlight.VerticalSpeed
 ```
 
-## Orbit Objects
+### Orbit Objects
 
 These objects encapsulate all of the information that describes the orbit of
 some object, such as a vessel or a celestial body.
 
-### Properties
+#### Properties
 
  * Body
 
@@ -242,9 +240,9 @@ some object, such as a vessel or a celestial body.
 
    Opposite of Radial
 
-## Control Objects
+### Control Objects
 
-### Properties
+#### Properties
 
  * SAS
 
@@ -294,7 +292,7 @@ some object, such as a vessel or a celestial body.
 
    A value between -1 and 1 controlling yaw movement. Equivalent to the a,d keys.
 
-### Methods
+#### Methods
 
  * ActivateNextStage ()
 
@@ -312,22 +310,22 @@ some object, such as a vessel or a celestial body.
 
    Create a manoever node at the given univeral time, and return a Node object.
 
-## Resources Objects
+### Resources Objects
 
 TODO
 
-## Parts Objects
+### Parts Objects
 
 TODO
 
-## Body Objects
+### Body Objects
 
 Represents a celestial body. Used to get things like the equatorial radius or
 mass of bodies in the Kerbol system.
 
 TODO
 
-## Node Objects
+### Node Objects
 
 Represents a manoever node.
 Created using a Control object.
