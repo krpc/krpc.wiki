@@ -55,6 +55,7 @@ The method to which this attribute is applied must satisfy the following criteri
  * The name of the method must be a valid [kRPC identifier](#identifiers).
  * The method must be declared inside a class that is a [kRPC service](#krpcservice).
  * The parameter types and return type must be [types that can be serialized](#serializable-types).
+ * Parameters can have default arguments.
 
 #### Examples
 
@@ -127,6 +128,7 @@ The method to which this attribute is applied must satisfy the following criteri
  * The name of the method must be a valid [kRPC identifier](#identifiers).
  * The method must be declared in a [kRPC class](#krpcclass).
  * The parameter types and return type must be [types that can be serialized](#serializable-types).
+ * Parameters can have default arguments.
 
 #### Examples
 
