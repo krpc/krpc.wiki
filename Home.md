@@ -23,3 +23,7 @@ print vessel.OrbitalFlight.Altitude
 ```
 
 A more detailed example script [can be found here](/djungelorm/krpc/blob/master/python/example.py)
+
+### Writing 3rd Party Plugins
+
+[See here for details](Service-API) on how to add functionailty to kRPC using the Service API.
