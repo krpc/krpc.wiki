@@ -189,12 +189,9 @@ public class Flag {
 
 ### Identifiers
 
-Everything exposed through the server must have a name that matches the
-following.
-This includes names of services, names of procedures, etc.
+An identifier must only contain letters from the English alphabet, numbers and underscores. An identifier must not start with an underscore.
 
-An identifier must start with a letter of the alphabet or number, and this can
-be followed by any number of letters, numbers or underscores.
+Identifiers should follow [CamelCase](http://en.wikipedia.org/wiki/CamelCase) capitalization conventions. Although underscores are permitted, they should be avoided. Their purpose is to perform internal name mangling.
 
 ### Serializable Types
 
