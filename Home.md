@@ -5,7 +5,7 @@ It consists of two components: a server and a client. The server provides 'Proce
 
 The server is a plugin that runs inside KSP. The core functionality is provided by kRPC.dll. This includes the in-game user interface, the client-server communication layer and the [Service API](Service-API) which 3rd party plugins can use to add functionality to the server. kRPCServices.dll is included with kRPC, and provides a collection of standard procedures in a service called [SpaceCenter](SpaceCenter-Service). This includes basic autopiloting and querying of flight data.
 
-The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC includes a Python client library (python/krpc.py), that provides all the functionality needed to write a Python script to execute Remote Procedure Calls. See python/bin/example.py for an example script. The python krpc client requires the python `protobuf` package to work (just `pip install protobuf`).
+The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC includes a Python client library (python/krpc.py), that provides all the functionality needed to write a Python script to execute Remote Procedure Calls. See python/bin/example.py for an example script. The python kRPC client (and any dependencies) can be installed using `pip install krpc`.
 
 ### Writing a Python Client Script
 
