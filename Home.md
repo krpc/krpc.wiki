@@ -18,11 +18,11 @@ conn = krpc.connect(name='My awesome script')
 The `conn` object can then be used to run procedures.
 For example, the following prints the altitude of the active vessel:
 ```python
-vessel = conn.SpaceCenter.ActiveVessel
-print vessel.OrbitalFlight.Altitude
+vessel = conn.space_center.active_vessel
+print vessel.orbital_flight.altitude
 ```
 
-A more detailed example script [can be found here](/djungelorm/krpc/blob/master/python/example.py).
+A more detailed example script [can be found here](/djungelorm/krpc/blob/master/python/bin/example.py).
 API documentation for the SpaceCenter service, that provides access to flight data and basic autopiloting [can be found here](SpaceCenter-Service).
 
 ### Writing 3rd Party Plugins
