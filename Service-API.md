@@ -187,6 +187,21 @@ public class Flag {
 }
 ```
 
+### KRPCEnum
+
+This attribute is applied to enumeration types.
+It registers the type with the server, so that it can be used by clients.
+
+A kRPC enumeration must be part of a service, just like a kRPC class.
+Similarly to a kRPC class, a kRPC enumeration can be declared outside of a service if it has the `Service` parameter set to the name of the service that it is part of.
+
+The class to which this attribute is applied must satisfy the following criteria:
+
+ * The enumeration must be `public` and not `static`.
+ * The name of the enumeration must be a valid [kRPC identifier](#identifiers).
+ * The enumeration must either be declared inside a class that is a [kRPC service](#krpcservice),
+   or have it's `Service` parameter set to the name of the service it is part of.
+
 ### Identifiers
 
 An identifier must only contain letters from the English alphabet, numbers and underscores. An identifier must not start with an underscore.
