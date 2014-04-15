@@ -76,7 +76,7 @@ public static class EVA {
 ### KRPCClass
 
 This attribute is applied to non-static classes.
-It adds registers the class with the server, so that references to instances of
+It registers the class with the server, so that references to instances of
 the class can be passed between client and server, and clients can call methods
 on instances of the class.
 
