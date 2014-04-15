@@ -1,322 +1,373 @@
-The SpaceCenter service provides a set properties, procedures and classes for interacting
-with stock objects in the game.
-This includes controlling the active vessel, getting orbital and flight data for
-a vessel, managing a vessels resources, basic autopiloting utilities, and
-editing maneover nodes.
+The SpaceCenter service provides basic functionality to interact with vessel in
+Kerbal Space Program.
+This includes controlling the vessel, managing it's resources, planning
+manoever nodes and basic auto-piloting.
 
 ### Properties
 
- * ActiveVessel
+ * _[Vessel](#vessel-objects)_ SpaceCenter.**ActiveVessel**  
+   Gets a _[Vessel](#vessel-objects)_ object for the currently active vessel.
 
-   A [Vessel](#vessel-objects) object for the currently active vessel. Setting this property will
-   change the active vessel.
-
- * UT
-
-   The current universal time in seconds.
+ * _double_ SpaceCenter.**UT**  
+   Gets the current universal time in seconds.
 
 ### Procedures
 
- * WarpTo (uint64 UT)
-
-   Warp to the given universal time in seconds.
+ * _void_ SpaceCenter.**WarpTo** (_double_ UT)  
+   Warps to the given universal time in seconds.
 
 ### Vessel Objects
 
-Vessel objects encapsulate everything to do with a vessel.
+A _Vessel_ object is used to interact with a vessel KSP.
 This includes getting orbital and flight data, manipulating control inputs and
 managing resources.
 
 #### Properties
 
- * OrbitalFlight
+ * _[Flight](#flight-objects)_ Vessel.**OrbitalFlight**  
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
+   the orbital reference frame.
 
-   A [Flight](#flight-objects) object used to get flight telemetry, in the orbital reference frame.
+ * _[Flight](#flight-objects)_ Vessel.**SurfaceFlight**  
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
+   the surface reference frame.
 
- * SurfaceFlight
+ * _[Flight](#flight-objects)_ Vessel.**TargetFlight**  
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry,
+   relative to the current target vessel.
 
-   A [Flight](#flight-objects) object used to get flight telemetry, in the surface reference frame.
+ * _[Vessel](#vessel-objects)_ Vessel.**Target**  
+   Gets the current target vessel, or null if there is no target.
+   Must be different to the current vessel.
 
- * TargetFlight
+ * _[Orbit](#orbit-objects)_ Vessel.**Orbit**  
+   Gets an _[Orbit](#orbit-objects)_ object used to get orbital data.
+   This data is in world coordinates, independent of reference frame.
 
-   A [Flight](#flight-objects) object used to get flight telemetry, relative to the current target vessel.
+ * _[Control](#control-objects)_ Vessel.**Control**  
+   Gets a _[Control](#control-objects)_ object used to manipulate the control
+   inputs, such as pitch/yaw/roll control and RCS for the vessel.
 
- * Target
+ * _[Resources](#resources-objects)_ Vessel.**Resources**  
+   Gets a _[Resources](#resources-objects)_ object, used to get information
+   about resources on the vessel, and manage them. For example moving resources
+   between parts.
 
-   The current target vessel, or null if there is no target. Must be different to the current vessel.
-
- * Orbit
-
-   An [Orbit](#orbit-objects) object used to get orbital data. This data is in world coordinates, independent of reference frame.
-
- * Control
-
-   A [Control](#control-objects) object used to manipulate the control inputs, such as
-   pitch/yaw/roll control and RCS for the vessel.
-
- * Resources
-
-   A [Resources](#resources-objects) object, used to get information about resources on the vessel,
-   and manage them. For example moving resources between parts.
-
- * Parts
-
-   A [Parts](#parts-objects) object, used to get information about individual parts on a vessel.
+ * _[Parts](#parts-objects)_ Vessel.**Parts**  
+   Gets a _[Parts](#parts-objects)_ object, used to get information about
+   individual parts on a vessel.
 
 ### Flight Objects
 
-These objects are used to query flight telemetry for a vessel such as altitude, heading and velocity.
-Flight telemetry has a _reference frame_.
-This is the object to which the data is relative.
-For example, in the surface reference frame, the velocity is relative to the
-surface of the body you are orbiting.
-This takes into account, for example, the rotation of the body.
-In the orbital reference frame, velocities are in _world coordinates_, relative to the Kerbol system.
+A _Flight_ object is used to get flight telemetry for a vessel.
+This includes altitude above sea level, the direction the vessel is pointing in
+and it's velocity.
+
+> Note: To get orbital information for a vessel, such as the apoapsis altitude
+  or prograde direction, use an _[Orbit](#orbit-objects)_ object obtained via a
+  call to [Vessel.**Orbit**](#vessel-objects)
+
+The information returned by a _Flight_ object is relative to some 'reference frame'.
+For example, the information returned by a _Flight_ object obtained by a call to
+Vessel.**SurfaceFlight** is relative to the surface of the body the vessel is
+currently orbiting.
+Alternatively, the information returned by a _Flight_ object obtained by a call
+to Vessel.**OrbitalFlight** is relative to the body the vessel is currently
+orbiting (but without taking the rotation of the surface of the body into
+account).
 
 #### Properties
 
- * Altitude
+ * _double_ Flight.**Altitude**  
+   Gets the altitude above sea level in meters.
 
-   Altitude above sea level in meters.
+ * _double_ Flight.**TrueAltitude**  
+   Gets the altitude above the surface of the body in meters.
 
- * TrueAltitude
+ * [_Geometry.Vector3_](#vector-types) Flight.**Velocity**  
+   Gets the velocity vector of the vessel, as a [_Geometry.Vector3_](#vector-types) object.
+   The magnitude of the vector is the speed of the vessel in meters per second.
+   The direction of the vector indicates the direction of the vessels motion.
 
-   Altitude above the surface of the body in meters.
+ * _double_ Flight.**Speed**  
+   Gets the speed of the vessel in meters per second.
+   This is the magnitude of Flight.Velocity.
 
- * Velocity
+ * _double_ Flight.**HorizontalSpeed**  
+   Gets the horizontal speed of the vessel in meters per second.
+   This is the component of the vessels velocity perpendicular to Flight.**UpDirection**.
+   For example, relative to the surface of the body being orbited, this is the
+   horizontal speed over the body's surface.
 
-   The velocity vector of the vessel.
-   The magnitude of this vector is the speed in meter per second, and its
-   direction indicates the direction of movement.
+ * _double_ Flight.**VerticalSpeed**  
+   Gets the vertical speed of the vessel in meters per second.
+   This is the component of the vessels velocity in the direction of Flight.**UpDirection**.
+   For example, relative to the surface of the body being orbited, this is the
+   vertical speed relative to the surface of the body.
 
- * Speed
+ * [_Geometry.Vector3_](#vector-types) Flight.**CenterOfMass**  
+   Gets the position of the center of mass of the vessel.
 
-   Speed in meters per second.
-   This is the magnitude of Velocity.
+ * [_Geometry.Vector3_](#vector-types) Flight.**Direction**  
+   Gets a unit vector indicating the direction that the vessel is pointing in.
 
- * HorizontalSpeed
+ * [_Geometry.Vector3_](#vector-types) Flight.**UpDirection**  
+   Gets a unit vector indicating the up direction.
+   This depends on the reference frame for the _Flight_ object.
+   For example, in the orbital reference frame, this is a vector pointing from
+   the center of the body being orbited to the center of mass of vessel.
+   In the surface reference frame, this is a vector perpendicular to the surface
+   of the body underneath the vessel.
 
-   The horizontal speed in meters per second.
-   This is the speed relative to a vector perpendicular to the UpDirection property.
-   For example, in the surface reference frame, this is the horizontal speed of
-   the vessel over the surface of the body you are orbiting, and takes into
-   account the rotation of the body.
+ * [_Geometry.Vector3_](#vector-types) Flight.**NorthDirection**  
+   Gets a unit vector indicating the direction towards north, in the current
+   reference frame.
+   This is perpendicular to Flight.**UpDirection**.
 
- * VerticalSpeed
+ * _double_ Pitch  
+   Gets the pitch angle of the vessel in degrees, between -90&deg; and +90&deg;
+   relative to the horizon.
 
-   The vertical speed in meters per second.
-   This is the speed relative to the UpDirection property.
-   For example, in the surface reference frame, this is the vertical speed
-   relative to the surface of the body you are orbiting.
-   In the orbital reference frame, this is equal to the vertical speed relative
-   to sea level.
+ * _double_ Heading  
+   Gets the heading angle of the vessel in degrees, between 0&deg; and 360&deg;
+   relative to the north direction.
 
- * CenterOfMass
-
-   The position of the center of mass, in world coordinates.
-
- * Direction
-
-   A unit vector indicating the direction that the vessel is pointing in.
-
- * UpDirection
-
-   A unit vector indicating the up direction.
-   This depends on the the reference frame.
-   For example, in the orbital reference frame, this points from the center of the body to the vessel.
-   In the surface reference frame, this is in a direction pointing away from the surface underneath the vessel.
-
- * NorthDirection
-
-   Direction towards north in the current reference frame.
-   This is perpendicular to UpDirection.
-
- * Pitch
-
-   Pitch angle of the vessel in degrees, relative to the horizon.
-
- * Heading
-
-   Heading angle of the vessel in degrees, relative to north.
-
- * Roll
-
-   Roll angle of the vessel in degrees, relative to the horizon.
+ * _double_ Roll  
+   Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg;
+   relative to the horizon.
 
 #### Examples
 
 ##### Getting the orbital speed of a vessel
 ```
 ksp = krpc.connect()
-vessel = ksp.SpaceCenter.ActiveVessel
-orbital_speed = vessel.OrbitalFlight.Speed
+vessel = ksp.space_center.active_vessel
+orbital_speed = vessel.orbital_flight.speed
 ```
 
 ##### Getting the vertical speed of a vessel relative to the surface
 ```
 ksp = krpc.connect()
-vessel = ksp.SpaceCenter.ActiveVessel
-surface_speed = vessel.SurfaceFlight.VerticalSpeed
+vessel = ksp.space_center.active_vessel
+surface_speed = vessel.surface_flight.vertical_speed
 ```
 
 ### Orbit Objects
 
-These objects encapsulate all of the information that describes the orbit of
-some object, such as a vessel or a celestial body.
+An _Orbit_ object encapsulate all of the information that describes the orbit of
+a vessel.
 
 #### Properties
 
- * Body
+ * _string_ Orbit.**Body**  
+   Gets the name of the body around which the vessel is orbiting.
 
-   The name of the body around which the object is orbiting.
+ * _double_ Orbit.**Apoapsis**  
+   Gets the apoapsis of the orbit, in meters from the center of the body being
+   orbited.
+   > Note: For the apoapsis altitude reported on the in-game map view, see
+   > Orbit.**ApoapsisAltitude** instead.
 
- * Apoapsis
+ * _double_ Orbit.**Periapsis**  
+   Gets the periapsis of the orbit, in meters from the center of the body being
+   orbited.
+   > Note: For the periapsis altitude reported on the in-game map view, see
+   > Orbit.**PeriapsisAltitude** instead.
 
-   The apoapsis of the orbit in meters from the center of the body.
+ * _double_ Orbit.**ApoapsisAltitude**  
+   Gets the apoapsis of the orbit in meters above sea level of the body being orbited.
+   This is equal to Orbit.**Apoapsis** minus the equatorial radius of the body.
 
- * Periapsis
+ * _double_ Orbit.**PeriapsisAltitude**  
+   Gets the periapsis of the orbit in meters from the sea level of the body.
+   This is equal to Orbit.**Periapsis** minus the equatorial radius of the body.
 
-   The periapsis of the orbit in meters from the center of the body.
+ * _double_ Orbit.**TimeToApoapsis**  
+   Gets the number of seconds until the vessel reaches apoapsis.
 
- * ApoapsisAltitude
+ * _double_ Orbit.**TimeToPeriapsis**  
+   Gets the number of seconds until the vessel reaches periapsis.
 
-   The apoapsis of the orbit in meters from the sea level of the body.
-   This is equal to Apoapsis minus the equatorial radius of the body.
+ * _double_ Orbit.**Eccentricity**  
+   Gets the eccentricity of the orbit.
 
- * PeriapsisAltitude
+ * _double_ Orbit.**Inclination**  
+   Gets the inclination of the orbit in degrees.
 
-   The periapsis of the orbit in meters from the sea level of the body.
-   This is equal to Periapsis minus the equatorial radius of the body.
+ * _double_ Orbit.**LongitudeOfAscendingNode**  
+   Gets the [longitude of ascending node](http://en.wikipedia.org/wiki/Longitude_of_the_ascending_node)
+   in degrees.
 
- * TimeToApoapsis
+ * _double_ Orbit.**ArgumentOfPeriapsis**  
+   Gets the [argument of periapsis](http://en.wikipedia.org/wiki/Argument_of_periapsis)
+   in degrees.
 
-   Number of seconds until the vessel reaches apoapsis.
+ * _double_ Orbit.**MeanAnomalyAtEpoch**  
+   Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
 
- * TimeToPeriapsis
+ * [_Geometry.Vector3_](#vector-types) Orbit.**Prograde**  
+   Gets a unit vector pointing in the prograde direction (direction of motion).
 
-   Number of seconds until the vessel reaches periapsis.
+ * [_Geometry.Vector3_](#vector-types) Orbit.**Retrograde**  
+   Gets a unit vector pointing in the retrograde direction (opposite to the direction of motion).
 
- * Eccentricity
+ * [_Geometry.Vector3_](#vector-types) Orbit.**Normal**  
+   Gets a unit vector pointing in the direction normal to the orbit.
 
-   The eccentricity of the orbit.
+ * [_Geometry.Vector3_](#vector-types) Orbit.**NormalNeg**  
+   Gets a unit vector pointing in a direction opposite to Orbit.**Normal**.
 
- * Inclination
+ * [_Geometry.Vector3_](#vector-types) Orbit.**Radial**  
+   Gets a unit vector pointing in the radial direction to the orbit.
 
-   The inclination of the orbit in degrees.
-
- * LongitudeOfAscendingNode
-
-   The longitude of ascending node.
-
- * ArgumentOfPeriapsis
-
-   Argument of periapsis.
-
- * MeanAnomalyAtEpoch
-
-   Mean anomaly at epoch.
-
- * Prograde
-
-   A unit vector pointing in the prograde direction (direction of motion).
-
- * Retrograde
-
-   A unit vector pointing in the retrograde direction (opposite to the direction of motion).
-
- * Normal
-
-   A unit vector pointing in the normal direction to the orbit.
-
- * NormalNeg
-
-   Opposite of Normal
-
- * Radial
-
-   A unit vector pointing in the radial direction to the orbit.
-
- * RadialNeg
-
-   Opposite of Radial
+ * [_Geometry.Vector3_](#vector-types) Orbit.**RadialNeg**  
+   Gets a unit vector pointing in a direction opposite to Orbit.**Radial**.
 
 ### Control Objects
 
+A _Control_ object is used to manipulate the controls of a vessel.
+This includes adjusting the throttle, enabling/disabling systems such as SAS and
+RCS, or altering the direction in which the vessel is pointing.
+
 #### Properties
 
- * SAS
-
+ * _boolean_ Control.**SAS**  
    True to enable SAS.
 
- * RCS
-
+ * _boolean_ Control.**RCS**  
    True to enable RCS.
 
- * Gear
-
+ * _boolean_ Control.**Gear**  
    True to deploy landing gear or legs, False to retract them.
 
- * Lights
-
+ * _boolean_ Control.**Lights**  
    True to enable lights.
 
- * Brakes
-
+ * _boolean_ Control.**Brakes**  
    True to engage wheel brakes.
 
- * Throttle
-
+ * _double_ Control.**Throttle**  
    A value between 0 and 1, to set the throttle.
 
- * Forward
+ * _double_ Control.**Forward**  
+   A value between -1 and 1 controlling forward/reverse movement. Equivalent to
+   the h,n keys.
 
-   A value between -1 and 1 controlling forward/reverse movement. Equivalent to the h,n keys.
+ * _double_ Control.**Up**  
+   A value between -1 and 1 controlling up/down movement. Equivalent to the i,k
+   keys.
 
- * Up
+ * _double_ Control.**Sideways**  
+   A value between -1 and 1 controlling left/right movement. Equivalent to the
+   j,l keys.
 
-   A value between -1 and 1 controlling up/down movement. Equivalent to the i,k keys.
+ * _double_ Control.**Pitch**  
+   A value between -1 and 1 controlling pitch movement. Equivalent to the w,s
+   keys.
 
- * Sideways
+ * _double_ Control.**Roll**  
+   A value between -1 and 1 controlling roll movement. Equivalent to the q,e
+   keys.
 
-   A value between -1 and 1 controlling left/right movement. Equivalent to the j,l keys.
-
- * Pitch
-
-   A value between -1 and 1 controlling pitch movement. Equivalent to the w,s keys.
-
- * Roll
-
-   A value between -1 and 1 controlling roll movement. Equivalent to the q,e keys.
-
- * Yaw
-
-   A value between -1 and 1 controlling yaw movement. Equivalent to the a,d keys.
+ * _double_ Control.**Yaw**  
+   A value between -1 and 1 controlling yaw movement. Equivalent to the a,d
+   keys.
 
 #### Methods
 
- * ActivateNextStage ()
+ * _void_ Control.**ActivateNextStage** ()  
+   Activates the next stage.
+   Equivalent to pressing the space bar.
 
-   Activate the next stage.
+ * _boolean_ Control.**GetActionGroup** (_uint16_ group)  
+   Returns true if the given action group (a value between 1 and 9 inclusive) is
+   enabled.
 
- * GetActionGroup (uint16 grp)
+ * _boolean_ Control.**SetActionGroup** (_uint16_ group, _boolean_ state)  
+   Sets the state of the given action group (a value between 1 and 9 inclusive).
 
-   Returns True if the given action group (a value between 1 and 9 inclusive) is enabled.
+ * _boolean_ Control.**ToggleActionGroup** (_uint16_ group)  
+   Toggles the state of the given action group (a value between 1 and 9 inclusive).
 
- * SetActionGroup (uint16 grp, boolean value)
+ * _[Node](#node-objects)_ Control.**AddNode** (_double_ UT, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
+   Creates a manoever node at the given univeral time, and returns a
+   _[Node](#node-objects)_ object that can be used to modify it.
+   Optionally sets the magnitude of the delta-v for the manoever node in the prograde, normal and
+   radial directions.
 
-   Set the state of the given action group (a value between 1 and 9 inclusive).
+ * _void_ Control.**RemoveNodes** ()  
+   Removes all manoever nodes.
 
- * AddNode (uint64 UT)
+### Node Objects
 
-   Create a manoever node at the given univeral time, and return a Node object.
+Represents a manoever node.
+Created using a Control object.
+
+#### Properties
+
+ * _double_ Node.**Prograde**  
+   Gets/sets the magnitude of the delta-v in the prograde direction.
+
+ * _double_ Node.**Normal**  
+   Gets/sets the magnitude of the delta-v in the normal direction.
+
+ * _double_ Node.**Radial**  
+   Gets/sets the magnitude of the delta-v in the radial direction.
+
+ * _Geometry.Vector3_ Node.**Vector**  
+   Gets/sets the vector for the manoever.
+   The magnitude of the vector is the delta-v in meters per second.
+   The direction of the vector is the direction of the manoever.
+
+ * _Geometry.Vector3_ Node.**Direction**  
+   Gets/sets the direction of the manoever.
+
+ * _double_ Node.**DeltaV**  
+   Gets/sets the delta-v of the manoever in meters per second.
+
+ * _double_ Node.**UT**  
+   Gets/sets the universal time at which the manoever will occur.
+
+ * _double_ Node.**TimeTo**  
+   Gets the time until the manoever node will be encountered, in seconds.
+
+#### Procedures
+
+ * _void_ Node.**Remove** ()
+   Removes the node from the game.
 
 ### Resources Objects
 
-TODO
+#### Properties
+
+ * _???_ Resources.**ResourceNames**  
+   Gets a list of resource names that are present for the current vessel.
+
+#### Methods
+
+ * _boolean_ Resources.**HasResource** (_string_ name)  
+   Returns true if the vessel can store the given resource.
+
+ * _double_ Resources.**Max** (_string_ name, _uint32_ stage = 0)
+   Returns the total amount that can be stored in the vessel, for a given
+   resource.
+   If stage is non-zero, returns the total amount that can be stored in the
+   given stage.
+
+ * _double_ Resources.**Amount** (_string_ name, _uint32_ stage = 0)  
+   Returns the amount of a resource that is present in the vessel.
+   If stage is non-zero, returns the amount of resource that is present in the
+   given stage.
+
+ * _double_ Resources.**Rate** (_string_ name)  
+   Get the rate of change of a resource that is present in the vessel.
 
 ### Parts Objects
 
-TODO
+Needs functionality to:
+ - get amount of resource in a part
+ - transfer resources between parts
+ - activate actions on parts
 
 ### Body Objects
 
@@ -325,9 +376,22 @@ mass of bodies in the Kerbol system.
 
 TODO
 
-### Node Objects
+### Auto-pilot
 
-Represents a manoever node.
-Created using a Control object.
+High-level auto-pilot utilities.
+All of this functionality can be achieved using other commands.
 
-TODO
+#### Methods
+
+ * _void_ AutoPilot.**SetHeading** (_[Geometry.Vector3](#vector-types)_ direction)  
+   Point the vessels UpDirection along the given vector, and hold it there.
+   Makes use of SAS and RCS (when enabled).
+   Disengaged when AutoPilot.**ClearHeading** is called, or when the client
+   disconnects.
+
+ * _void_ AutoPilot.**ClearHeading** ()  
+   Disengage a heading set using a previous call to AutoPilot.**SetHeading**.
+
+### Vector Types
+
+TODO: description of protobuf message type _Geometry.Vector3_
