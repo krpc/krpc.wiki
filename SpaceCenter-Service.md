@@ -37,7 +37,8 @@ managing resources.
    relative to the current target vessel.
 
  * _[Vessel](#vessel-objects)_ Vessel.**Target**  
-   Gets the current target vessel, or null if there is no target.
+   Get/set the current target vessel.
+   Returns null if there is no target.
    Must be different to the current vessel.
 
  * _[Orbit](#orbit-objects)_ Vessel.**Orbit**  
