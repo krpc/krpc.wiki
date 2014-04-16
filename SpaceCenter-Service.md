@@ -46,7 +46,7 @@ managing resources.
 
 #### Properties
 
- * _string_ Vessel.**Name**
+ * _string_ Vessel.**Name**  
    Get/set the name of the vessel.
 
  * _[Flight](#flight-objects)_ Vessel.**OrbitalFlight**  
