@@ -46,6 +46,9 @@ managing resources.
 
 #### Properties
 
+ * _string_ Vessel.**Name**
+   Get/set the name of the vessel.
+
  * _[Flight](#flight-objects)_ Vessel.**OrbitalFlight**  
    Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
    the orbital reference frame.
