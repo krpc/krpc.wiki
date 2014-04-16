@@ -5,6 +5,38 @@ that are applied to C# classes, methods and properties to add them to the server
 When the kRPC server starts, it scans all loaded assemblies looking for classes,
 methods and properties with these attributes, and adds them to the server.
 
+The following example implements a basic service that can control the throttle
+and staging of the active vessel:
+```cs
+using KRPC.Service.Attributes;
+
+namespace SimpleControl {
+
+    [KRPCService]
+    public class SimpleControl {
+
+        [KRPCProperty]
+        public static void Throttle {
+            get { return FlightInputHandler.state.mainThrottle; }
+            set { FlightInputHandler.state.mainThrottle = value; }
+        }
+
+        [KRPCProcedure]
+        public static void ActivateStage ()
+        {
+            Staging.ActivateNextStage ();
+        }
+    }
+}
+```
+The following example shows how this service can be used from a python client:
+```python
+import krpc
+ksp = krpc.connect()
+ksp.simple_control.throttle = 1
+ksp.simple_control.activate_stage()
+```
+
 ### KRPCService
 
 This attribute is applied to a static class, to indicate that all methods,
