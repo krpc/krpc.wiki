@@ -3,6 +3,12 @@ Kerbal Space Program.
 This includes controlling the vessel, managing it's resources, planning
 manoever nodes and basic auto-piloting.
 
+> Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). For example to get the value of property _Vessel_&nbsp;SpaceCenter.**ActiveVessel** using the python client would look something like:
+```
+ksp = krpc.connect()
+vessel = ksp.space_center.active_vessel
+```
+
 ### Properties
 
  * _[Vessel](#vessel-objects)_ SpaceCenter.**ActiveVessel**  
