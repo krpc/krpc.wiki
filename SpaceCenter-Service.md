@@ -22,6 +22,22 @@ vessel = ksp.space_center.active_vessel
  * _void_ SpaceCenter.**WarpTo** (_double_ UT)  
    Warps to the given universal time in seconds.
 
+#### Example
+
+```
+import krpc
+
+# Connect to the server
+ksp = krpc.connect()
+
+# Print out the name of the active vessel
+vessel = ksp.space_center.active_vessel
+print vessel.name
+
+# Time warp to 1 hour (3600 seconds) from now
+ksp.space_center.warp_to (ksp.space_center.ut + 3600)
+```
+
 ### Vessel Objects
 
 A _Vessel_ object is used to interact with a vessel KSP.
