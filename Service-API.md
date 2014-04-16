@@ -46,7 +46,7 @@ The name of the service is set to the name of the class.
 Alternatively a different name can be specified using the `Name` parameter of
 the attribute.
 
-Multiple services with the same name can be decalred, as long the classes,
+Multiple services with the same name can be declared, as long the classes,
 procedures and methods they contain have unique names.
 The services will be merged to appear as a single service on the server.
 
@@ -177,19 +177,19 @@ public class Flag {
 
 ### KRPCProperty
 
-This attribute is applied to properties, and comes in two flavours.
+This attribute is applied to properties, and comes in two flavors.
 
 The first is when it is applied to static properties in a [kRPC service](#krpcservice).
 In this case, the property must satisfy the following criteria:
 
- * Must be `public static` and have a least one publically accessible getter or setter.
+ * Must be `public static` and have a least one publicly accessible getter or setter.
  * The name of the property must be a valid [kRPC identifier](#identifiers).
  * Must be declared inside a [kRPC service](#krpcservice).
 
 The second is where it is applied to non-static properties in a [kRPC class](#krpcclass).
 In this case, the property must satisfy the following criteria:
 
- * Must be `public` and not `static`, and have a least one publically accessible getter or setter.
+ * Must be `public` and not `static`, and have a least one public-ally accessible getter or setter.
  * The name of the property must be a valid [kRPC identifier](#identifiers).
  * Must be declared inside a [kRPC class](#krpcclass).
 
