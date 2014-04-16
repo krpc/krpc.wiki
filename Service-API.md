@@ -189,7 +189,7 @@ In this case, the property must satisfy the following criteria:
 The second is where it is applied to non-static properties in a [kRPC class](#krpcclass).
 In this case, the property must satisfy the following criteria:
 
- * Must be `public` and not `static`, and have a least one public-ally accessible getter or setter.
+ * Must be `public` and not `static`, and have a least one publicly accessible getter or setter.
  * The name of the property must be a valid [kRPC identifier](#identifiers).
  * Must be declared inside a [kRPC class](#krpcclass).
 
