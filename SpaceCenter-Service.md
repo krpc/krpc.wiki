@@ -4,7 +4,7 @@ This includes controlling the vessel, managing it's resources, planning
 manoever nodes and basic auto-piloting.
 
 > Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). For example to get the value of property _Vessel_&nbsp;SpaceCenter.**ActiveVessel** using the python client would look something like:
-```
+```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
 ```
@@ -24,7 +24,7 @@ vessel = ksp.space_center.active_vessel
 
 #### Example
 
-```
+```python
 import krpc
 
 # Connect to the server
@@ -162,14 +162,14 @@ account).
 #### Examples
 
 ##### Getting the orbital speed of a vessel
-```
+```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
 orbital_speed = vessel.orbital_flight.speed
 ```
 
 ##### Getting the vertical speed of a vessel relative to the surface
-```
+```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
 surface_speed = vessel.surface_flight.vertical_speed
