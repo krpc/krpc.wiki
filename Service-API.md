@@ -10,10 +10,10 @@ and staging of the active vessel:
 ```cs
 using KRPC.Service.Attributes;
 
-namespace SimpleControl {
+namespace LaunchControl {
 
     [KRPCService]
-    public class SimpleControl {
+    public class LaunchControl {
 
         [KRPCProperty]
         public static void Throttle {
@@ -33,8 +33,8 @@ The following example shows how this service can be used from a python client:
 ```python
 import krpc
 ksp = krpc.connect()
-ksp.simple_control.throttle = 1
-ksp.simple_control.activate_stage()
+ksp.launch_control.throttle = 1
+ksp.launch_control.activate_stage()
 ```
 
 ### KRPCService
@@ -63,7 +63,7 @@ The type to which this attribute is applied must satisfy the following criteria:
 ```cs
 [KRPCService]
 public static class EVA {
-  ...
+    ...
 }
 ```
 
@@ -72,8 +72,8 @@ class name to the service name.
 
 ```cs
 [KRPCService (Name = "EVA")]
-public static class EVAService {
-  ...
+public static class MyEVAService {
+    ...
 }
 ```
 
@@ -91,17 +91,17 @@ The method to which this attribute is applied must satisfy the following criteri
 
 #### Examples
 
-The following defines an `EVA.PlantFlag` procedure that takes two parameters and
-returns a `Flag` object.
+The following defines a service called `EVA` and adds a `PlantFlag` procedure
+that takes two parameters and returns a `Flag` object.
 
 ```cs
 [KRPCService]
 public static class EVA {
-  [KRPCProcedure]
-  public static Flag PlantFlag (string name, string description)
-  {
-    ...
-  }
+    [KRPCProcedure]
+    public static Flag PlantFlag (string name, string description)
+    {
+        ...
+    }
 }
 ```
 
@@ -131,21 +131,21 @@ The class to which this attribute is applied must satisfy the following criteria
 
 ```cs
 [KRPCService]
-public static class Service {
-  [KRPCClass]
-  public class Flag {
-    ...
-  }
+public static class EVA {
+    [KRPCClass]
+    public class Flag {
+        ...
+    }
 }
 ```
 
-The following achieves the same as above, but doesn't require the Flag class to
+The following achieves the same as above, but doesn't require the `Flag` class to
 be declared as a nested class.
 
 ```cs
 [KRPCClass (Service = "EVA")]
 public class Flag {
-  ...
+    ...
 }
 ```
 
@@ -167,11 +167,11 @@ The method to which this attribute is applied must satisfy the following criteri
 ```cs
 [KRPCClass (Service = "EVA")]
 public class Flag {
-  [KRPCMethod]
-  void Remove()
-  {
-    ...
-  }
+    [KRPCMethod]
+    void Remove()
+    {
+        ...
+    }
 }
 ```
 
@@ -195,39 +195,41 @@ In this case, the property must satisfy the following criteria:
 
 #### Examples
 
-A static property in a service:
+Applied to a static property in a service:
 ```cs
 [KRPCService]
 public static class EVA {
-  [KRPCProperty]
-  Flag LastFlag
-  {
-    get { ... }
-  }
+    [KRPCProperty]
+    public Flag LastFlag
+    {
+        get { ... }
+    }
 }
 ```
 
-A non-static property in a class:
+Applied to a non-static property in a class:
 ```cs
 [KRPCClass (Service = "EVA")]
 public class Flag {
-  [KRPCProperty]
-  void Name { get; set; }
+    [KRPCProperty]
+    public void Name { get; set; }
 
-  [KRPCProperty]
-  void Description { get; set; }
+    [KRPCProperty]
+    public void Description { get; set; }
 }
 ```
 
 ### KRPCEnum
 
 This attribute is applied to enumeration types.
-It registers the type with the server, so that it can be used by clients.
+It registers the type and its possible values with the server.
 
 A kRPC enumeration must be part of a service, just like a kRPC class.
-Similarly to a kRPC class, a kRPC enumeration can be declared outside of a service if it has the `Service` parameter set to the name of the service that it is part of.
+Similarly to a kRPC class, a kRPC enumeration can be declared outside of a
+service if it has the `Service` parameter set to the name of the service that it
+is part of.
 
-The class to which this attribute is applied must satisfy the following criteria:
+The enumeration to which this attribute is applied must satisfy the following criteria:
 
  * The enumeration must be `public` and not `static`.
  * The name of the enumeration must be a valid [kRPC identifier](#identifiers).
@@ -236,9 +238,11 @@ The class to which this attribute is applied must satisfy the following criteria
 
 ### Identifiers
 
-An identifier must only contain letters from the English alphabet, numbers and underscores. An identifier must not start with an underscore.
+An identifier must only contain letters from the English alphabet, numbers and underscores.
+An identifier must not start with an underscore.
+Identifiers should follow [CamelCase](http://en.wikipedia.org/wiki/CamelCase) capitalization conventions.
 
-Identifiers should follow [CamelCase](http://en.wikipedia.org/wiki/CamelCase) capitalization conventions. Although underscores are permitted, they should be avoided. Their purpose is to perform internal name mangling.
+> Note: Although underscores are permitted, they should be avoided as they are used for internal name mangling.
 
 ### Serializable Types
 
@@ -248,6 +252,7 @@ The following types are serializable:
  * The C# types `double`, `float`, `int`, `long`, `uint`, `ulong`, `bool`, `string` and `byte[]`
  * Any protocol buffer message type
  * Any [kRPC class](#krpcclass)
+ * Any [kRPC enumeration](#krpcenum)
  * Return types can be `void`
 
 ### Example
@@ -265,8 +270,7 @@ public static class EVA {
   }
 
   [KRPCProperty]
-  Flag LastFlag
-  {
+  public Flag LastFlag {
     get { ... }
   }
 }
