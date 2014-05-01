@@ -1,3 +1,9 @@
+1. [Compiling the Server Plugin](#compiling-the-server-plugin)
+ 1. [Using the Makefile](#using-the-makefile)
+ 2. [Using an IDE](#using-an-ide)
+3. [Compiling the Python Client Library](#compiling-the-python-client-library)
+4. [Running the Tests](#running-the-tests)
+
 ### Compiling the Server Plugin
 
 #### Using the Makefile
