@@ -52,7 +52,7 @@ A more extensive example [can be found here](/djungelorm/krpc/blob/master/python
 
 ### kRPC Architecture
 
-kRPC consists of two components: a server and a client. The server plugin (procided by kRPC.dll) runs inside KSP. It provides a collection of 'procedures' that clients can run. These procedures are arranged in groups called 'services' to keep things organized.
+kRPC consists of two components: a server and a client. The server plugin (provided by kRPC.dll) runs inside KSP. It provides a collection of 'procedures' that clients can run. These procedures are arranged in groups called 'services' to keep things organized. It also provides a user interface that can be used to start/stop the server, change settings and monitor active clients.
 
 The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC comes with a Python client library that provides implementes this communication protocol, making it easy to write Python scripts that talk to the server.
 
