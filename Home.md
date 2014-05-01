@@ -5,7 +5,9 @@ kRPC is programming language and runtime agnostic. This means you can interact w
 ### Quick Start Guide
 
 1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to you copy of KSP
-2. Install the python client using pip. E.g. run the following on the command line: `pip install krpc`
+2. Install the python client using pip. E.g. run the following on the command line:
+
+   `pip install krpc`
 3. Launch KSP, switch to a vessel and start the server using the kRPC window.
 4. Write a python script that connects to the server and sends commands to KSP. Here's a simple example that connects to the server at activates the current vessel's next stage:
 ```python
