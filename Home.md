@@ -23,9 +23,12 @@ There are two components that you need to install:
 
 1. The kRPC server plugin. [Download the latest release](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your copy of KSP.
 
+   If you prefer to compile the plugin binaries yourself, [see here for instructions](Compiling).
+
 2. A kRPC client library for the language you want to use. Currently, kRPC only comes with support for python.
 
   The python client library can be installed using pip, by running the following command:
+
   `pip install krpc`
 
   Alternatively it can be installed from source, by [downloading the latest release from pypi](https://pypi.python.org/pypi/krpc).
