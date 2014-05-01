@@ -10,11 +10,12 @@ kRPC is programming language and runtime agnostic. This means you can interact w
    `pip install krpc`
 3. Launch KSP, switch to a vessel and start the server using the kRPC window.
 4. Write a python script that connects to the server and sends commands to KSP. Here's a simple example that connects to the server at activates the current vessel's next stage:
-```python
-import krpc
-conn = krpc.connect(name='My awesome script')
-conn.space_center.active_vessel.control.activate_next_stage()
-```
+
+   ```python
+   import krpc
+   conn = krpc.connect(name='My awesome script')
+   conn.space_center.active_vessel.control.activate_next_stage()
+   ```
 
 ### Installation
 
