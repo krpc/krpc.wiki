@@ -17,6 +17,8 @@ kRPC is programming language and runtime agnostic. This means you can interact w
    conn.space_center.active_vessel.control.activate_next_stage()
    ```
 
+Documentation for all of the procedures provided by kRPC [can be found here](SpaceCenter-Service).
+
 ### Installation
 
 There are two components that you need to install:
@@ -58,12 +60,11 @@ The client runs outside of KSP. This gives you the freedom to run scripts in wha
 
 kRPC also comes with a collection of basic procedures for interacting with craft, contained in a service called 'SpaceCenter'. This service provides procedures for things like getting flight/orbital data and controlling the active vessel. This service is provided by kRPCSpaceCenter.dll. Documentation for the procedures provided by this service [can be found here](SpaceCenter-Service).
 
-### The SpaceCenter Service
-
-API documentation for the SpaceCenter service, that provides access to flight
-data and basic auto-piloting [can be found here](SpaceCenter-Service).
-
 ### Writing 3rd Party Plugins
 
 [See here for details](Service-API) on how to add functionality to kRPC using
 the Service API.
+
+### Adding Support for a Language
+
+TODO
