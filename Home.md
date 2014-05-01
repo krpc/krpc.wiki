@@ -26,6 +26,8 @@ kRPC is programming language and runtime agnostic. This means you can interact w
 
 Documentation for all of the procedures provided by kRPC [can be found here](SpaceCenter-Service).
 
+More example scripts [can be found here](Example-Scripts).
+
 ### Installation
 
 There are two components that you need to install:
@@ -58,6 +60,8 @@ print vessel.flight.altitude
 ```
 
 A more extensive example [can be found here](/djungelorm/krpc/blob/master/python/bin/example.py).
+
+And more example scripts [can be found here](Example-Scripts).
 
 ### kRPC Architecture
 
