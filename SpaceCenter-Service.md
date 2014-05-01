@@ -1,4 +1,4 @@
-The SpaceCenter service provides basic functionality to interact with vessel in
+The SpaceCenter service provides basic functionality to interact with vessels in
 Kerbal Space Program.
 This includes controlling the vessel, managing it's resources, planning
 manoever nodes and basic auto-piloting.
