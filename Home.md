@@ -2,6 +2,13 @@ kRPC is a Remote Procedure Call server for Kerbal Space Program. It allows you t
 
 kRPC is programming language and runtime agnostic. This means you can interact with it from any programming language (as long as it can communicate over a TCP connection) and you can run your program using any compiler/interpreter/virtual machine you like. A python client library is included with kRPC, and client libraries for further languages may be added in the future.
 
+1. [Quick Start Guide](#quick-start-guide)
+2. [Installation](#installation)
+3. [Python Scripting](#python-scripting)
+4. [kRPC Architecture](#krpc-architecture)
+5. [Writing 3rd Party Plugins](#writing-3rd-party-plugins)
+6. [Adding Support for New Languages](#adding-support-for-new-languages)
+
 ### Quick Start Guide
 
 1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to you copy of KSP
@@ -35,7 +42,7 @@ There are two components that you need to install:
 
   Alternatively it can be installed from source, by [downloading the latest release from pypi](https://pypi.python.org/pypi/krpc).
 
-### Python Scripting for kRPC
+### Python Scripting
 
 To connect to a server do the following:
 ```python
@@ -65,6 +72,6 @@ kRPC also comes with a collection of basic procedures for interacting with craft
 [See here for details](Service-API) on how to add functionality to kRPC using
 the Service API.
 
-### Adding Support for a Language
+### Adding Support for New Languages
 
 TODO
