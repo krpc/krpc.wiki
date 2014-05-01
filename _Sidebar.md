@@ -1,5 +1,0 @@
-* [Compiling the Server Plugin](#compiling-the-server-plugin)
- * [Using the Makefile](#using-the-makefile)
- * [Using an IDE](#using-an-ide)
-* [Compiling the Python Client Library](#compiling-the-python-client-library)
-* [Running the Tests](#running-the-tests)
