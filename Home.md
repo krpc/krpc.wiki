@@ -54,7 +54,7 @@ A more extensive example [can be found here](/djungelorm/krpc/blob/master/python
 
 kRPC consists of two components: a server and a client. The server plugin (provided by kRPC.dll) runs inside KSP. It provides a collection of 'procedures' that clients can run. These procedures are arranged in groups called 'services' to keep things organized. It also provides a user interface that can be used to start/stop the server, change settings and monitor active clients.
 
-The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC comes with a Python client library that provides implementes this communication protocol, making it easy to write Python scripts that talk to the server.
+The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC comes with a Python client library that implementes this communication protocol, making it easy to write Python scripts that talk to the server. Client libraries for other languages may be added in the future.
 
 kRPC also comes with a collection of basic procedures for interacting with craft, contained in a service called 'SpaceCenter'. This service provides procedures for things like getting flight/orbital data and controlling the active vessel. This service is provided by kRPCSpaceCenter.dll. Documentation for the procedures provided by this service [can be found here](SpaceCenter-Service).
 
