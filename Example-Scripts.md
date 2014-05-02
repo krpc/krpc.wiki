@@ -17,28 +17,31 @@ print 'Liftoff!'
 while vessel.resources.amount('SolidFuel', stage=1) > 0.1:
     pass
 vessel.control.activate_next_stage()
-print 'Stage 1 separated.'
+print 'Booster stage separated.'
 
 while vessel.flight().altitude < 10000:
     time.sleep(1)
 
-vessel.auto_pilot.set_rotation(60, 90)
 print 'Executing gravity turn.'
+vessel.auto_pilot.set_rotation(60, 90)
 
 while vessel.orbit.apoapsis_altitude < 100200:
     pass
-
 vessel.control.throttle = 0
-print 'Waiting for circularization burn.'
 
+print 'Waiting for circularization burn.'
+while vessel.flight().altitude < 70000:
+    pass
+conn.space_center.warp_to(conn.space_center.ut + vessel.orbit.time_to_apoapsis - 30)
 while vessel.orbit.time_to_apoapsis > 15:
     vessel.auto_pilot.set_direction(vessel.orbit.prograde)
-vessel.control.throttle = 1
-print 'Performing circularization burn.'
 
-while vessel.orbit.periapsis_altitude < 99500:
+print 'Performing circularization burn.'
+vessel.control.throttle = 1
+while vessel.orbit.semi_major_axis_altitude < 100000:
     pass
 
+print 'Program complete.'
 vessel.control.throttle = 0
 vessel.auto_pilot.disengage()
 ```
