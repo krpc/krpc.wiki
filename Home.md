@@ -59,7 +59,7 @@ vessel = conn.space_center.active_vessel
 print vessel.flight.altitude
 ```
 
-A more extensive example [can be found here](/djungelorm/krpc/blob/master/python/bin/example.py).
+A more extensive example [can be found here](/djungelorm/krpc/blob/v0.1.0/python/bin/example.py).
 
 And more example scripts [can be found here](Example-Scripts).
 
