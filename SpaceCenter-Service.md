@@ -214,7 +214,7 @@ a vessel.
  * _double_ Orbit.**SemiMajorAxis**  
    Gets the semi-major axis of the orbit in meters from the center of the body being orbited.
 
- * _double_ Orbit.**SemiMajorAxisltitude**  
+ * _double_ Orbit.**SemiMajorAxisAltitude**  
    Gets the semi-major axis of the orbit in meters from the sea level of the body.
 
  * _double_ Orbit.**TimeToApoapsis**  
