@@ -413,7 +413,7 @@ All of this functionality can be achieved using other commands.
  * _void_ AutoPilot.**SetRotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
    Points the vessels UpDirection in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the surface reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
 
- * _void_ AutoPilot.**SetHeading** (_[Geometry.Vector3](#vector-types)_ direction, _double_roll = NaN, _ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
+ * _void_ AutoPilot.**SetDirection** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
    Points the vessels UpDirection along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the surface reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
 
  * _void_ AutoPilot.**ClearHeading** ()  
