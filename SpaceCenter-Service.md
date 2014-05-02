@@ -208,8 +208,14 @@ a vessel.
    This is equal to Orbit.**Apoapsis** minus the equatorial radius of the body.
 
  * _double_ Orbit.**PeriapsisAltitude**  
-   Gets the periapsis of the orbit in meters from the sea level of the body.
+   Gets the periapsis of the orbit in meters from the sea level of the body being orbited.
    This is equal to Orbit.**Periapsis** minus the equatorial radius of the body.
+
+ * _double_ Orbit.**SemiMajorAxis**  
+   Gets the semi-major axis of the orbit in meters from the center of the body being orbited.
+
+ * _double_ Orbit.**SemiMajorAxisltitude**  
+   Gets the semi-major axis of the orbit in meters from the sea level of the body.
 
  * _double_ Orbit.**TimeToApoapsis**  
    Gets the number of seconds until the vessel reaches apoapsis.
