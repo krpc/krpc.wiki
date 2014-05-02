@@ -1,3 +1,5 @@
+> Note: this is a work-in-progress, and does not necessarily match what has currently been implemented. However, the [example python script](/djungelorm/krpc/blob/master/python/bin/example.py) should be up to date.
+
 The SpaceCenter service provides basic functionality to interact with vessels in
 Kerbal Space Program.
 This includes controlling the vessel, managing it's resources, planning
