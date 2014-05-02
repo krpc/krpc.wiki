@@ -20,7 +20,7 @@ vessel = ksp.space_center.active_vessel
 
 #### Global Procedures
 
- * _void_ SpaceCenter.**WarpTo** (_double_ UT)  
+ * _void_ SpaceCenter.**WarpTo** (_double_ UT, _double_ maxRate = 100000)  
    Warps to the given universal time in seconds.
 
 #### Example
