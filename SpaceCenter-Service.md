@@ -56,18 +56,6 @@ managing resources.
  * _VesselSituation_ Vessel.**Situation**  
     Get the situation the vessel is in, for example orbiting or landed.
 
- * _[Flight](#flight-objects)_ Vessel.**OrbitalFlight**  
-   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
-   the orbital reference frame.
-
- * _[Flight](#flight-objects)_ Vessel.**SurfaceFlight**  
-   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
-   the surface reference frame.
-
- * _[Flight](#flight-objects)_ Vessel.**TargetFlight**  
-   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry,
-   relative to the current target vessel.
-
  * _[Vessel](#vessel-objects)_ Vessel.**Target**  
    Get/set the current target vessel.
    Returns null if there is no target.
@@ -89,6 +77,12 @@ managing resources.
  * _[Parts](#parts-objects)_ Vessel.**Parts**  
    Gets a _[Parts](#parts-objects)_ object, used to get information about
    individual parts on a vessel.
+
+#### Methods
+
+ * _[Flight](#flight-objects)_ Vessel.**Flight** (_ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
+   the specified reference frame. By default, uses the surface reference frame.
 
 ### Flight Objects
 
