@@ -10,7 +10,7 @@ ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
 ```
 
-#### Properties
+#### Global Properties
 
  * _[Vessel](#vessel-objects)_ SpaceCenter.**ActiveVessel**  
    Gets a _[Vessel](#vessel-objects)_ object for the currently active vessel.
@@ -18,7 +18,7 @@ vessel = ksp.space_center.active_vessel
  * _double_ SpaceCenter.**UT**  
    Gets the current universal time in seconds.
 
-#### Procedures
+#### Global Procedures
 
  * _void_ SpaceCenter.**WarpTo** (_double_ UT)  
    Warps to the given universal time in seconds.
