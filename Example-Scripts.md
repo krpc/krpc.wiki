@@ -1,6 +1,6 @@
-### Simple Launch Program
+### Simple Auto-Launcher
 
-Launches a 2-stage (solid + LFO) rocket into a rougly circular orbit at 100km.
+Launches a 2-stage (solid + LFO) rocket into a roughly circular orbit at 100km.
 
 ```python
 import krpc
