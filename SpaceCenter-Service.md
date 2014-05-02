@@ -50,6 +50,12 @@ managing resources.
  * _string_ Vessel.**Name**  
    Get/set the name of the vessel.
 
+ * _VesselType_ Vessel.**Type**
+   Get/set the type of the vessel.
+
+ * _VesselSituation_ Vessel.**Situation**
+    Get the situation the vessel is in, for example orbiting or landed.
+
  * _[Flight](#flight-objects)_ Vessel.**OrbitalFlight**  
    Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
    the orbital reference frame.
