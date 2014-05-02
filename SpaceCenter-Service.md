@@ -1,4 +1,4 @@
-> Note: this is a work-in-progress, and does not necessarily match what has currently been implemented. However, the [example python script](/djungelorm/krpc/blob/master/python/bin/example.py) should be up to date.
+> Note: this is a work-in-progress, and does not necessarily match what has currently been implemented. However, the [example python script](/djungelorm/krpc/blob/v0.1.0/python/bin/example.py) should be up to date.
 
 The SpaceCenter service provides basic functionality to interact with vessels in
 Kerbal Space Program.
