@@ -54,10 +54,10 @@ A _Vessel_ object is used to interact with a vessel KSP. This includes getting o
  * _string_ Vessel.**Name**  
    Get/set the name of the vessel.
 
- * _[VesselType](#vessel-type-enum)_ Vessel.**Type**  
+ * _[VesselType](#vesseltype)_ Vessel.**Type**  
    Get/set the type of the vessel.
 
- * _[VesselSituation](#vessel-situation-enum)_ Vessel.**Situation**  
+ * _[VesselSituation](#vesselsituation)_ Vessel.**Situation**  
    Get the situation the vessel is in, for example orbiting or landed.
 
  * _double_ Vessel.**MET**  
@@ -453,7 +453,7 @@ All of this functionality can be achieved using other commands.
 
 ### Enumeration Types
 
-#### VesselType Enum
+#### VesselType
 
 Represents the type of a vessel.
 
@@ -475,7 +475,7 @@ else:
     print 'It is NOT a station'
 ```
 
-#### VesselSituation Enum
+#### VesselSituation
 
 Represents the situation that a vessel is in.
 
