@@ -47,7 +47,7 @@ conn.space_center.warp_to (conn.space_center.ut + 3600)
 
 ### Vessel Objects
 
-A _Vessel_ object is used to interact with a vessel KSP. This includes getting orbital and flight data, manipulating control inputs and managing resources.
+A _Vessel_ object is used to interact with a vessel in KSP. This includes getting orbital and flight data, manipulating control inputs and managing resources.
 
 #### Properties
 
