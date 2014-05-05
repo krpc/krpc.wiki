@@ -14,7 +14,7 @@ vessel.auto_pilot.set_rotation(90, 90)
 vessel.control.activate_next_stage()
 print 'Liftoff!'
 
-while vessel.resources.amount('SolidFuel', stage=1) > 0.1:
+while vessel.resources.amount('SolidFuel', stage=1, cumulative=False) > 0.1:
     pass
 vessel.control.activate_next_stage()
 print 'Booster stage separated.'
