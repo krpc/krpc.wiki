@@ -488,6 +488,16 @@ Represents the situation that a vessel is in.
  * Splashed
  * SubOrbital
 
+#### ReferenceFrame
+ 
+ * Orbital
+ * Surface
+ * SurfaceVelocity
+ * Target
+ * TargetVelocity
+ * Maneuver
+ * Docking
+
 ### Vector Types
 
 TODO: description of protobuf message type _Geometry.Vector3_
