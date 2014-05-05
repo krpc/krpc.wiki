@@ -22,6 +22,9 @@ vessel = ksp.space_center.active_vessel
  * [Celestial Body Objects](#celestial-body-objects)
  * [Auto-Pilot Objects](#auto-pilot-objects)
  * [Enumeration Types](#enumeration-types)
+  * [VesselType](#vesseltype)
+  * [VesselSituation](#vesselsituation)
+  * [ReferenceFrame](#referenceframe)
  * [Vector Types](#vector-types)
 
 #### Global Properties
