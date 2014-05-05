@@ -82,22 +82,11 @@ A _Vessel_ object is used to interact with a vessel KSP. This includes getting o
 
 ### Flight Objects
 
-A _Flight_ object is used to get flight telemetry for a vessel.
-This includes altitude above sea level, the direction the vessel is pointing in
-and it's velocity.
+A _Flight_ object is used to get flight telemetry for a vessel. This includes altitude above sea level, the direction the vessel is pointing in and it's velocity.
 
-> Note: To get orbital information for a vessel, such as the apoapsis altitude
-  or prograde direction, use an _[Orbit](#orbit-objects)_ object obtained via a
-  call to [Vessel.**Orbit**](#vessel-objects)
+> Note: To get orbital information for a vessel, such as the apoapsis altitude or inclination, use an _[Orbit](#orbit-objects)_ object obtained via a call to [Vessel](#vessel-objects).**Orbit**.
 
-The information returned by a _Flight_ object is relative to some 'reference frame'.
-For example, the information returned by a _Flight_ object obtained by a call to
-Vessel.**SurfaceFlight** is relative to the surface of the body the vessel is
-currently orbiting.
-Alternatively, the information returned by a _Flight_ object obtained by a call
-to Vessel.**OrbitalFlight** is relative to the body the vessel is currently
-orbiting (but without taking the rotation of the surface of the body into
-account).
+The information returned by a _Flight_ object is relative to a chosen 'reference frame'. For example, the information returned by a _Flight_ object obtained by a call to Vessel.**Flight**() is relative to the surface of the body the vessel is currently orbiting. Alternatively, the information returned by a _Flight_ object obtained by a call to Vessel.**Flight**(ReferenceFrame.SurfaceVelocity) is relative to the body the vessel is currently orbiting, taking into account rotation of the body.
 
 #### Properties
 
@@ -108,25 +97,16 @@ account).
    Gets the altitude above the surface of the body in meters.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**Velocity**  
-   Gets the velocity vector of the vessel, as a [_Geometry.Vector3_](#vector-types) object.
-   The magnitude of the vector is the speed of the vessel in meters per second.
-   The direction of the vector indicates the direction of the vessels motion.
+   Gets the velocity vector of the vessel, as a [_Geometry.Vector3_](#vector-types) object. The magnitude of the vector is the speed of the vessel in meters per second. The direction of the vector indicates the direction of the vessels motion.
 
  * _double_ Flight.**Speed**  
-   Gets the speed of the vessel in meters per second.
-   This is the magnitude of Flight.Velocity.
+   Gets the speed of the vessel in meters per second. This is the magnitude of Flight.**Velocity**.
 
  * _double_ Flight.**HorizontalSpeed**  
-   Gets the horizontal speed of the vessel in meters per second.
-   This is the component of the vessels velocity perpendicular to Flight.**UpDirection**.
-   For example, relative to the surface of the body being orbited, this is the
-   horizontal speed over the body's surface.
+   Gets the horizontal speed of the vessel in meters per second. This is the component of the vessels velocity perpendicular to Flight.**UpDirection**. For example, relative to the surface of the body being orbited, this is the horizontal speed over the body's surface.
 
  * _double_ Flight.**VerticalSpeed**  
-   Gets the vertical speed of the vessel in meters per second.
-   This is the component of the vessels velocity in the direction of Flight.**UpDirection**.
-   For example, relative to the surface of the body being orbited, this is the
-   vertical speed relative to the surface of the body.
+   Gets the vertical speed of the vessel in meters per second. This is the component of the vessels velocity in the direction of Flight.**UpDirection**. For example, relative to the surface of the body being orbited, this is the vertical speed relative to the surface of the body.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**CenterOfMass**  
    Gets the position of the center of mass of the vessel.
@@ -135,29 +115,38 @@ account).
    Gets a unit vector indicating the direction that the vessel is pointing in.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**UpDirection**  
-   Gets a unit vector indicating the up direction.
-   This depends on the reference frame for the _Flight_ object.
-   For example, in the orbital reference frame, this is a vector pointing from
-   the center of the body being orbited to the center of mass of vessel.
-   In the surface reference frame, this is a vector perpendicular to the surface
-   of the body underneath the vessel.
+   Gets a unit vector indicating the up direction. This depends on the reference frame for the _Flight_ object. For example, in the orbital reference frame, this is a vector pointing from the center of the body being orbited to the center of mass of vessel. In the surface reference frame, this is a vector perpendicular to the surface of the body underneath the vessel.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**NorthDirection**  
    Gets a unit vector indicating the direction towards north, in the current
-   reference frame.
-   This is perpendicular to Flight.**UpDirection**.
+   reference frame. This is perpendicular to Flight.**UpDirection**.
 
  * _double_ Pitch  
-   Gets the pitch angle of the vessel in degrees, between -90&deg; and +90&deg;
-   relative to the horizon.
+   Gets the pitch angle of the vessel in degrees, between -90&deg; and +90&deg; relative to the horizon.
 
  * _double_ Heading  
-   Gets the heading angle of the vessel in degrees, between 0&deg; and 360&deg;
-   relative to the north direction.
+   Gets the heading angle of the vessel in degrees, between 0&deg; and 360&deg; relative to the north direction.
 
  * _double_ Roll  
-   Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg;
-   relative to the horizon.
+   Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg; relative to the horizon.
+
+ * [_Geometry.Vector3_](#vector-types) Flight.**Prograde**  
+   Gets a unit vector pointing in the prograde direction (direction of motion).
+
+ * [_Geometry.Vector3_](#vector-types) Flight.**Retrograde**  
+   Gets a unit vector pointing in the retrograde direction.
+
+ * [_Geometry.Vector3_](#vector-types) Flight.**Normal**  
+   Gets a unit vector pointing in the direction normal to the orbit.
+
+ * [_Geometry.Vector3_](#vector-types) Flight.**NormalNeg**  
+   Gets a unit vector pointing in a direction opposite to Flight.**Normal**.
+
+ * [_Geometry.Vector3_](#vector-types) Flight.**Radial**  
+   Gets a unit vector pointing in the radial direction to the orbit.
+
+ * [_Geometry.Vector3_](#vector-types) Flight.**RadialNeg**  
+   Gets a unit vector pointing in a direction opposite to Flight.**Radial**.
 
 #### Examples
 
@@ -165,14 +154,14 @@ account).
 ```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
-orbital_speed = vessel.orbital_flight.speed
+orbital_speed = vessel.flight(ksp.space_center.ReferenceFrame.orbital).speed
 ```
 
 ##### Getting the vertical speed of a vessel relative to the surface
 ```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
-surface_speed = vessel.surface_flight.vertical_speed
+surface_speed = vessel.flight().vertical_speed
 ```
 
 ### Orbit Objects
@@ -233,24 +222,6 @@ a vessel.
 
  * _double_ Orbit.**MeanAnomalyAtEpoch**  
    Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
-
- * [_Geometry.Vector3_](#vector-types) Orbit.**Prograde**  
-   Gets a unit vector pointing in the prograde direction (direction of motion).
-
- * [_Geometry.Vector3_](#vector-types) Orbit.**Retrograde**  
-   Gets a unit vector pointing in the retrograde direction (opposite to the direction of motion).
-
- * [_Geometry.Vector3_](#vector-types) Orbit.**Normal**  
-   Gets a unit vector pointing in the direction normal to the orbit.
-
- * [_Geometry.Vector3_](#vector-types) Orbit.**NormalNeg**  
-   Gets a unit vector pointing in a direction opposite to Orbit.**Normal**.
-
- * [_Geometry.Vector3_](#vector-types) Orbit.**Radial**  
-   Gets a unit vector pointing in the radial direction to the orbit.
-
- * [_Geometry.Vector3_](#vector-types) Orbit.**RadialNeg**  
-   Gets a unit vector pointing in a direction opposite to Orbit.**Radial**.
 
 ### Control Objects
 
