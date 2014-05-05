@@ -457,7 +457,7 @@ All of this functionality can be achieved using other commands.
 
 Represents the type of a vessel.
 
- * Ship,
+ * Ship
  * Station
  * Lander
  * Probe
