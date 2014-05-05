@@ -90,6 +90,9 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
 
 #### Properties
 
+ * _double_ Flight.**GForce**  
+   Get the current G force acting on the vessel in ms^2.
+
  * _double_ Flight.**Altitude**  
    Gets the altitude above sea level in meters.
 
