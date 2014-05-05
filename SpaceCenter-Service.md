@@ -25,24 +25,24 @@ vessel = ksp.space_center.active_vessel
  * _void_ SpaceCenter.**WarpTo** (_double_ UT, _double_ maxRate = 100000)  
    Warps to the given universal time in seconds.
 
-#### Example
+#### Examples
 
 ```python
 import krpc
 
 # Connect to the server
-ksp = krpc.connect()
+conn = krpc.connect()
 
 # Print out the name of the active vessel
-vessel = ksp.space_center.active_vessel
+vessel = conn.space_center.active_vessel
 print vessel.name
 
 # Print out the mass of Kerbin
-kerbin = ksp.space_center.body('Kerbin')
+kerbin = conn.space_center.body('Kerbin')
 print kerbin.mass
 
 # Time warp to 1 hour (3600 seconds) from now
-ksp.space_center.warp_to (ksp.space_center.ut + 3600)
+conn.space_center.warp_to (conn.space_center.ut + 3600)
 ```
 
 ### Vessel Objects
