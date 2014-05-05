@@ -47,48 +47,38 @@ ksp.space_center.warp_to (ksp.space_center.ut + 3600)
 
 ### Vessel Objects
 
-A _Vessel_ object is used to interact with a vessel KSP.
-This includes getting orbital and flight data, manipulating control inputs and
-managing resources.
+A _Vessel_ object is used to interact with a vessel KSP. This includes getting orbital and flight data, manipulating control inputs and managing resources.
 
 #### Properties
 
  * _string_ Vessel.**Name**  
    Get/set the name of the vessel.
 
- * _VesselType_ Vessel.**Type**  
+ * _[VesselType](#vessel-type-enum)_ Vessel.**Type**  
    Get/set the type of the vessel.
 
- * _VesselSituation_ Vessel.**Situation**  
-    Get the situation the vessel is in, for example orbiting or landed.
+ * _[VesselSituation](#vessel-situation-enum)_ Vessel.**Situation**  
+   Get the situation the vessel is in, for example orbiting or landed.
+
+ * _double_ Vessel.**MET**  
+   Get the mission elapsed time in seconds.
 
  * _[Vessel](#vessel-objects)_ Vessel.**Target**  
-   Get/set the current target vessel.
-   Returns null if there is no target.
-   Must be different to the current vessel.
+   Get/set the current target vessel. Returns null if there is no target. Must be different to the current vessel.
 
  * _[Orbit](#orbit-objects)_ Vessel.**Orbit**  
-   Gets an _[Orbit](#orbit-objects)_ object used to get orbital data.
-   This data is in world coordinates, independent of reference frame.
+   Gets an _[Orbit](#orbit-objects)_ object used to get orbital data. This data is in world coordinates, independent of reference frame.
 
  * _[Control](#control-objects)_ Vessel.**Control**  
-   Gets a _[Control](#control-objects)_ object used to manipulate the control
-   inputs, such as pitch/yaw/roll control and RCS for the vessel.
+   Gets a _[Control](#control-objects)_ object used to manipulate the control inputs, such as pitch/yaw/roll control and RCS for the vessel.
 
  * _[Resources](#resources-objects)_ Vessel.**Resources**  
-   Gets a _[Resources](#resources-objects)_ object, used to get information
-   about resources on the vessel, and manage them. For example moving resources
-   between parts.
-
- * _[Parts](#parts-objects)_ Vessel.**Parts**  
-   Gets a _[Parts](#parts-objects)_ object, used to get information about
-   individual parts on a vessel.
+   Gets a _[Resources](#resources-objects)_ object, used to get information about resources on the vessel, and manage them. For example moving resources between parts.
 
 #### Methods
 
- * _[Flight](#flight-objects)_ Vessel.**Flight** (_ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
-   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in
-   the specified reference frame. By default, uses the surface reference frame.
+ * _[Flight](#flight-objects)_ Vessel.**Flight** (_[ReferenceFrame](#reference-frame-enum)_ referenceFrame = _[ReferenceFrame](#reference-frame-enum)_.Surface)  
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the surface reference frame.
 
 ### Flight Objects
 
