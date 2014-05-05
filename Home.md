@@ -42,7 +42,9 @@ There are two components that you need to install:
 
   `pip install krpc`
 
-  Alternatively it can be installed from source, by [downloading the latest release from pypi](https://pypi.python.org/pypi/krpc).
+  Alternatively it can be installed from source, by [downloading the latest release from pypi](https://pypi.python.org/pypi/krpc). When installing from source, you will also need to install protobuf using:
+
+  `pip install protobuf`
 
 ### Python Scripting
 
