@@ -1,11 +1,8 @@
 > Note: this is a work-in-progress, and does not necessarily match what has currently been implemented. However, the [example python script](/djungelorm/krpc/blob/v0.1.0/python/bin/example.py) should be up to date.
 
-The SpaceCenter service provides basic functionality to interact with vessels in
-Kerbal Space Program.
-This includes controlling the vessel, managing it's resources, planning
-manoever nodes and basic auto-piloting.
+The SpaceCenter service provides basic functionality to interact with vessels in Kerbal Space Program. This includes controlling the vessel, managing it's resources, planning manoever nodes and basic auto-piloting.
 
-> Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). For example to get the value of property _Vessel_&nbsp;SpaceCenter.**ActiveVessel** using the python client would look something like:
+> Note: The python client automatically renames properties and procedures to use [snake_case] http://en.wikipedia.org/wiki/Snake_case). For example to get the value of property Vessel_&nbsp;SpaceCenter.**ActiveVessel** using the python client would look something like:
 ```python
 import krpc
 ksp = krpc.connect()
@@ -22,6 +19,9 @@ vessel = ksp.space_center.active_vessel
 
 #### Global Procedures
 
+ * _[CelestialBody](#celestial-body-objects)_ SpaceCenter.**Body** (_string_ name)  
+   Gets a _[CelestialBody](#celestial-body-objects)_ object for the planet or moon with the given name.
+
  * _void_ SpaceCenter.**WarpTo** (_double_ UT, _double_ maxRate = 100000)  
    Warps to the given universal time in seconds.
 
@@ -36,6 +36,10 @@ ksp = krpc.connect()
 # Print out the name of the active vessel
 vessel = ksp.space_center.active_vessel
 print vessel.name
+
+# Print out the mass of Kerbin
+kerbin = ksp.space_center.body('Kerbin')
+print kerbin.mass
 
 # Time warp to 1 hour (3600 seconds) from now
 ksp.space_center.warp_to (ksp.space_center.ut + 3600)
