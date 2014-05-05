@@ -77,7 +77,7 @@ A _Vessel_ object is used to interact with a vessel KSP. This includes getting o
 
 #### Methods
 
- * _[Flight](#flight-objects)_ Vessel.**Flight** (_[ReferenceFrame](#reference-frame-enum)_ referenceFrame = _[ReferenceFrame](#reference-frame-enum)_.Surface)  
+ * _[Flight](#flight-objects)_ Vessel.**Flight** (_[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Surface)  
    Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the surface reference frame.
 
 ### Flight Objects
@@ -442,10 +442,10 @@ All of this functionality can be achieved using other commands.
 
 #### Methods
 
- * _void_ AutoPilot.**SetRotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
+ * _void_ AutoPilot.**SetRotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Surface)  
    Points the vessels UpDirection in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the surface reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
 
- * _void_ AutoPilot.**SetDirection** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _ReferenceFrame_ referenceFrame = _ReferenceFrame_.Surface)  
+ * _void_ AutoPilot.**SetDirection** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Surface)  
    Points the vessels UpDirection along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the surface reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
 
  * _void_ AutoPilot.**ClearHeading** ()  
