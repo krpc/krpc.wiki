@@ -379,7 +379,7 @@ Created using a Control object.
 
 #### Properties
 
- * _???_ Resources.**ResourceNames**  
+ * _Schema.Resources.Names_ Resources.**ResourceNames**  
    Gets a list of resource names that are present for the current vessel.
 
 #### Methods
@@ -398,22 +398,52 @@ Created using a Control object.
    If stage is non-zero, returns the amount of resource that is present in the
    given stage.
 
- * _double_ Resources.**Rate** (_string_ name)  
-   Get the rate of change of a resource that is present in the vessel.
+### Celestial Body Objects
 
-### Parts Objects
+Represents a celestial body. Used to get things like the equatorial radius or mass of planets/moon in the solar system.
 
-Needs functionality to:
- - get amount of resource in a part
- - transfer resources between parts
- - activate actions on parts
+#### Properties
 
-### Body Objects
+ * _string_ CelestialBody.**Name**  
+   The name of the body.
 
-Represents a celestial body. Used to get things like the equatorial radius or
-mass of bodies in the Kerbol system.
+ * _double_ CelestialBody.**Mass**  
+   The mass of the body in kilograms.
 
-TODO
+ * _double_ CelestialBody.**GravitationalParameter**  
+   The [standard gravitational parameter](http//en.wikipedia.org/wiki/Standard_gravitational_parameter) of the body in m^3s^-2.
+
+ * _double_ CelestialBody.**SurfaceGravity**  
+   Acceleration due to gravity on the surface in m/s^2.
+
+ * _double_ CelestialBody.**RotationalPeriod**  
+   Rotational period of the body in seconds.
+
+ * _double_ CelestialBody.**EquatorialRadius**  
+   Equatorial radius of the body in meters.
+
+ * _double_ CelestialBody.**SphereOfInfluence**  
+   Radius of the sphere of influence of the body in meters.
+
+ * _[Orbit](#orbit-objects)_ CelestialBody.**Orbit**  
+   The orbit of the body.
+
+ * _bool_ CelestialBody.**HasAtmosphere**  
+   True if the body has an atmosphere.
+
+ * _double_ CelestialBody.**AtmospherePressure**  
+   Pressure of the atmosphere at the surface in kPa.
+
+ * _double_ CelestialBody.**AtmosphereScaleHeight**  
+   [Scale height](http://wiki.kerbalspaceprogram.com/wiki/Kerbin#Atmosphere) of the atmosphere in meters.
+
+ * _double_ CelestialBody.**AtmosphereMaxAltitude**  
+   Maximum altitude of the atmosphere in meters.
+
+#### Methods
+
+ * _boolean_ Resources.**HasResource** (_string_ name)  
+   Returns true if the vessel can store the given resource.
 
 ### Auto-pilot
 
