@@ -400,10 +400,9 @@ Represents a celestial body. Used to get things like the equatorial radius or ma
  * _boolean_ Resources.**HasResource** (_string_ name)  
    Returns true if the vessel can store the given resource.
 
-### Auto-pilot
+### Auto-Pilot Objects
 
-High-level auto-pilot utilities.
-All of this functionality can be achieved using other commands.
+These objects provide high-level auto-pilot utilities for a given vessel.
 
 #### Methods
 
