@@ -67,7 +67,7 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
    Get/set the current target vessel. Returns null if there is no target. Must be different to the current vessel.
 
  * _[Orbit](#orbit-objects)_ Vessel.**Orbit**  
-   Gets an _[Orbit](#orbit-objects)_ object used to get orbital data. This data is in world coordinates, independent of reference frame.
+   Gets an _[Orbit](#orbit-objects)_ object containing information about the vessel's orbit.
 
  * _[Control](#control-objects)_ Vessel.**Control**  
    Gets a _[Control](#control-objects)_ object used to manipulate the control inputs, such as pitch/yaw/roll control and RCS for the vessel.
