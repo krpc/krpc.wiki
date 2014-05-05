@@ -1,6 +1,6 @@
 > Note: this is a work-in-progress, and does not necessarily match what has currently been implemented. However, the [example python script](/djungelorm/krpc/blob/v0.1.0/python/bin/example.py) should be up to date.
 
-The SpaceCenter service provides basic functionality to interact with vessels in Kerbal Space Program. This includes controlling the vessel, managing it's resources, planning manoever nodes and basic auto-piloting.
+The SpaceCenter service provides basic functionality to interact with vessels in Kerbal Space Program. This includes controlling the vessel, managing it's resources, planning maneuver nodes and basic auto-piloting.
 
 > Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). For example to get the value of property SpaceCenter.**ActiveVessel** using the python client would look something like:
 ```python
@@ -274,14 +274,14 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
    Toggles the state of the given action group (a value between 1 and 9 inclusive).
 
  * _[Node](#node-objects)_ Control.**AddNode** (_double_ UT, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
-   Creates a manoever node at the given univeral time, and returns a _[Node](#node-objects)_ object that can be used to modify it. Optionally sets the magnitude of the delta-v for the manoever node in the prograde, normal and radial directions.
+   Creates a maneuver node at the given univeral time, and returns a _[Node](#node-objects)_ object that can be used to modify it. Optionally sets the magnitude of the delta-v for the maneuver node in the prograde, normal and radial directions.
 
  * _void_ Control.**RemoveNodes** ()  
-   Removes all manoever nodes.
+   Removes all maneuver nodes.
 
 ### Node Objects
 
-Represents a manoever node.
+Represents a maneuver node.
 Created using a Control object.
 
 #### Properties
@@ -296,21 +296,19 @@ Created using a Control object.
    Gets/sets the magnitude of the delta-v in the radial direction.
 
  * _Geometry.Vector3_ Node.**Vector**  
-   Gets/sets the vector for the manoever.
-   The magnitude of the vector is the delta-v in meters per second.
-   The direction of the vector is the direction of the manoever.
+   Gets/sets the vector for the maneuver. The magnitude of the vector is the delta-v in meters per second. The direction of the vector is the direction of the maneuver.
 
  * _Geometry.Vector3_ Node.**Direction**  
-   Gets/sets the direction of the manoever.
+   Gets/sets the direction of the maneuver.
 
  * _double_ Node.**DeltaV**  
-   Gets/sets the delta-v of the manoever in meters per second.
+   Gets/sets the delta-v of the maneuver in meters per second.
 
  * _double_ Node.**UT**  
-   Gets/sets the universal time at which the manoever will occur.
+   Gets/sets the universal time at which the maneuver will occur.
 
  * _double_ Node.**TimeTo**  
-   Gets the time until the manoever node will be encountered, in seconds.
+   Gets the time until the maneuver node will be encountered, in seconds.
 
 #### Procedures
 
