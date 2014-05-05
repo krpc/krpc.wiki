@@ -169,33 +169,26 @@ surface_speed = vessel.flight().vertical_speed
 
 ### Orbit Objects
 
-An _Orbit_ object encapsulate all of the information that describes the orbit of
-a vessel.
+An _Orbit_ object encapsulate all of the information that describes the orbit of a vessel or celestial body.
 
 #### Properties
 
  * _string_ Orbit.**Body**  
-   Gets the name of the body around which the vessel is orbiting.
+   Gets the name of the body around which the object is orbiting.
 
  * _double_ Orbit.**Apoapsis**  
-   Gets the apoapsis of the orbit, in meters from the center of the body being
-   orbited.
-   > Note: For the apoapsis altitude reported on the in-game map view, see
-   > Orbit.**ApoapsisAltitude** instead.
+   Gets the apoapsis of the orbit, in meters from the center of the body being orbited.
+   > Note: For the apoapsis altitude reported on the in-game map view, see Orbit.**ApoapsisAltitude** instead.
 
  * _double_ Orbit.**Periapsis**  
-   Gets the periapsis of the orbit, in meters from the center of the body being
-   orbited.
-   > Note: For the periapsis altitude reported on the in-game map view, see
-   > Orbit.**PeriapsisAltitude** instead.
+   Gets the periapsis of the orbit, in meters from the center of the body being orbited.
+   > Note: For the periapsis altitude reported on the in-game map view, see Orbit.**PeriapsisAltitude** instead.
 
  * _double_ Orbit.**ApoapsisAltitude**  
-   Gets the apoapsis of the orbit in meters above sea level of the body being orbited.
-   This is equal to Orbit.**Apoapsis** minus the equatorial radius of the body.
+   Gets the apoapsis of the orbit in meters above sea level of the body being orbited. This is equal to Orbit.**Apoapsis** minus the equatorial radius of the body.
 
  * _double_ Orbit.**PeriapsisAltitude**  
-   Gets the periapsis of the orbit in meters from the sea level of the body being orbited.
-   This is equal to Orbit.**Periapsis** minus the equatorial radius of the body.
+   Gets the periapsis of the orbit in meters from the sea level of the body being orbited. This is equal to Orbit.**Periapsis** minus the equatorial radius of the body.
 
  * _double_ Orbit.**SemiMajorAxis**  
    Gets the semi-major axis of the orbit in meters from the center of the body being orbited.
@@ -216,21 +209,17 @@ a vessel.
    Gets the inclination of the orbit in degrees.
 
  * _double_ Orbit.**LongitudeOfAscendingNode**  
-   Gets the [longitude of ascending node](http://en.wikipedia.org/wiki/Longitude_of_the_ascending_node)
-   in degrees.
+   Gets the [longitude of ascending node](http://en.wikipedia.org/wiki/Longitude_of_the_ascending_node) in degrees.
 
  * _double_ Orbit.**ArgumentOfPeriapsis**  
-   Gets the [argument of periapsis](http://en.wikipedia.org/wiki/Argument_of_periapsis)
-   in degrees.
+   Gets the [argument of periapsis](http://en.wikipedia.org/wiki/Argument_of_periapsis) in degrees.
 
  * _double_ Orbit.**MeanAnomalyAtEpoch**  
    Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
 
 ### Control Objects
 
-A _Control_ object is used to manipulate the controls of a vessel.
-This includes adjusting the throttle, enabling/disabling systems such as SAS and
-RCS, or altering the direction in which the vessel is pointing.
+A _Control_ object is used to manipulate the controls of a vessel. This includes adjusting the throttle, enabling/disabling systems such as SAS and RCS, or altering the direction in which the vessel is pointing.
 
 #### Properties
 
@@ -253,38 +242,30 @@ RCS, or altering the direction in which the vessel is pointing.
    A value between 0 and 1, to set the throttle.
 
  * _double_ Control.**Forward**  
-   A value between -1 and 1 controlling forward/reverse movement. Equivalent to
-   the h,n keys.
+   A value between -1 and 1 controlling forward/reverse movement. Equivalent to the h,n keys.
 
  * _double_ Control.**Up**  
-   A value between -1 and 1 controlling up/down movement. Equivalent to the i,k
-   keys.
+   A value between -1 and 1 controlling up/down movement. Equivalent to the i,k keys.
 
  * _double_ Control.**Sideways**  
-   A value between -1 and 1 controlling left/right movement. Equivalent to the
-   j,l keys.
+   A value between -1 and 1 controlling left/right movement. Equivalent to the j,l keys.
 
  * _double_ Control.**Pitch**  
-   A value between -1 and 1 controlling pitch movement. Equivalent to the w,s
-   keys.
+   A value between -1 and 1 controlling pitch movement. Equivalent to the w,s keys.
 
  * _double_ Control.**Roll**  
-   A value between -1 and 1 controlling roll movement. Equivalent to the q,e
-   keys.
+   A value between -1 and 1 controlling roll movement. Equivalent to the q,e keys.
 
  * _double_ Control.**Yaw**  
-   A value between -1 and 1 controlling yaw movement. Equivalent to the a,d
-   keys.
+   A value between -1 and 1 controlling yaw movement. Equivalent to the a,d keys.
 
 #### Methods
 
  * _void_ Control.**ActivateNextStage** ()  
-   Activates the next stage.
-   Equivalent to pressing the space bar.
+   Activates the next stage. Equivalent to pressing the space bar.
 
  * _boolean_ Control.**GetActionGroup** (_uint16_ group)  
-   Returns true if the given action group (a value between 1 and 9 inclusive) is
-   enabled.
+   Returns true if the given action group (a value between 1 and 9 inclusive) is enabled.
 
  * _boolean_ Control.**SetActionGroup** (_uint16_ group, _boolean_ state)  
    Sets the state of the given action group (a value between 1 and 9 inclusive).
@@ -293,10 +274,7 @@ RCS, or altering the direction in which the vessel is pointing.
    Toggles the state of the given action group (a value between 1 and 9 inclusive).
 
  * _[Node](#node-objects)_ Control.**AddNode** (_double_ UT, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
-   Creates a manoever node at the given univeral time, and returns a
-   _[Node](#node-objects)_ object that can be used to modify it.
-   Optionally sets the magnitude of the delta-v for the manoever node in the prograde, normal and
-   radial directions.
+   Creates a manoever node at the given univeral time, and returns a _[Node](#node-objects)_ object that can be used to modify it. Optionally sets the magnitude of the delta-v for the manoever node in the prograde, normal and radial directions.
 
  * _void_ Control.**RemoveNodes** ()  
    Removes all manoever nodes.
