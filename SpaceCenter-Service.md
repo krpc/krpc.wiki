@@ -9,6 +9,21 @@ ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
 ```
 
+#### Contents
+
+ * [Global Properties](#global-properties)
+ * [Global Procedures](#global-procedures)
+ * [Vessel Objects](#vessel-objects)
+ * [Flight Objects](#flight-objects)
+ * [Orbit Objects](#orbit-objects)
+ * [Control Objects](#control-objects)
+ * [Node Objects](#node-objects)
+ * [Resources Objects](#resources-objects)
+ * [Celestial Body Objects](#celestial-body-objects)
+ * [Auto-Pilot Objects](#auto-pilot-objects)
+ * [Enumeration Types](#enumeration-types)
+ * [Vector Types](#vector-types)
+
 #### Global Properties
 
  * _[Vessel](#vessel-objects)_ SpaceCenter.**ActiveVessel**  
