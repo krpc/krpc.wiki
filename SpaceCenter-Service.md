@@ -451,6 +451,43 @@ All of this functionality can be achieved using other commands.
  * _void_ AutoPilot.**ClearHeading** ()  
    Disengage a heading set using a previous call to AutoPilot.**SetRotation** or AutoPilot.**SetDirection**.
 
+### Enumeration Types
+
+#### VesselType Enum
+
+Represents the type of a vessel.
+
+ * Ship,
+ * Station
+ * Lander
+ * Probe
+ * Rover
+ * Base
+ * Debris
+
+##### Example
+
+```python
+# Check if the active vessel is a station:
+if ksp.space_center.active_vessel.type == krpc.space_center.VesselType.station:
+    print 'It is a station'
+else:
+    print 'It is NOT a station'
+```
+
+#### VesselSituation Enum
+
+Represents the situation that a vessel is in.
+
+ * Docked
+ * Escaping
+ * Flying
+ * Landed
+ * Orbiting
+ * PreLaunch
+ * Splashed
+ * SubOrbital
+
 ### Vector Types
 
 TODO: description of protobuf message type _Geometry.Vector3_
