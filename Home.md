@@ -1,6 +1,8 @@
-kRPC is a Remote Procedure Call server for Kerbal Space Program. It allows you to control the game using a scripting language, run outside of KSP.
+kRPC is a Remote Procedure Call server for Kerbal Space Program. It allows you to control the game using a scripting language, such as Python, run outside of KSP.
 
-kRPC is programming language and runtime agnostic. This means you can interact with it from any programming language (as long as it can communicate over a TCP connection) and you can run your program using any compiler/interpreter/virtual machine you like. A python client library is included with kRPC, and client libraries for further languages may be added in the future.
+kRPC is programming language and runtime agnostic. This means you can interact with it from any programming language (as long as it can communicate over a TCP connection) and you can run your program using any compiler/interpreter/virtual machine you like.
+
+However performing this communication manually is tricky. Therefore kRPC comes with a client library for Python to make using it easier. Client libraries for other languages may be added in the future.
 
 1. [Quick Start Guide](#quick-start-guide)
 2. [Installation](#installation)
