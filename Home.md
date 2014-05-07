@@ -11,6 +11,7 @@ However performing this communication manually is tricky. Therefore kRPC comes w
 5. [Writing 3rd Party Plugins](#writing-3rd-party-plugins)
 6. [Adding Support for New Languages](#adding-support-for-new-languages)
 7. [Connection Protocol](#connection-protocol)
+
 ### Quick Start Guide
 
 1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to you copy of KSP
