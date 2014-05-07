@@ -10,7 +10,7 @@ However performing this communication manually is tricky. Therefore kRPC comes w
 4. [kRPC Architecture](#krpc-architecture)
 5. [Writing 3rd Party Plugins](#writing-3rd-party-plugins)
 6. [Adding Support for New Languages](#adding-support-for-new-languages)
-
+7. [Connection Protocol](#connection-protocol)
 ### Quick Start Guide
 
 1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to you copy of KSP
@@ -83,3 +83,12 @@ the Service API.
 ### Adding Support for New Languages
 
 TODO
+
+### Connection Protocol
+
+ * kRPC starts a TCP server (when you click start server in the GUI) that listens for connections from 127.0.0.1:50000 (by default).
+ * When a client connects, it sends an 8 byte hello message to the server.
+ * If the message is incorrect, or the server doesn't receive enough data within 15 seconds, the connection is terminated.
+ * The client then sends a UTF-8 encoded string identifier (up to 32 bytes) to the server.
+ * If the identifier is a valid string, a pop-up appears in game (showing the identifier and IP address of the client) requesting the player to allow or deny the connection.
+ * If the connection is allowed, further data received by the server is deserialized using [protocol buffers](https://developers.google.com/protocol-buffers/). Valid requests result in an appropriate server response, and invalid ones or malformed data result in an error response being sent to the client.
