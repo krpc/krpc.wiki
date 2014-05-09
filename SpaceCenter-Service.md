@@ -467,7 +467,7 @@ Represents the situation that a vessel is in.
 
 ### Vector Types
 
-3D vectors are represented using _Geometry.Vector3_ objects. The components of the vector can be accessed via the propertie x, y and z. For example, in python:
+3D vectors are represented using _Geometry.Vector3_ objects. The components of the vector can be accessed via the properties x, y and z. For example, in python:
 
 ```python
 import krpc
