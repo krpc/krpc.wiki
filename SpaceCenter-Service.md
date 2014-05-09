@@ -467,4 +467,10 @@ Represents the situation that a vessel is in.
 
 ### Vector Types
 
-TODO: description of protobuf message type _Geometry.Vector3_
+3D vectors are represented using _Geometry.Vector3_ objects. The components of the vector can be accessed via the propertie x, y and z. For example, in python:
+
+```python
+import krpc
+p = krpc.space_center.active_vessel.flight().prograde
+print p.x, p.y, p.z
+```
