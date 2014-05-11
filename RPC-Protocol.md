@@ -250,9 +250,9 @@ The fields are:
  * `name` - the name of the procedure
  * `parameters` - a list of `Parameter` messages containing details of the procedure's parameters, with the following fields:
    * `name` - the name of the parameter, to allow parameter passing by name
-   * `type` - the [type](#type) of the parameter
+   * `type` - the [type](#type-names) of the parameter
    * `default_argument` - the value of the default value of the parameter, (encoded using Protocol Buffer format)[#value-encoding], or blank if the parameter has no default value.
- * `return_type` - the [return type](#type) of the procedure
+ * `return_type` - the [return type](#type-names) of the procedure
  * `attributes` - the procedure's [attributes](#attributes)
 
 ##### Classes
@@ -286,11 +286,15 @@ message EnumerationValue {
 Additional type information about procedures is encoded as attribute strings. This includes indicating that the procedure implements a method call for a class, or that one of it's parameters is a proxy object.
 
 The attributes are as follows:
- * ReturnType._[type-name](#type)_
- * ParameterType(_parameter-position_)._[type-name](#type)_
+ * ReturnType._[type-name](#type-names)_
+ * ParameterType(_parameter-position_)._[type-name](#type-names)_
  * Class.Property.Set(_property-name_)
  * Property.Get(_property-name_)
  * Property.Set(_property-name_)
  * Class.Method(_class-name_)
  * Class.Property.Get(_property-name_)
  * Class.Property.Set(_property-name_)
+
+### Type Names
+
+TODO
