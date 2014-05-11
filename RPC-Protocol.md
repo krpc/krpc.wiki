@@ -4,7 +4,6 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
  2. [Invoking Remote Procedures](#invoking-remote-procedures)
     1. [Anatomy of a Request](#anatomy-of-a-request)
     2. [Anatomy of a Response](#anatomy-of-a-response)
-    3. [Example](#example)
  3. [Value Encoding](#value-encoding)
  4. [kRPC Service](#krpc-service)
     1. [GetStatus](#getstatus)
@@ -97,10 +96,6 @@ The fields are:
  * `return_value` - The value returned by the remote procedure encoded in protocol buffer format, or blank if the procedure does not return a value or an error occurred.
 
 See [value encoding](#value-encoding) for details on how to unserialize the return value.
-
-#### Example
-
-TODO
 
 ### Value Encoding
 
