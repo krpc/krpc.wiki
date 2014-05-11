@@ -210,7 +210,7 @@ This contains a single field, which is a list of `Service` messages with informa
 
 Details about a service are given by `Service` message, with the format:
 
-```
+```protobuf
 message Service {
   required string name = 1;
   repeated Procedure procedures = 2;
@@ -258,6 +258,7 @@ The fields are:
 ##### Classes
 
 Details about each `KRPCClass` are specified in a `Class` message, with the format:
+
 ```protobuf
 message Class {
   required string name = 1;
@@ -267,6 +268,7 @@ message Class {
 ##### Enumerations
 
 Details about each `KRPCEnumeration` are specified in a `Class` message, with the format:
+
 ```protobuf
 message Enumeration {
   required string name = 1;
