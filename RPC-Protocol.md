@@ -146,9 +146,13 @@ response.ParseFromString(data)
 if response.HasField('error'):
     print 'ERROR:', response.error
 
-# Print out the version string
+# Decode the return value as a Status message
 else:
-    print response.version
+    status = krpc.schema.KRPC.Status()
+    status.ParseFromString(response.return_value)
+
+    # Print out the version string from the Status message
+    print status.version
 ```
 
 ### Value Encoding
