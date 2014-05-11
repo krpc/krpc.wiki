@@ -127,11 +127,11 @@ message DictionaryEntry {
 
 ### KRPC Service
 
-The server provides a services called 'KRPC' containing RPCs used to retrieve information about the server.
+The server provides a service called 'KRPC' containing procedures that can be used to retrieve information about the server.
 
 #### GetStatus
 
-The `GetStatus` procedure returns a Protocol Buffer message with the format:
+The `GetStatus` procedure returns status information about the server. It returns a Protocol Buffer message with the format:
 
 ```protobuf
 message Status {
@@ -139,18 +139,23 @@ message Status {
 }
 ```
 
-This contains the version string of the server.
+The field `version` is the version string of the server.
 
 #### GetServices
 
-The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and methods available on the server, and additional type information about each procedure. The format of the message is:
+The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and procedures provided by the server. It also provides additional type information about each procedure, in the form of [attributes](#attributes). The format of the message is:
+
 ```protobuf
 message Services {
   repeated Service services = 1;
 }
 ```
 
+This contains a single field, which is a list of `Service` messages with information about each service provided by the server.
+
 ##### Services
+
+Details about a service are given by `Service` message, with the format:
 
 ```
 message Service {
@@ -161,7 +166,7 @@ message Service {
 }
 ```
 
-Each `Service` message contains details of a given service. The fields are:
+The fields are:
  * `name` - the name of the service
  * `procedures` - a list of `Procedure` messages, one for each procedure defined by the service
  * `classes` - a list of `Class` messages, one for each `KRPCClass` defined by the service
@@ -171,7 +176,8 @@ Each `Service` message contains details of a given service. The fields are:
 
 ##### Procedures
 
-Details about a procedure are specified in a `Procedure` message, with the format:
+Details about a procedure are given by a `Procedure` message, with the format:
+
 ```protobuf
 message Procedure {
   required string name = 1;
@@ -189,8 +195,11 @@ message Parameter {
 
 The fields are:
  * `name` - the name of the procedure
- * `parameters` - a list of `Parameter` messages specifying each of the procedure's arguments
- * `return_type` - the return type of the procedure
+ * `parameters` - a list of `Parameter` messages containing details of the procedure's parameters, with the following fields:
+   * `name` - the name of the parameter, to allow parameter passing by name
+   * `type` - the [type](#type) of the parameter
+   * `default_argument` - the value of the default value of the parameter, (encoded using Protocol Buffer format)[#value-encoding], or blank if the parameter has no default value.
+ * `return_type` - the [return type](#type) of the procedure
  * `attributes` - the procedure's [attributes](#attributes)
 
 ##### Classes
