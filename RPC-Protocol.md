@@ -257,9 +257,12 @@ message Class {
 }
 ```
 
+The fields are:
+ * `name` - the name of the class.
+
 ##### Enumerations
 
-Details about each `KRPCEnum` are specified in a `Class` message, with the format:
+Details about each `KRPCEnum` are specified in an `Enumeration` message, with the format:
 
 ```protobuf
 message Enumeration {
@@ -272,6 +275,12 @@ message EnumerationValue {
   required int32 value = 2;
 }
 ```
+
+The fields are:
+ * `name` - the name of the enumeration.
+ * `values` - a list of `EnumerationValue` messages, indicating the values that the enumeration can be assigned. The fields are:
+   * `name` - the name associated with the value for the enumeration
+   * `value` - the possible value for the enumeration as a 32-bit integer
 
 ##### Attributes
 
