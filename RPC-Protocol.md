@@ -1,10 +1,10 @@
 Clients invoke Remote Procedure Calls by communicating with the server using Protocol Buffer messages sent over a TCP/IP connection. The Protocol Buffer language is documented here: https://developers.google.com/protocol-buffers/docs/proto
 
- * [Establishing a connection](#establishing-a-connection)
- * [Invoking Remote Procedures](#invoking-remote-procedures)
-  * [Anatomy of a Request](#anatomy-of-a-request)
-  * [Anatomy of a Response](#anatomy-of-a-response)
-  * [Example](#example)
+ 1. [Establishing a connection](#establishing-a-connection)
+ 2. [Invoking Remote Procedures](#invoking-remote-procedures)
+  1. [Anatomy of a Request](#anatomy-of-a-request)
+  2. [Anatomy of a Response](#anatomy-of-a-response)
+  3. [Example](#example)
 
 ### Establishing a connection
 
