@@ -159,7 +159,16 @@ else:
 
 ### Value Encoding
 
-Values passed as arguments or received as return values are encoded using the Protocol Buffer serialization format. All of the scalar value types supported [can be found here](https://developers.google.com/protocol-buffers/docs/proto#scalar).
+Values passed as arguments or received as return values are encoded using the Protocol Buffer serialization format.
+
+Documentation for this encoding can be found here:  
+https://developers.google.com/protocol-buffers/docs/encoding
+
+Protocol Buffer serialization libraries are available for C++/Java/Python here:  
+http://code.google.com/p/protobuf/downloads/list
+
+And there are implementations available for most popular languages here:  
+http://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
 
 ### KRPC Service
 
