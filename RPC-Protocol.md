@@ -1,1 +1,119 @@
+Clients invoke Remote Procedure Calls by communicating with the server using Protocol Buffer messages sent over a TCP/IP connection. The Protocol Buffer language is documented here: https://developers.google.com/protocol-buffers/docs/proto
+
+### Setting up a connection
+
+To establish a connection with the server, a client must do the following:
+
+ 1. Open a TCP socket to the server.
+
+ 2. Send this 8-byte hello message: `0x48 0x45 0x4C 0x4C 0x4F 0xBA 0xDA 0x55`
+    This message is used to check that the client is likely to be a kRPC client.
+
+ 3. Send a 32 byte message containing a string to identify the new connection.
+    This should be a UTF-8 encoded string, up to a maximum of 32 bytes in length.
+    If the string is shorter than 32 bytes, it should be padded with zeroes.
+
+For example, this python code will connect to the server at address 127.0.0.1:50000 using a blank identifier:
+
+```python
+import socket
+conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+conn.connect(('127.0.0.1', 50000))
+conn.send(b'\x48\x45\x4C\x4C\x4F\xBA\xDA\x55')
+conn.send(b'\x00' * 32)
+```
+
+### Invoking Remote Procedures
+
+Remote procedures are invoked by sending a request message to the server, and waiting for a response message. These messages are encoded using Protocol Buffers.
+
+The request message contains the name of the procedure to invoke, and the values
+of the arguments to pass it.
+The response message contains the value returned by the procedure, or is a blank response if the procedure does not return a value.
+
+Requests are processed in order of receipt.
+The next request will not be processed until the previous one completes and it's
+response has been received by the client.
+When there are multiple client connections, the requests are processed in round-robin order.
+
+### Anatomy of a Request
+
+A request is sent to the server using a `Request` Protocol Buffer message with the following format:
+
+```protobuf
+message Request {
+  required string service = 1;
+  required string procedure = 2;
+  repeated Argument arguments = 3;
+}
+
+message Argument {
+  required uint32 position = 1;
+  required bytes value = 2;
+}
+```
+
+The fields are:
+ * `service` - The name of the service in which the remote procedure is defined
+ * `procedure` - The name of the remote procedure to invoke
+ * `arguments` - A sequence of `Argument` messages containing the values of the procedure's arguments. The fields are:
+  * `position` - the zero-indexed position of the of the argument in the procedure's signature
+  * `value` - The value of the argument, encoded in Protocol Buffer format
+
+The `Argument` messages have a position field to allow values for default arguments to be omitted.
+
+See [value encoding](#value-encoding) for details on how to serialize the argument values.
+
+### Anatomy of a response
+
+A response is sent to the client using a `Response` Protocol Buffer message with the following format:
+
+```protobuf
+message Response {
+  required double time = 1;
+  optional string error = 2;
+  optional bytes return_value = 3;
+}
+```
+
+The fields are:
+ * `time` - The universal time (in seconds) when the request completed processing
+ * `error` - Blank if the remote procedure completed successfully, otherwise contains a description of the error encountered.
+ * `return_value` - The value returned by the remote procedure encoded in protocol buffer format, or blank if the procedure does not return a value or an error occurred.
+
+See [value encoding](#value-encoding) for details on how to unserialize the return value.
+
+### Value Encoding
+
+TODO
+
+### Collections
+
+Collections (lists, dictionaries, sets) are encoded as Protocol Buffer messages with the following format:
+
+```protobuf
+message List {
+  repeated bytes items = 1;
+}
+
+message Dictionary {
+  repeated DictionaryEntry entries = 1;
+}
+
+message DictionaryEntry {
+  required bytes key = 1;
+  required bytes value = 2;
+}
+```
+
+### Properties
+
+TODO
+
+### Classes
+
+TODO
+
+### Properties
+
 TODO
