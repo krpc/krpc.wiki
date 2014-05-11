@@ -289,9 +289,11 @@ The attributes are as follows:
 
  * ReturnType._[type-name](#type-names)_  
    Specifies the actual return type of the procedure.
+   For example, if the procedure returns a proxy object, it's return type in the `Procedure` message will be set to `uint64` - as the procedure returns a unique identifier for the object instance. The attribute list for the procedure would then contain `ReturnType.ClassName` indicating the class that the object is an instance of.
 
  * ParameterType(_parameter-position_)._[type-name](#type-names)_  
    Specifies the actual parameter type of the procedure.
+   For example, if the procedure takes a proxy object as it's first parameter, the type of the parameter the `Procedure` message will be set to `uint64` - as the procedure takes a unique identifier for the object instance. The attribute list for the procedure would then contain `ParameterType(0).ClassName` indicating the class that the object is an instance of.
 
  * Property.Get(_property-name_)  
    Indicates that the procedure is a property getter (for the service) with the given _property-name_.
