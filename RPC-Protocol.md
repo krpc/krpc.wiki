@@ -243,7 +243,7 @@ The fields are:
  * `parameters` - a list of `Parameter` messages containing details of the procedure's parameters, with the following fields:
    * `name` - the name of the parameter, to allow parameter passing by name
    * `type` - the [type](#type-names) of the parameter
-   * `default_argument` - the value of the default value of the parameter, (encoded using Protocol Buffer format)[#protocol-buffer-encoding], or blank if the parameter has no default value.
+   * `default_argument` - the value of the default value of the parameter, [encoded using Protocol Buffer format](#protocol-buffer-encoding), or blank if the parameter has no default value.
  * `return_type` - the [return type](#type-names) of the procedure
  * `attributes` - the procedure's [attributes](#attributes)
 
