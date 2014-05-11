@@ -95,7 +95,7 @@ TODO
 
 ### Value Encoding
 
-TODO
+Values passed as arguments or received as return values are encoded using the Protocol Buffer serialization format. All of the scalar value types supported [can be found here](https://developers.google.com/protocol-buffers/docs/proto#scalar).
 
 ### Collections
 
