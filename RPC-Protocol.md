@@ -286,8 +286,8 @@ message EnumerationValue {
 Additional type information about procedures is encoded as attribute strings. This includes indicating that the procedure implements a method call for a class, or that one of it's parameters is a proxy object.
 
 The attributes are as follows:
- * ReturnType._type-name_
- * ParameterType(_parameter-position_)._type-name_
+ * ReturnType._[type-name](#type)_
+ * ParameterType(_parameter-position_)._[type-name](#type)_
  * Class.Property.Set(_property-name_)
  * Property.Get(_property-name_)
  * Property.Set(_property-name_)
