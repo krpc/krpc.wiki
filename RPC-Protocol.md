@@ -287,15 +287,7 @@ message EnumerationValue {
 
 Additional type information about procedures is encoded as attribute strings. This includes indicating that the procedure implements a method call for a class, or that one of it's parameters is a proxy object. The `attribute` field of the `Procedure` message contains these attributes, as a comma-separated list.
 
-The attributes are as follows:
-
- * ReturnType._[type-name](#type-names)_  
-   Specifies the actual return type of the procedure.
-   For example, if the procedure returns a [proxy object](#proxy-objects), it's return type in the `Procedure` message will be set to `uint64` - as the procedure returns a unique identifier for the object instance. The attribute list for the procedure would then contain `ReturnType.ClassName` indicating the class that the object is an instance of.
-
- * ParameterType(_parameter-position_)._[type-name](#type-names)_  
-   Specifies the actual parameter type of the procedure.
-   For example, if the procedure takes a [proxy object](#proxy-objects) as it's first parameter, the type of the parameter the `Procedure` message will be set to `uint64` - as the procedure takes a unique identifier for the object instance. The attribute list for the procedure would then contain `ParameterType(0).ClassName` indicating the class that the object is an instance of.
+The following attributes specify more details about what the procedure implements:
 
  * Property.Get(_property-name_)  
    Indicates that the procedure is a property getter (for the service) with the given _property-name_.
@@ -309,8 +301,16 @@ The attributes are as follows:
  * Class.Property.Get(_class-name_,_property-name_)  
    Indicates that the procedure is a property getter for a class with the given _class-name_ and _property-name_.
 
- * Class.Property.Get(_class-name_,_property-name_)  
+ * Class.Property.Set(_class-name_,_property-name_)  
    Indicates that the procedure is a property setter for a class with the given _class-name_ and _property-name_.
+
+The following attributes specify more details about the return and parameter types of the procedure.
+
+ * ReturnType._[type-name](#type-names)_  
+   Specifies the actual return type of the procedure, if it differs to the type in the `Procedure` message.
+
+ * ParameterType(_parameter-position_)._[type-name](#type-names)_  
+   Specifies the actual parameter type of the procedure, if it differs to the type of the corresponding parameter in the `Parameter` message.
 
 ### Type Names
 
