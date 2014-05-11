@@ -161,25 +161,6 @@ else:
 
 Values passed as arguments or received as return values are encoded using the Protocol Buffer serialization format. All of the scalar value types supported [can be found here](https://developers.google.com/protocol-buffers/docs/proto#scalar).
 
-#### Collections
-
-Collections (lists, dictionaries, sets) are encoded as Protocol Buffer messages with the following format:
-
-```protobuf
-message List {
-  repeated bytes items = 1;
-}
-
-message Dictionary {
-  repeated DictionaryEntry entries = 1;
-}
-
-message DictionaryEntry {
-  required bytes key = 1;
-  required bytes value = 2;
-}
-```
-
 ### KRPC Service
 
 The server provides a service called 'KRPC' containing procedures that can be used to retrieve information about the server.
