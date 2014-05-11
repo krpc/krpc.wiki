@@ -157,7 +157,7 @@ else:
     print status.version
 ```
 
-### Value Encoding
+### Protocol Buffer Encoding
 
 Values passed as arguments or received as return values are encoded using the Protocol Buffer serialization format.
 
