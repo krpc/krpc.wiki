@@ -103,6 +103,17 @@ The fields are:
 
 See [value encoding](#value-encoding) for details on how to unserialize the return value.
 
+#### Wire Format
+
+To send the request:
+ 1. Encode the `Request` using the [Protocol Buffer encoding](https://developers.google.com/protocol-buffers/docs/encoding)
+ 2. Send the size in bytes of the encoded `Request` message, encoded as a Protocol Buffer varint.
+ 3. Send the message data.
+
+To receive a response:
+ 1. Read a Protocol Buffer varint, which contains the length of the `Response` message data in bytes.
+ 2. Receive and decode the `Response message`
+
 #### Example RPC invocation
 
 The following Python script invokes the `GetStatus` procedure from the `KRPC` service ([documented below](#getstatus)) using an already established connection to the server (the `conn` variable).
