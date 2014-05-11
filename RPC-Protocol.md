@@ -44,7 +44,7 @@ conn.send(b'\x00' * 32)
 
 ### Remote Procedures
 
-Remote procedures are arranged into groups called `Services`. These act as a single-level namespacing to keep things organized. Each `Service` has a unique name used to identify it, and within a `Service` each `Procedure` has a unique name.
+Remote procedures are arranged into groups called services. These act as a single-level namespacing to keep things organized. Each service has a unique name used to identify it, and within a service each procedure has a unique name.
 
 #### Invoking Remote Procedures
 
