@@ -99,7 +99,7 @@ TODO
 
 Values passed as arguments or received as return values are encoded using the Protocol Buffer serialization format. All of the scalar value types supported [can be found here](https://developers.google.com/protocol-buffers/docs/proto#scalar).
 
-### Collections
+#### Collections
 
 Collections (lists, dictionaries, sets) are encoded as Protocol Buffer messages with the following format:
 
@@ -118,14 +118,6 @@ message DictionaryEntry {
 }
 ```
 
-### Properties
-
-TODO
-
-### Classes
-
-TODO
-
-### Properties
+### GetServices
 
 TODO
