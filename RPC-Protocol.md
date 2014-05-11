@@ -119,6 +119,8 @@ To receive a response:
 
 The following Python script invokes the `GetStatus` procedure from the `KRPC` service ([documented below](#getstatus)) using an already established connection to the server (the `conn` variable).
 
+The `krpc.schema.KRPC` package contains the Protocol Buffer messages `Request` and `Response`, compiled to python code using the protocol buffer compiler. The functions `EncodeVarint` and `DecodeVarint` are used to encode/decode integers to/from the Protocol Buffer varint format. Their implementation is omitted for brevity.
+
 ```python
 # Create Request message
 request = krpc.schema.KRPC.Request()
