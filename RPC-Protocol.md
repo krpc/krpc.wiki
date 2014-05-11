@@ -1,11 +1,12 @@
 Clients invoke Remote Procedure Calls by communicating with the server using Protocol Buffer messages sent over a TCP/IP connection. The Protocol Buffer language is documented here: https://developers.google.com/protocol-buffers/docs/proto
 
  1. [Establishing a connection](#establishing-a-connection)
- 2. [Invoking Remote Procedures](#invoking-remote-procedures)
-    1. [Anatomy of a Request](#anatomy-of-a-request)
-    2. [Anatomy of a Response](#anatomy-of-a-response)
- 3. [Value Encoding](#value-encoding)
- 4. [kRPC Service](#krpc-service)
+ 2. [Remote Procedures](#remote-procedures)
+    1. [Invoking Remote Procedures](#invoking-remote-procedures)
+    2. [Anatomy of a Request](#anatomy-of-a-request)
+    3. [Anatomy of a Response](#anatomy-of-a-response)
+ 4. [Value Encoding](#value-encoding)
+ 5. [kRPC Service](#krpc-service)
     1. [GetStatus](#getstatus)
     2. [GetServices](#getservices)
         * [Services](#services)
@@ -37,7 +38,11 @@ conn.send(b'\x48\x45\x4C\x4C\x4F\xBA\xDA\x55')
 conn.send(b'\x00' * 32)
 ```
 
-### Invoking Remote Procedures
+### Remote Procedures
+
+Remote procedures are arranged into groups called `Services`. These act as a single-level namespacing to keep things organized.
+
+#### Invoking Remote Procedures
 
 Remote procedures are invoked by sending a request message to the server, and waiting for a response message. These messages are encoded using Protocol Buffers.
 
