@@ -78,12 +78,11 @@ kRPC also comes with a collection of basic procedures for interacting with craft
 
 ### Writing 3rd Party Plugins
 
-[See here for details](Service-API) on how to add functionality to kRPC using
-the Service API.
+[See here for details](Service-API) on how to add new procedures from your own plugin to kRPC.
 
 ### Adding Support for New Languages
 
-[See here for details](RPC-Protocol) on how to communicate with the server in order to implement client libraries for new languages.
+[See here for details](RPC-Protocol) of the RPC protocol, which specifies how to communicate with the server.
 
 ### Connection Protocol
 
