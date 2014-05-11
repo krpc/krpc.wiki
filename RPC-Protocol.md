@@ -109,7 +109,7 @@ See [Protocol Buffer encoding](#protocol-buffer-encoding) for details on how to 
 #### Encoding and Sending Requests and Responses
 
 To send a request:
- 1. Encode the `Request` using the [Protocol Buffer encoding](https://developers.google.com/protocol-buffers/docs/encoding)
+ 1. Encode a `Request` message using the [Protocol Buffer encoding](#protocol-buffer-encoding)
  2. Send the size in bytes of the encoded `Request` message, encoded as a Protocol Buffer varint.
  3. Send the message data.
 
