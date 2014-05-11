@@ -106,7 +106,7 @@ See [value encoding](#value-encoding) for details on how to unserialize the retu
 
 #### Encoding and Sending Requests and Responses
 
-To send the request:
+To send a request:
  1. Encode the `Request` using the [Protocol Buffer encoding](https://developers.google.com/protocol-buffers/docs/encoding)
  2. Send the size in bytes of the encoded `Request` message, encoded as a Protocol Buffer varint.
  3. Send the message data.
@@ -119,7 +119,7 @@ To receive a response:
 
 The following Python script invokes the `GetStatus` procedure from the `KRPC` service ([documented below](#getstatus)) using an already established connection to the server (the `conn` variable).
 
-The `krpc.schema.KRPC` package contains the Protocol Buffer messages `Request` and `Response`, compiled to python code using the protocol buffer compiler. The functions `EncodeVarint` and `DecodeVarint` are used to encode/decode integers to/from the Protocol Buffer varint format. Their implementation is omitted for brevity.
+The `krpc.schema.KRPC` package contains the Protocol Buffer message formats `Request`, `Response` and `Status` compiled to python code using the Protocol Buffer compiler. The `EncodeVarint` and `DecodeVarint` functions are used to encode/decode integers to/from the Protocol Buffer varint format. Their implementation is omitted for brevity.
 
 ```python
 # Create Request message
