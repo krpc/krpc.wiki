@@ -226,6 +226,6 @@ message EnumerationValue {
 }
 ```
 
-##### Procedure Attributes
+##### Attributes
 
 TODO
