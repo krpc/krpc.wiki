@@ -200,7 +200,7 @@ This contains a single field, which is a list of `Service` messages with informa
 
 ##### Services
 
-Details about a service are given by `Service` message, with the format:
+Details about a service are given by a `Service` message, with the format:
 
 ```protobuf
 message Service {
@@ -215,9 +215,9 @@ The fields are:
  * `name` - the name of the service
  * `procedures` - a list of `Procedure` messages, one for each procedure defined by the service
  * `classes` - a list of `Class` messages, one for each `KRPCClass` defined by the service
- * `enumerations` - a list of `Enumeration` messages, one for each `KRPCEnumeration` defined by the service
+ * `enumerations` - a list of `Enumeration` messages, one for each `KRPCEnum` defined by the service
 
-> Note: See the [Service API documentation](https://github.com/djungelorm/krpc/wiki/Service-API) for more details about `KRPCClass` and `KRPCEnumeration`.
+> Note: See the [Service API documentation](https://github.com/djungelorm/krpc/wiki/Service-API) for more details about `KRPCClass` and `KRPCEnum`.
 
 ##### Procedures
 
@@ -259,7 +259,7 @@ message Class {
 
 ##### Enumerations
 
-Details about each `KRPCEnumeration` are specified in a `Class` message, with the format:
+Details about each `KRPCEnum` are specified in a `Class` message, with the format:
 
 ```protobuf
 message Enumeration {
