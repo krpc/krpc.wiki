@@ -5,6 +5,8 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
   1. [Anatomy of a Request](#anatomy-of-a-request)
   2. [Anatomy of a Response](#anatomy-of-a-response)
   3. [Example](#example)
+ 3. [Value Encoding](#value-encoding)
+ 4. [GetServices](#get-services)
 
 ### Establishing a connection
 
