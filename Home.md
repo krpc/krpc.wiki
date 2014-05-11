@@ -83,7 +83,7 @@ the Service API.
 
 ### Adding Support for New Languages
 
-TODO
+[See here for details](Server-Communication) for details on how to communicate with the server in order to implement a client library for a new language.
 
 ### Connection Protocol
 
