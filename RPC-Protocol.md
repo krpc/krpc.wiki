@@ -5,6 +5,7 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
     1. [Invoking Remote Procedures](#invoking-remote-procedures)
     2. [Anatomy of a Request](#anatomy-of-a-request)
     3. [Anatomy of a Response](#anatomy-of-a-response)
+    3. [Encoding and Sending Requests and Responses](#encoding-and-sending-requests-and-responses)
     4. [Example RPC invocation](#example-rpc-invocation)
  3. [Value Encoding](#value-encoding)
  4. [kRPC Service](#krpc-service)
@@ -103,7 +104,7 @@ The fields are:
 
 See [value encoding](#value-encoding) for details on how to unserialize the return value.
 
-#### Wire Format
+#### Encoding and Sending Requests and Responses
 
 To send the request:
  1. Encode the `Request` using the [Protocol Buffer encoding](https://developers.google.com/protocol-buffers/docs/encoding)
