@@ -83,7 +83,7 @@ the Service API.
 
 ### Adding Support for New Languages
 
-[See here for details](Server-Communication) for details on how to communicate with the server in order to implement a client library for a new language.
+[See here for details](RPC-Protocol) on how to communicate with the server in order to implement client libraries for new languages.
 
 ### Connection Protocol
 
