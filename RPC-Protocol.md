@@ -307,10 +307,10 @@ The following attributes specify more details about what the procedure implement
 The following attributes specify more details about the return and parameter types of the procedure.
 
  * ReturnType._[type-name](#type-names)_  
-   Specifies the actual return type of the procedure, if it differs to the type in the `Procedure` message.
+   Specifies the actual return type of the procedure, if it differs to the type in the `Procedure` message. For example, this is used with [proxy objects](#proxy-objects).
 
  * ParameterType(_parameter-position_)._[type-name](#type-names)_  
-   Specifies the actual parameter type of the procedure, if it differs to the type of the corresponding parameter in the `Parameter` message.
+   Specifies the actual parameter type of the procedure, if it differs to the type of the corresponding parameter in the `Parameter` message. For example, this is used with [proxy objects](#proxy-objects).
 
 ### Type Names
 
@@ -318,4 +318,8 @@ TODO
 
 ### Proxy Objects
 
-TODO
+Procedures can create object instances (stored on the server) and pass a handles to them to the client. This is done using `uint64` identifiers.
+
+When a procedure returns a proxy object, the procedure will have the attribute `ReturnType.Class(ClassName)` where `ClassName` is the name of the class.
+
+When a procedure takes a proxy object as a parameter, the procedure will have the attribute `ParameterType(n).Class(ClassName)` where `n` is the position of the parameter and `ClassName` is the name of the class.
