@@ -2,11 +2,18 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
 
  1. [Establishing a connection](#establishing-a-connection)
  2. [Invoking Remote Procedures](#invoking-remote-procedures)
-  1. [Anatomy of a Request](#anatomy-of-a-request)
-  2. [Anatomy of a Response](#anatomy-of-a-response)
-  3. [Example](#example)
+    1. [Anatomy of a Request](#anatomy-of-a-request)
+    2. [Anatomy of a Response](#anatomy-of-a-response)
+    3. [Example](#example)
  3. [Value Encoding](#value-encoding)
- 4. [GetServices](#getservices)
+ 4. [kRPC-Service](#krpc-service)
+    1. [GetStatus](#getstatus)
+    2. [GetServices](#getservices)
+        * [Services](#services)
+        * [Procedures](#procedures)
+        * [Classes](#classes)
+        * [Enumerations](#enumerations)
+        * [Attributes](#attributes)
 
 ### Establishing a connection
 
@@ -136,4 +143,80 @@ This contains the version string of the server.
 
 #### GetServices
 
-The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and methods available on the server, and additional type information about each procedure.
+The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and methods available on the server, and additional type information about each procedure. The format of the message is:
+```protobuf
+message Services {
+  repeated Service services = 1;
+}
+```
+
+##### Services
+
+```
+message Service {
+  required string name = 1;
+  repeated Procedure procedures = 2;
+  repeated Class classes = 3;
+  repeated Enumeration enumerations = 4;
+}
+```
+
+Each `Service` message contains details of a given service. The fields are:
+ * `name` - the name of the service
+ * `procedures` - a list of `Procedure` messages, one for each procedure defined by the service
+ * `classes` - a list of `Class` messages, one for each `KRPCClass` defined by the service
+ * `enumerations` - a list of `Enumeration` messages, one for each `KRPCEnumeration` defined by the service
+
+> Note: See the [Service API documentation](https://github.com/djungelorm/krpc/wiki/Service-API) for more details about `KRPCClass` and `KRPCEnumeration`.
+
+##### Procedures
+
+Details about a procedure are specified in a `Procedure` message, with the format:
+```protobuf
+message Procedure {
+  required string name = 1;
+  repeated Parameter parameters = 2;
+  optional string return_type = 3;
+  repeated string attributes = 4;
+}
+
+message Parameter {
+  required string name = 1;
+  required string type = 2;
+  optional bytes default_argument = 3;
+}
+```
+
+The fields are:
+ * `name` - the name of the procedure
+ * `parameters` - a list of `Parameter` messages specifying each of the procedure's arguments
+ * `return_type` - the return type of the procedure
+ * `attributes` - the procedure's [attributes](#attributes)
+
+##### Classes
+
+Details about each `KRPCClass` are specified in a `Class` message, with the format:
+```protobuf
+message Class {
+  required string name = 1;
+}
+```
+
+##### Enumerations
+
+Details about each `KRPCEnumeration` are specified in a `Class` message, with the format:
+```protobuf
+message Enumeration {
+  required string name = 1;
+  repeated EnumerationValue values = 2;
+}
+
+message EnumerationValue {
+  required string name = 1;
+  required int32 value = 2;
+}
+```
+
+##### Procedure Attributes
+
+TODO
