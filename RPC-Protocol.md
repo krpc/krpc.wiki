@@ -1,6 +1,12 @@
 Clients invoke Remote Procedure Calls by communicating with the server using Protocol Buffer messages sent over a TCP/IP connection. The Protocol Buffer language is documented here: https://developers.google.com/protocol-buffers/docs/proto
 
-### Setting up a connection
+ * [Establishing a connection](#establishing-a-connection)
+ * [Invoking Remote Procedures](#invoking-remote-procedures)
+  * [Anatomy of a Request](#anatomy-of-a-request)
+  * [Anatomy of a Response](#anatomy-of-a-response)
+  * [Example](#example)
+
+### Establishing a connection
 
 To establish a connection with the server, a client must do the following:
 
@@ -36,7 +42,7 @@ The next request will not be processed until the previous one completes and it's
 response has been received by the client.
 When there are multiple client connections, the requests are processed in round-robin order.
 
-### Anatomy of a Request
+#### Anatomy of a Request
 
 A request is sent to the server using a `Request` Protocol Buffer message with the following format:
 
@@ -64,7 +70,7 @@ The `Argument` messages have a position field to allow values for default argume
 
 See [value encoding](#value-encoding) for details on how to serialize the argument values.
 
-### Anatomy of a response
+#### Anatomy of a response
 
 A response is sent to the client using a `Response` Protocol Buffer message with the following format:
 
@@ -82,6 +88,10 @@ The fields are:
  * `return_value` - The value returned by the remote procedure encoded in protocol buffer format, or blank if the procedure does not return a value or an error occurred.
 
 See [value encoding](#value-encoding) for details on how to unserialize the return value.
+
+#### Example
+
+TODO
 
 ### Value Encoding
 
