@@ -118,6 +118,22 @@ message DictionaryEntry {
 }
 ```
 
-### GetServices
+### KRPC Service
 
-TODO
+The server provides a services called 'KRPC' containing RPCs used to retrieve information about the server.
+
+#### GetStatus
+
+The `GetStatus` procedure returns a Protocol Buffer message with the format:
+
+```protobuf
+message Status {
+  required string version = 1;
+}
+```
+
+This contains the version string of the server.
+
+#### GetServices
+
+The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and methods available on the server, and additional type information about each procedure.
