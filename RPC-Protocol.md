@@ -5,8 +5,9 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
     1. [Invoking Remote Procedures](#invoking-remote-procedures)
     2. [Anatomy of a Request](#anatomy-of-a-request)
     3. [Anatomy of a Response](#anatomy-of-a-response)
- 4. [Value Encoding](#value-encoding)
- 5. [kRPC Service](#krpc-service)
+    4. [Example RPC invocation](#example-rpc-invocation)
+ 3. [Value Encoding](#value-encoding)
+ 4. [kRPC Service](#krpc-service)
     1. [GetStatus](#getstatus)
     2. [GetServices](#getservices)
         * [Services](#services)
@@ -101,6 +102,40 @@ The fields are:
  * `return_value` - The value returned by the remote procedure encoded in protocol buffer format, or blank if the procedure does not return a value or an error occurred.
 
 See [value encoding](#value-encoding) for details on how to unserialize the return value.
+
+#### Example RPC invocation
+
+The following Python script invokes the `GetStatus` procedure from the `KRPC` service ([documented below](#getstatus)) using an already established connection to the server (the `conn` variable).
+
+```python
+# Create Request message
+request = krpc.schema.KRPC.Request()
+request.service = 'KRPC'
+request.procedure = 'GetStatus'
+
+# Encode and send the request
+data = request.SerializeToString()
+header = EncodeVarint(len(data))
+conn.send(header + data)
+
+# Receive the response data
+MAX_MESSAGE_SIZE = 10240
+data = conn.recv(MAX_MESSAGE_SIZE)
+(size, position) = DecodeVarint(data)
+data = data[position:position+size]
+
+# Decode the response message
+response = krpc.schema.KRPC.Response()
+response.ParseFromString(data)
+
+# Check for an error response
+if response.HasField('error'):
+    print 'ERROR:', response.error
+
+# Print out the version string
+else:
+    print response.version
+```
 
 ### Value Encoding
 
