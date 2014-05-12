@@ -95,7 +95,7 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
 
 #### Methods
 
- * _[Flight](#flight-objects)_ Vessel.**Flight** (_[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Surface)  
+ * _[Flight](#flight-objects)_ Vessel.**Flight** (_[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Orbit)  
    Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the surface reference frame.
 
 ### Flight Objects
@@ -104,7 +104,7 @@ A _Flight_ object is used to get flight telemetry for a vessel. This includes al
 
 > Note: To get orbital information for a vessel, such as the apoapsis altitude or inclination, use an _[Orbit](#orbit-objects)_ object obtained via a call to [Vessel](#vessel-objects).**Orbit**.
 
-The information returned by a _Flight_ object is relative to a chosen 'reference frame'. For example, the information returned by a _Flight_ object obtained by a call to Vessel.**Flight**() is relative to the surface of the body the vessel is currently orbiting. Alternatively, the information returned by a _Flight_ object obtained by a call to Vessel.**Flight**(ReferenceFrame.SurfaceVelocity) is relative to the body the vessel is currently orbiting, taking into account rotation of the body.
+The information returned by a _Flight_ object is relative to a chosen 'reference frame'. For example, the information returned by a _Flight_ object obtained by a call to Vessel.**Flight**() is relative to the body the vessel is currently orbiting. Alternatively, the information returned by a _Flight_ object obtained by a call to Vessel.**Flight**(ReferenceFrame.Surface) is relative to the body the vessel is currently orbiting, taking into account rotation of the body.
 
 #### Properties
 
@@ -175,14 +175,14 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
 ```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
-orbital_speed = vessel.flight(ksp.space_center.ReferenceFrame.orbital).speed
+orbital_speed = vessel.flight().speed
 ```
 
 ##### Getting the vertical speed of a vessel relative to the surface
 ```python
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
-surface_speed = vessel.flight().vertical_speed
+surface_speed = vessel.flight(ksp.space_center.ReferenceFrame.surface).vertical_speed
 ```
 
 ### Orbit Objects
@@ -459,9 +459,7 @@ Represents the situation that a vessel is in.
  
  * Orbital
  * Surface
- * SurfaceVelocity
  * Target
- * TargetVelocity
  * Maneuver
  * Docking
 
