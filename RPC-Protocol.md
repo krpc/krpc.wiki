@@ -284,32 +284,32 @@ The fields are:
 
 ##### Attributes
 
-Additional type information about procedures is encoded as attribute strings. This includes indicating that the procedure implements a method call for a class, or that one of it's parameters is a proxy object. The `attribute` field of the `Procedure` message contains these attributes, as a comma-separated list.
+Additional type information about a procedure is encoded as an attribute string, and included in the `Procedure` message. For example, if the procedure implements a method for a class (see [proxy objects](#proxy-objects)) this fact will be specified in the attribute string. The attribute string can contain multiple attributes, as a comma-separated list.
 
-The following attributes specify more details about what the procedure implements:
+The following attributes specify what the procedure implements:
 
- * Property.Get(_property-name_)  
-   Indicates that the procedure is a property getter (for the service) with the given _property-name_.
+ * `Property.Get(property-name)`  
+   Indicates that the procedure is a property getter (for the service) with the given `property-name`.
 
- * Property.Set(_property-name_)  
-   Indicates that the procedure is a property setter (for the service) with the given _property-name_.
+ * `Property.Set(property-name)`  
+   Indicates that the procedure is a property setter (for the service) with the given `property-name`.
 
- * Class.Method(_class-name_,_method-name_)  
-   Indicates that the procedure is a method for a class with the given _class-name_ and _method-name_.
+ * `Class.Method(class-name,method-name)`  
+   Indicates that the procedure is a method for a class with the given `class-name` and `method-name`.
 
- * Class.Property.Get(_class-name_,_property-name_)  
-   Indicates that the procedure is a property getter for a class with the given _class-name_ and _property-name_.
+ * `Class.Property.Get(class-name,property-name)`  
+   Indicates that the procedure is a property getter for a class with the given `class-name` and `property-name`.
 
- * Class.Property.Set(_class-name_,_property-name_)  
-   Indicates that the procedure is a property setter for a class with the given _class-name_ and _property-name_.
+ * `Class.Property.Set(class-name,property-name)`  
+   Indicates that the procedure is a property setter for a class with the given `class-name` and `property-name`.
 
 The following attributes specify more details about the return and parameter types of the procedure.
 
- * ReturnType._[type-name](#type-names)_  
-   Specifies the actual return type of the procedure, if it differs to the type in the `Procedure` message. For example, this is used with [proxy objects](#proxy-objects).
+ * `ReturnType.type-name`  
+   Specifies the actual [return type](#type-names) of the procedure, if it differs to the type specified in the `Procedure` message. For example, this is used with [proxy objects](#proxy-objects).
 
- * ParameterType(_parameter-position_)._[type-name](#type-names)_  
-   Specifies the actual parameter type of the procedure, if it differs to the type of the corresponding parameter in the `Parameter` message. For example, this is used with [proxy objects](#proxy-objects).
+ * `ParameterType(parameter-position).type-name`  
+   Specifies the actual [parameter type](#type-names) of the procedure, if it differs to the type of the corresponding parameter specified in the `Parameter` message. For example, this is used with [proxy objects](#proxy-objects).
 
 ### Type Names
 
