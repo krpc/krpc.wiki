@@ -7,6 +7,9 @@ The SpaceCenter service provides basic functionality to interact with vessels in
 import krpc
 ksp = krpc.connect()
 vessel = ksp.space_center.active_vessel
+```
+Or setting the optional reference frame parameter to the an auto-piloting function:
+```python
 vessel.auto_pilot.set_rotation(90, 0, reference_frame = ksp.space_center.ReferenceFrame.surface)
 ```
 
