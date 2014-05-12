@@ -96,7 +96,7 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
 #### Methods
 
  * _[Flight](#flight-objects)_ Vessel.**Flight** (_[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Orbit)  
-   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the surface reference frame.
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the orbital reference frame.
 
 ### Flight Objects
 
@@ -409,11 +409,11 @@ These objects provide high-level auto-pilot utilities for a given vessel.
 
 #### Methods
 
- * _void_ AutoPilot.**SetRotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Surface)  
-   Points the vessels UpDirection in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the surface reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
+ * _void_ AutoPilot.**SetRotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Orbit)  
+   Points the vessels UpDirection in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the orbital reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
 
- * _void_ AutoPilot.**SetDirection** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Surface)  
-   Points the vessels UpDirection along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the surface reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
+ * _void_ AutoPilot.**SetDirection** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ referenceFrame = _[ReferenceFrame](#referenceframe)_.Orbit)  
+   Points the vessels UpDirection along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the orbital reference frame. Disengaged when AutoPilot.**ClearHeading** is called.
 
  * _void_ AutoPilot.**ClearHeading** ()  
    Disengage a heading set using a previous call to AutoPilot.**SetRotation** or AutoPilot.**SetDirection**.
