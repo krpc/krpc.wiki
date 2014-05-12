@@ -315,7 +315,7 @@ The following attributes specify more details about the return and parameter typ
 
 The `GetServices` procedure returns type information about parameters and return values as strings. Type names can be any of the following:
 
- * A Protocol Buffer value type. One of `double`, `float`, `int32`, `int64`, `uint32`, `uint64`, `sint32`, `bool`, `string` or `bytes`
+ * A Protocol Buffer value type. One of `double`, `float`, `int32`, `int64`, `uint32`, `uint64`, `bool`, `string` or `bytes`
  * A KRPCClass, in the format `Class(ClassName)`
  * A Protocol Buffer message type, in the format `ServiceName.MessageName`
  * A Protocol Buffer enumeration type, in the format `ServiceName.EnumerationName`
