@@ -119,7 +119,7 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
    Gets the altitude above sea level in meters.
 
  * _double_ Flight.**TrueAltitude**  
-   Gets the altitude above the surface of the body in meters.
+   Gets the altitude above the surface of the body in meters. When over water, this is the altitude above the sea floor.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**Velocity**  
    Gets the velocity vector of the vessel, as a [_Geometry.Vector3_](#vector-types) object. The magnitude of the vector is the speed of the vessel in meters per second. The direction of the vector indicates the direction of the vessels motion.
