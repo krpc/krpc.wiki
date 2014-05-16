@@ -18,8 +18,7 @@
 
  Alternatively, you can install the Protocol Buffers compiler from source: https://code.google.com/p/protobuf/
 
- On Ubuntu 13.10, you may want to use a more recent version of MonoDevelop than that provided in the apt repositories.
- The latest version can be installed from a ppa as follows:
+ On Ubuntu 13.10, you may want to use a more recent version of MonoDevelop than that provided in the apt repositories. The latest version can be installed from a ppa as follows:
 
  ```
  add-apt-repository ppa:keks9n/monodevelop-latest
@@ -37,9 +36,9 @@
 
 4. Copy the plugin files to KSP's GameData directory.
 
- You can either manually copy the files from the `dist` directory to your GameData directory, or simply run:
+ You can either manually copy the files from the `dist` directory to your GameData directory, or run the following command (passing the path to your KSP install directory):
 
- `make install KSP_DIR=/home/djungelorm/KerbalSpaceProgram`
+ `make install KSP_DIR="/home/djungelorm/Kerbal Space Program"`
 
 #### Using an IDE
 
@@ -53,7 +52,7 @@
 
  `make protobuf-csharp`
 
-3. Open the solution file `src/kRPC.sln` in your IDE.
+3. Open the solution file `kRPC.sln` in your IDE.
 
 ### Compiling the Python Client Library
 
@@ -61,13 +60,13 @@ The source code for the python client library can be found in the directory `pyt
 
 1. Install the Protocol Buffers python package, for example using pip:
 
-   ```pip install protobuf```
+   `pip install protobuf`
 
    Or, alternatively, you can install it from source: https://code.google.com/p/protobuf
 
 2. Compile the Protocol Buffers .proto files to .py files using:
 
-   ```make protobuf```
+   `make protobuf`
 
 3. Install the krpc python package:
 
@@ -75,7 +74,7 @@ The source code for the python client library can be found in the directory `pyt
 
 ### Running the Tests
 
-The project contains unit tests for the server code (using NUnit) and for the python client code (using unittest). The tests can be run using `make test` (after compiling everything using `make build`).
+The project contains unit tests for the server code (using NUnit) and for the python client code (using unittest), and integraton tests to test the SpaceCenter API when a copy of KSP is running. The tests can be run using `make test` (after compiling everything using `make build`).
 
 Running the NUnit tests requires `nunit-console` to be installed. For example, on Linux, using your package manager:
 
