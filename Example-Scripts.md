@@ -34,7 +34,7 @@ while vessel.flight().altitude < 70000:
     pass
 conn.space_center.warp_to(conn.space_center.ut + vessel.orbit.time_to_apoapsis - 30)
 while vessel.orbit.time_to_apoapsis > 15:
-    vessel.auto_pilot.set_direction(vessel.orbit.prograde)
+    vessel.auto_pilot.set_direction(vessel.flight().prograde)
 
 print 'Performing circularization burn.'
 vessel.control.throttle = 1
