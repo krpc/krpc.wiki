@@ -2,7 +2,7 @@ kRPC is a Remote Procedure Call server for Kerbal Space Program. It allows you t
 
 kRPC is programming language and runtime agnostic. This means you can interact with it from any programming language (as long as it can communicate over a TCP connection) and you can run your program using any compiler/interpreter/virtual machine you like.
 
-However performing this communication manually is tricky. Therefore kRPC comes with a client library for Python to make using it easier. Client libraries for other languages may be added in the future.
+Performing this communication manually requires a lot of boilerplate code, therefore kRPC comes with a client library for Python to make using it easier. Client libraries for other languages may be added in the future.
 
 1. [Quick Start Guide](#quick-start-guide)
 2. [Installation](#installation)
@@ -14,13 +14,11 @@ However performing this communication manually is tricky. Therefore kRPC comes w
 
 ### Quick Start Guide
 
-1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to you copy of KSP
-2. Install the python client using pip. E.g. run the following on the command line:
-
+1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your KSP installation.
+2. Install the python client using pip, by running the following command:
    `pip install krpc`
 3. Launch KSP, switch to a vessel and start the server using the kRPC window.
 4. Write a python script that connects to the server and sends commands to KSP. Here's a simple example that connects to the server at activates the current vessel's next stage:
-
    ```python
    import krpc
    conn = krpc.connect(name='My awesome script')
@@ -29,13 +27,15 @@ However performing this communication manually is tricky. Therefore kRPC comes w
 
 Documentation for all of the procedures provided by kRPC [can be found here](SpaceCenter-Service).
 
-More example scripts [can be found here](Example-Scripts).
+More example python scripts [can be found here](Example-Scripts).
+
+A more extensive example [can be found here](/djungelorm/krpc/blob/latest-version/python/bin/example.py).
 
 ### Installation
 
 There are two components that you need to install:
 
-1. The kRPC server plugin. [Download the latest release](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your copy of KSP.
+1. The kRPC server plugin. [Download the latest release](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your KSP installation.
 
    If you prefer to compile the plugin binaries yourself, [see here for instructions](Compiling).
 
@@ -45,7 +45,7 @@ There are two components that you need to install:
 
   `pip install krpc`
 
-  Alternatively it can be installed from source, by [downloading the latest release from pypi](https://pypi.python.org/pypi/krpc). When installing from source, you will also need to install protobuf using:
+  Alternatively it can be installed from source, by [downloading the latest release from pypi](https://pypi.python.org/pypi/krpc). When installing from source, you will also need to install [protobuf](https://code.google.com/p/protobuf/) using:
 
   `pip install protobuf`
 
@@ -57,24 +57,23 @@ import krpc
 conn = krpc.connect(name='My awesome script')
 ```
 
-The `conn` object can then be used to run procedures.
-For example, the following prints the altitude of the active vessel:
+The `conn` object can then be used to run procedures. For example, the following prints the altitude of the active vessel:
 ```python
 vessel = conn.space_center.active_vessel
-print vessel.flight.altitude
+print vessel.flight().altitude
 ```
 
-A more extensive example [can be found here](/djungelorm/krpc/blob/v0.1.0/python/bin/example.py).
+More example scripts [can be found here](Example-Scripts).
 
-And more example scripts [can be found here](Example-Scripts).
+A more extensive example [can be found here](/djungelorm/krpc/blob/latest-version/python/bin/example.py).
 
 ### kRPC Architecture
 
-kRPC consists of two components: a server and a client. The server plugin (provided by kRPC.dll) runs inside KSP. It provides a collection of 'procedures' that clients can run. These procedures are arranged in groups called 'services' to keep things organized. It also provides a user interface that can be used to start/stop the server, change settings and monitor active clients.
+kRPC consists of two components: a server and a client. The server plugin (provided by kRPC.dll) runs inside KSP. It provides a collection of 'procedures' that clients can run. These procedures are arranged in groups called 'services' to keep things organized. It also provides an in-game user interface that can be used to start/stop the server, change settings and monitor active clients.
 
-The client runs outside of KSP. This gives you the freedom to run scripts in whatever environment you want. The client communicates with the server to run procedures. kRPC comes with a Python client library that implementes this communication protocol, making it easy to write Python scripts that talk to the server. Client libraries for other languages may be added in the future.
+Clients run outside of KSP. This gives you the freedom to run scripts in whatever environment you want. A client communicates with the server to run procedures. kRPC comes with a Python client library that implementes the communication protocol, making it easy to write Python scripts that can talk to the server. Client libraries for other languages may be added in the future. kRPC also supports multiple concurrent clients.
 
-kRPC also comes with a collection of basic procedures for interacting with craft, contained in a service called 'SpaceCenter'. This service provides procedures for things like getting flight/orbital data and controlling the active vessel. This service is provided by kRPCSpaceCenter.dll. Documentation for the procedures provided by this service [can be found here](SpaceCenter-Service).
+kRPC comes with a collection of standard functionality for interacting with craft, contained in a service called 'SpaceCenter'. This service provides procedures for things like getting flight/orbital data and controlling the active vessel. This service is provided by kRPCSpaceCenter.dll. Documentation for the procedures provided by this service [can be found here](SpaceCenter-Service).
 
 ### Writing 3rd Party Plugins
 
@@ -83,12 +82,3 @@ kRPC also comes with a collection of basic procedures for interacting with craft
 ### Adding Support for New Languages
 
 [See here for details](RPC-Protocol) of the RPC protocol, which specifies how to communicate with the server.
-
-### Connection Protocol
-
- * kRPC starts a TCP server (when you click start server in the GUI) that listens for connections from 127.0.0.1:50000 (by default).
- * When a client connects, it sends an 8 byte hello message to the server.
- * If the message is incorrect, or the server doesn't receive enough data within 15 seconds, the connection is terminated.
- * The client then sends a UTF-8 encoded string identifier (up to 32 bytes) to the server.
- * If the identifier is a valid string, a pop-up appears in game (showing the identifier and IP address of the client) requesting the player to allow or deny the connection.
- * If the connection is allowed, further data received by the server is deserialized using [protocol buffers](https://developers.google.com/protocol-buffers/). Valid requests result in an appropriate server response, and invalid ones or malformed data result in an error response being sent to the client.
