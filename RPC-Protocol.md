@@ -5,8 +5,8 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
     1. [Invoking Remote Procedures](#invoking-remote-procedures)
     2. [Anatomy of a Request](#anatomy-of-a-request)
     3. [Anatomy of a Response](#anatomy-of-a-response)
-    3. [Encoding and Sending Requests and Responses](#encoding-and-sending-requests-and-responses)
-    4. [Example RPC invocation](#example-rpc-invocation)
+    4. [Encoding and Sending Requests and Responses](#encoding-and-sending-requests-and-responses)
+    5. [Example RPC invocation](#example-rpc-invocation)
  3. [Protocol Buffer Encoding](#protocol-buffer-encoding)
  4. [kRPC Service](#krpc-service)
     1. [GetStatus](#getstatus)
@@ -17,7 +17,7 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
         * [Enumerations](#enumerations)
         * [Attributes](#attributes)
  5. [Type Names](#type-names)
- 5. [Proxy Objects](#proxy-objects)
+ 6. [Proxy Objects](#proxy-objects)
 
 ### Establishing a connection
 
@@ -50,14 +50,9 @@ Remote procedures are arranged into groups called services. These act as a singl
 
 Remote procedures are invoked by sending a request message to the server, and waiting for a response message. These messages are encoded using Protocol Buffers.
 
-The request message contains the name of the procedure to invoke, and the values
-of the arguments to pass it.
-The response message contains the value returned by the procedure, or is a blank response if the procedure does not return a value.
+The request message contains the name of the procedure to invoke, and the values of the arguments to pass it. The response message contains the value returned by the procedure, or is a blank response if the procedure does not return a value.
 
-Requests are processed in order of receipt.
-The next request will not be processed until the previous one completes and it's
-response has been received by the client.
-When there are multiple client connections, the requests are processed in round-robin order.
+Requests are processed in order of receipt. The next request will not be processed until the previous one completes and it's response has been received by the client. When there are multiple client connections, the requests are processed in round-robin order.
 
 #### Anatomy of a Request
 
@@ -77,11 +72,11 @@ message Argument {
 ```
 
 The fields are:
- * `service` - The name of the service in which the remote procedure is defined
- * `procedure` - The name of the remote procedure to invoke
+ * `service` - The name of the service in which the remote procedure is defined.
+ * `procedure` - The name of the remote procedure to invoke.
  * `arguments` - A sequence of `Argument` messages containing the values of the procedure's arguments. The fields are:
-  * `position` - the zero-indexed position of the of the argument in the procedure's signature
-  * `value` - The value of the argument, encoded in Protocol Buffer format
+   * `position` - the zero-indexed position of the of the argument in the procedure's signature.
+   * `value` - The value of the argument, encoded in Protocol Buffer format.
 
 The `Argument` messages have a position field to allow values for default arguments to be omitted.
 
@@ -100,7 +95,7 @@ message Response {
 ```
 
 The fields are:
- * `time` - The universal time (in seconds) when the request completed processing
+ * `time` - The universal time (in seconds) when the request completed processing.
  * `error` - Blank if the remote procedure completed successfully, otherwise contains a description of the error encountered.
  * `return_value` - The value returned by the remote procedure encoded in protocol buffer format, or blank if the procedure does not return a value or an error occurred.
 
@@ -109,13 +104,13 @@ See [Protocol Buffer encoding](#protocol-buffer-encoding) for details on how to 
 #### Encoding and Sending Requests and Responses
 
 To send a request:
- 1. Encode a `Request` message using the [Protocol Buffer encoding](#protocol-buffer-encoding)
+ 1. Encode a `Request` message using the [Protocol Buffer encoding](#protocol-buffer-encoding).
  2. Send the size in bytes of the encoded `Request` message, encoded as a Protocol Buffer varint.
  3. Send the message data.
 
 To receive a response:
  1. Read a Protocol Buffer varint, which contains the length of the `Response` message data in bytes.
- 2. Receive and decode the `Response message`
+ 2. Receive and decode the `Response` message.
 
 #### Example RPC invocation
 
@@ -212,10 +207,10 @@ message Service {
 ```
 
 The fields are:
- * `name` - the name of the service
- * `procedures` - a list of `Procedure` messages, one for each procedure defined by the service
- * `classes` - a list of `Class` messages, one for each `KRPCClass` defined by the service
- * `enumerations` - a list of `Enumeration` messages, one for each `KRPCEnum` defined by the service
+ * `name` - the name of the service.
+ * `procedures` - a list of `Procedure` messages, one for each procedure defined by the service.
+ * `classes` - a list of `Class` messages, one for each `KRPCClass` defined by the service.
+ * `enumerations` - a list of `Enumeration` messages, one for each `KRPCEnum` defined by the service.
 
 > Note: See the [Service API documentation](https://github.com/djungelorm/krpc/wiki/Service-API) for more details about `KRPCClass` and `KRPCEnum`.
 
@@ -239,13 +234,13 @@ message Parameter {
 ```
 
 The fields are:
- * `name` - the name of the procedure
+ * `name` - the name of the procedure.
  * `parameters` - a list of `Parameter` messages containing details of the procedure's parameters, with the following fields:
-   * `name` - the name of the parameter, to allow parameter passing by name
-   * `type` - the [type](#type-names) of the parameter
+   * `name` - the name of the parameter, to allow parameter passing by name.
+   * `type` - the [type](#type-names) of the parameter.
    * `default_argument` - the value of the default value of the parameter, [encoded using Protocol Buffer format](#protocol-buffer-encoding), or blank if the parameter has no default value.
- * `return_type` - the [return type](#type-names) of the procedure
- * `attributes` - the procedure's [attributes](#attributes)
+ * `return_type` - the [return type](#type-names) of the procedure.
+ * `attributes` - the procedure's [attributes](#attributes).
 
 ##### Classes
 
@@ -279,12 +274,12 @@ message EnumerationValue {
 The fields are:
  * `name` - the name of the enumeration.
  * `values` - a list of `EnumerationValue` messages, indicating the values that the enumeration can be assigned. The fields are:
-   * `name` - the name associated with the value for the enumeration
-   * `value` - the possible value for the enumeration as a 32-bit integer
+   * `name` - the name associated with the value for the enumeration.
+   * `value` - the possible value for the enumeration as a 32-bit integer.
 
 ##### Attributes
 
-Additional type information about a procedure is encoded as an attribute string, and included in the `Procedure` message. For example, if the procedure implements a method for a class (see [proxy objects](#proxy-objects)) this fact will be specified in the attribute string. The attribute string can contain multiple attributes, as a comma-separated list.
+Additional type information about a procedure is encoded as a list of attributes, and included in the `Procedure` message. For example, if the procedure implements a method for a class (see [proxy objects](#proxy-objects)) this fact will be specified in the attributes.
 
 The following attributes specify what the procedure implements:
 
@@ -315,10 +310,10 @@ The following attributes specify more details about the return and parameter typ
 
 The `GetServices` procedure returns type information about parameters and return values as strings. Type names can be any of the following:
 
- * A Protocol Buffer value type. One of `double`, `float`, `int32`, `int64`, `uint32`, `uint64`, `bool`, `string` or `bytes`
- * A KRPCClass, in the format `Class(ClassName)`
- * A Protocol Buffer message type, in the format `ServiceName.MessageName`
- * A Protocol Buffer enumeration type, in the format `ServiceName.EnumerationName`
+ * A Protocol Buffer value type. One of `double`, `float`, `int32`, `int64`, `uint32`, `uint64`, `bool`, `string` or `bytes`.
+ * A KRPCClass, in the format `Class(ClassName)`.
+ * A Protocol Buffer message type, in the format `ServiceName.MessageName`.
+ * A Protocol Buffer enumeration type, in the format `ServiceName.EnumerationName`.
 
 ### Proxy Objects
 
