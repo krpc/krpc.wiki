@@ -373,7 +373,7 @@ Represents a celestial body. Used to get things like the equatorial radius or ma
    The mass of the body in kilograms.
 
  * _double_ CelestialBody.**GravitationalParameter**  
-   The [standard gravitational parameter](http//en.wikipedia.org/wiki/Standard_gravitational_parameter) of the body in m^3s^-2.
+   The [standard gravitational parameter](http://en.wikipedia.org/wiki/Standard_gravitational_parameter) of the body in m^3s^-2.
 
  * _double_ CelestialBody.**SurfaceGravity**  
    Acceleration due to gravity on the surface in m/s^2.
