@@ -15,10 +15,15 @@ Performing this communication manually requires a lot of boilerplate code, there
 ### Quick Start Guide
 
 1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your KSP installation.
+
 2. Install the python client using pip, by running the following command:
+
    `pip install krpc`
+
 3. Launch KSP, switch to a vessel and start the server using the kRPC window.
+
 4. Write a python script that connects to the server and sends commands to KSP. Here's a simple example that connects to the server at activates the current vessel's next stage:
+
    ```python
    import krpc
    conn = krpc.connect(name='My awesome script')
