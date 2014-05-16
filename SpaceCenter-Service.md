@@ -2,10 +2,9 @@ The SpaceCenter service provides basic functionality to interact with vessels in
 
 > Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). The same naming convention is used below.
 
-#### Contents
+### Contents
 
- * [Global Properties](#global-properties)
- * [Global Procedures](#global-procedures)
+ * [SpaceCenter Service](#spacecenter-service)
  * [Vessel Objects](#vessel-objects)
  * [Flight Objects](#flight-objects)
  * [Orbit Objects](#orbit-objects)
@@ -20,7 +19,9 @@ The SpaceCenter service provides basic functionality to interact with vessels in
   * [ReferenceFrame](#referenceframe)
  * [Vector Types](#vector-types)
 
-#### Global Properties
+### SpaceCenter Service
+
+#### Properties
 
  * _[Vessel](#vessel-objects)_ space_center.**active_vessel**  
    Gets a _[Vessel](#vessel-objects)_ object for the currently active vessel.
@@ -28,13 +29,13 @@ The SpaceCenter service provides basic functionality to interact with vessels in
  * _double_ space_center.**ut**  
    Gets the current universal time in seconds.
 
-#### Global Procedures
+#### Procedures
 
  * _[CelestialBody](#celestial-body-objects)_ space_center.**body** (_string_ name)  
    Gets a _[CelestialBody](#celestial-body-objects)_ object for the planet or moon with the given name.
 
  * _void_ space_center.**warp_to** (_double_ ut, _double_ max_rate = 100000)  
-   Warps to the given universal time in seconds.
+   Warps to the given universal time in seconds. Uses regular or physical time warp depending on the vessel's situtation.
 
 #### Examples
 
