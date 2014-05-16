@@ -1,12 +1,19 @@
-The mechanism by which C# code can add functionality to the server is called the _Service API_.
-It consists of a collection of C# attributes (in namespace `KRPC.Service.Attributes`)
-that are applied to C# classes, methods and properties to add them to the server.
+The mechanism by which C# code can add functionality to the server is called the _Service API_. It consists of a collection of C# attributes (in namespace `KRPC.Service.Attributes`) that are applied to C# classes, methods and properties to make them visible through the server. When the kRPC server starts, it scans all loaded assemblies looking for classes, methods and properties with these attributes.
 
-When the kRPC server starts, it scans all loaded assemblies looking for classes,
-methods and properties with these attributes, and adds them to the server.
+ 1. [Introductory Example](#introductory-example)
+ 2. [KRPCService](#krpcservice)
+ 3. [KRPCProcedure](#krpcprocedure)
+ 4. [KRPCClass](#krpcclass)
+ 5. [KRPCMethod](#krpcmethod)
+ 6. [KRPCProperty](#krpcproperty)
+ 7. [KRPCEnum](#krpcenum)
+ 8. [Identifiers](#identifiers)
+ 9. [Serializable Types](#serializable-types)
+ 10. [Example](#example)
 
-The following example implements a basic service that can control the throttle
-and staging of the active vessel:
+### Introductory Example
+
+The following example implements a basic service that can control the throttle and staging of the active vessel:
 ```cs
 using KRPC.Service.Attributes;
 
