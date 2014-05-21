@@ -327,8 +327,7 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
 
 ### Node Objects
 
-Represents a maneuver node.
-Created using a Control object.
+Represents a maneuver node. Can be created using [Control](#control-objects).**add_node**.
 
 #### Properties
 
@@ -342,10 +341,7 @@ Created using a Control object.
    Gets/sets the magnitude of the delta-v in the radial direction.
 
  * _Geometry.Vector3_ Node.**vector**  
-   Gets/sets the vector for the maneuver. The magnitude of the vector is the delta-v in meters per second. The direction of the vector is the direction of the maneuver.
-
- * _Geometry.Vector3_ Node.**direction**  
-   Gets/sets the direction of the maneuver.
+   Gets the burn vector for the maneuver, in the maneuver reference frame. The magnitude of the vector is the delta-v in meters per second. The direction of the vector is the direction of the burn.
 
  * _double_ Node.**delta_v**  
    Gets/sets the delta-v of the maneuver in meters per second.
