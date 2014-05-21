@@ -1,5 +1,3 @@
-![equation](http://www.sciweavers.org/tex2img.php?eq=m%5E3s%5E-2&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
-
 The SpaceCenter service provides basic functionality to interact with vessels in Kerbal Space Program. This includes controlling the vessel, managing it's resources, planning maneuver nodes and basic auto-piloting.
 
 > Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). The same naming convention is used below.
