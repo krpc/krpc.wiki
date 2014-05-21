@@ -1,19 +1,20 @@
-The mechanism by which C# code can add functionality to the server is called the _Service API_. It consists of a collection of C# attributes (in namespace `KRPC.Service.Attributes`) that are applied to C# classes, methods and properties to make them visible through the server. When the kRPC server starts, it scans all loaded assemblies looking for classes, methods and properties with these attributes.
+Third party mods can add functionality to kRPC using the _Service API_. This is done by adding C# attributes (defined `KRPC.Service.Attributes`) to your own C# classes, methods and properties to make them visible through the server. When the kRPC server starts, it scans all loaded assemblies looking for classes, methods and properties with these attributes.
 
  1. [Introductory Example](#introductory-example)
- 2. [KRPCService](#krpcservice)
- 3. [KRPCProcedure](#krpcprocedure)
- 4. [KRPCClass](#krpcclass)
- 5. [KRPCMethod](#krpcmethod)
- 6. [KRPCProperty](#krpcproperty)
- 7. [KRPCEnum](#krpcenum)
- 8. [Identifiers](#identifiers)
- 9. [Serializable Types](#serializable-types)
- 10. [Example](#example)
+ 2. [Attributes](#attributes)
+    1. [KRPCService](#krpcservice)
+    2. [KRPCProcedure](#krpcprocedure)
+    3. [KRPCClass](#krpcclass)
+    4. [KRPCMethod](#krpcmethod)
+    5. [KRPCProperty](#krpcproperty)
+    6. [KRPCEnum](#krpcenum)
+ 3. [Identifiers](#identifiers)
+ 4. [Serializable Types](#serializable-types)
+ 5. [Further Examples](#further-examples)
 
 ### Introductory Example
 
-The following example implements a basic service that can control the throttle and staging of the active vessel:
+The following example implements a service that can control the throttle and staging of the active vessel:
 ```cs
 using KRPC.Service.Attributes;
 
@@ -39,45 +40,45 @@ namespace LaunchControl {
 The following example shows how this service can be used from a python client:
 ```python
 import krpc
-ksp = krpc.connect()
-ksp.launch_control.throttle = 1
-ksp.launch_control.activate_stage()
+conn = krpc.connect()
+conn.launch_control.throttle = 1
+conn.launch_control.activate_stage()
 ```
 
-### KRPCService
+### Attributes
 
-This attribute is applied to a static class, to indicate that all methods, properties and classes declared within are part of the given service.
+The following descibes the C# attributes that can be used to add functionality to the kRPC server.
 
-The name of the service is set to the name of the class. Alternatively a different name can be specified using the `Name` parameter of the attribute.
+#### KRPCService
 
-Multiple services with the same name can be declared, as long the classes, procedures and methods they contain have unique names. The services will be merged to appear as a single service on the server.
+This attribute is applied to a static class, to indicate that all methods, properties and classes declared within are part of the the same service. The name of the service is either set to the name of the class, or the `Name` parameter of the attribute (if present). Multiple services with the same name can be declared, as long the classes, procedures and methods they contain are unique. The services will be merged to appear as a single service on the server.
 
 The type to which this attribute is applied must satisfy the following criteria:
 
  * The type must be a class.
  * The class must be `public static`.
  * The name of the class (or the `Name` parameter) must be a valid [kRPC identifier](#identifiers).
- * The class must not be nested within another class that has the `KRPCService` attribute, i.e. services cannot be nested.
+ * The class must not be declared within another class that has the `KRPCService` attribute.
 
-#### Examples
+##### Examples
 
-```cs
-[KRPCService]
-public static class EVA {
-    ...
-}
-```
+ * Declare a service called `EVA`:
+   ```cs
+   [KRPCService]
+   public static class EVA {
+       ...
+   }
+   ```
 
-The following achieves the same as above, but allows you to use a different C# class name to the service name.
+ * Declare a serivce called `MyEVAService` (different to the name of the C# class):
+   ```cs
+   [KRPCService (Name = "MyEVAService")]
+   public static class EVA {
+       ...
+   }
+   ```
 
-```cs
-[KRPCService (Name = "EVA")]
-public static class MyEVAService {
-    ...
-}
-```
-
-### KRPCProcedure
+#### KRPCProcedure
 
 This attribute is applied to static methods, to add them to the server as procedures.
 
@@ -86,29 +87,37 @@ The method to which this attribute is applied must satisfy the following criteri
  * The method must be `public static`.
  * The name of the method must be a valid [kRPC identifier](#identifiers).
  * The method must be declared inside a class that is a [kRPC service](#krpcservice).
- * The parameter types and return type must be [types that can be serialized](#serializable-types).
+ * The parameter types and return type must be [types that kRPC knows how to serialize](#serializable-types).
  * Parameters can have default arguments.
 
-#### Examples
+##### Examples
 
-The following defines a service called `EVA` and adds a `PlantFlag` procedure that takes two parameters and returns a `Flag` object.
+ * The following defines a service called `EVA` with a `PlantFlag` procedure that takes a name and an optional description, and returns a `Flag` object.
 
-```cs
-[KRPCService]
-public static class EVA {
-    [KRPCProcedure]
-    public static Flag PlantFlag (string name, string description)
-    {
-        ...
-    }
-}
-```
+   ```cs
+   [KRPCService]
+   public static class EVA {
+       [KRPCProcedure]
+       public static Flag PlantFlag (string name, string description = "")
+       {
+           ...
+       }
+   }
+   ```
 
-### KRPCClass
+   This could be called from a python client as follows:
 
-This attribute is applied to non-static classes. It registers the class with the server, so that references to instances of the class can be passed between client and server, and clients can call methods on instances of the class.
+   ```python
+   import krpc
+   conn = krpc.connect()
+   flag = conn.eva.plat_flag('Landing Site', 'One small step for Kerbal-kind')
+   ```
 
-A kRPC class must be part of a service, just like a kRPC procedure. However, it would be restrictive if the class had to be declared as a nested class inside a class with the KRPCService attribute. Therefore, a kRPC class can be declared outside of any service if it has the `Service` parameter set to the name of the service that it is part of. Also, the service that the `Service` parameter refers to does not have to exist. If it does not exist, an empty service with the given name is created.
+#### KRPCClass
+
+This attribute is applied to non-static classes. It adds the class to the server, so that references to instances of the class can be passed between client and server.
+
+A kRPC class must be part of a service, just like a kRPC procedure. However, it would be restrictive if the class had to be declared as a nested class inside a class with the KRPCService attribute. Therefore, a kRPC class can be declared outside of any service if it has the `Service` parameter set to the name of the service that it is part of. Also, the service that the `Service` parameter refers to does not have to exist. If it does not exist, a service with the given name is created.
 
 The class to which this attribute is applied must satisfy the following criteria:
 
@@ -116,147 +125,158 @@ The class to which this attribute is applied must satisfy the following criteria
  * The name of the class must be a valid [kRPC identifier](#identifiers).
  * The class must either be declared inside a class that is a [kRPC service](#krpcservice), or have it's `Service` parameter set to the name of the service it is part of.
 
-#### Examples
+##### Examples
 
-```cs
-[KRPCService]
-public static class EVA {
-    [KRPCClass]
-    public class Flag {
-        ...
-    }
-}
-```
+ * Declare a class called `Flag` in the `EVA` service:
 
-The following achieves the same as above, but doesn't require the `Flag` class to be declared as a nested class.
+   ```cs
+   [KRPCService]
+   public static class EVA {
+       [KRPCClass]
+       public class Flag {
+           ...
+       }
+   }
+   ```
 
-```cs
-[KRPCClass (Service = "EVA")]
-public class Flag {
-    ...
-}
-```
+ * Declare a class called `Flag`, without nested the C# class in a service class:
 
-### KRPCMethod
+   ```cs
+   [KRPCClass (Service = "EVA")]
+   public class Flag {
+       ...
+   }
+   ```
 
-This attribute is applied to non-static methods inside a [kRPC class](#krpcclass). This allows a client to call methods on an instance of a class.
+#### KRPCMethod
+
+This attribute is applied to non-static methods inside a [kRPC class](#krpcclass). This allows a client to call methods on an instance of a class. This attribute works similarly to KRPCProcedure, but is applied to non-static methods.
 
 The method to which this attribute is applied must satisfy the following criteria:
 
  * The method must be `public` and not `static`.
  * The name of the method must be a valid [kRPC identifier](#identifiers).
  * The method must be declared in a [kRPC class](#krpcclass).
- * The parameter types and return type must be [types that can be serialized](#serializable-types).
+ * The parameter types and return type must be [types that kRPC can serialized](#serializable-types).
  * Parameters can have default arguments.
 
-#### Examples
+##### Examples
 
-```cs
-[KRPCClass (Service = "EVA")]
-public class Flag {
-    [KRPCMethod]
-    void Remove()
-    {
-        ...
-    }
-}
-```
+ * Declare a `Remove` method in the `Flag` class:
 
-### KRPCProperty
+   ```cs
+   [KRPCClass (Service = "EVA")]
+   public class Flag {
+       [KRPCMethod]
+       void Remove()
+       {
+           ...
+       }
+   }
+   ```
 
-This attribute is applied to properties, and comes in two flavors.
+#### KRPCProperty
 
-The first is when it is applied to static properties in a [kRPC service](#krpcservice). In this case, the property must satisfy the following criteria:
+This attribute is applied to class properties, and comes in two flavors:
 
- * Must be `public static` and have a least one publicly accessible getter or setter.
- * The name of the property must be a valid [kRPC identifier](#identifiers).
- * Must be declared inside a [kRPC service](#krpcservice).
+ 1. Applied to static properties in a [kRPC service](#krpcservice). In this case, the property must satisfy the following criteria:
+    * Must be `public static` and have a least one publicly accessible getter or setter.
+    * The name of the property must be a valid [kRPC identifier](#identifiers).
+    * Must be declared inside a [kRPC service](#krpcservice).
+ 2. Applied to non-static properties in a [kRPC class](#krpcclass). In this case, the property must satisfy the following criteria:
+    * Must be `public` and not `static`, and have a least one publicly accessible getter or setter.
+    * The name of the property must be a valid [kRPC identifier](#identifiers).
+    * Must be declared inside a [kRPC class](#krpcclass).
 
-The second is where it is applied to non-static properties in a [kRPC class](#krpcclass). In this case, the property must satisfy the following criteria:
+##### Examples
 
- * Must be `public` and not `static`, and have a least one publicly accessible getter or setter.
- * The name of the property must be a valid [kRPC identifier](#identifiers).
- * Must be declared inside a [kRPC class](#krpcclass).
+ * Applied to a static property in a service:
 
-#### Examples
+   ```cs
+   [KRPCService]
+   public static class EVA {
+       [KRPCProperty]
+       public Flag LastFlag
+       {
+           get { ... }
+       }
+   }
+   ```
 
-Applied to a static property in a service:
-```cs
-[KRPCService]
-public static class EVA {
-    [KRPCProperty]
-    public Flag LastFlag
-    {
-        get { ... }
-    }
-}
-```
+   This property could be accessed from a python client as follows:
 
-Applied to a non-static property in a class:
-```cs
-[KRPCClass (Service = "EVA")]
-public class Flag {
-    [KRPCProperty]
-    public void Name { get; set; }
+   ```python
+   import krpc
+   conn = krpc.connect()
+   flag = conn.eva.last_flag
+   ```
 
-    [KRPCProperty]
-    public void Description { get; set; }
-}
-```
+ * Applied to a non-static property in a class:
 
-### KRPCEnum
+   ```cs
+   [KRPCClass (Service = "EVA")]
+   public class Flag {
+       [KRPCProperty]
+       public void Name { get; set; }
 
-This attribute is applied to enumeration types. It registers the type and its possible values with the server.
+       [KRPCProperty]
+       public void Description { get; set; }
+   }
+   ```
+
+#### KRPCEnum
+
+This attribute is applied to enumeration types. It adds the enumeration and its permissible values to the server. This attribute works similarly to KRPCClass, but is applied to enumeration types.
 
 A kRPC enumeration must be part of a service, just like a kRPC class. Similarly to a kRPC class, a kRPC enumeration can be declared outside of a service if it has the `Service` parameter set to the name of the service that it is part of.
 
-The enumeration to which this attribute is applied must satisfy the following criteria:
+The enumeration type to which this attribute is applied must satisfy the following criteria:
 
- * The enumeration must be `public` and not `static`.
+ * The enumeration must be `public`.
  * The name of the enumeration must be a valid [kRPC identifier](#identifiers).
  * The enumeration must either be declared inside a class that is a [kRPC service](#krpcservice), or have it's `Service` parameter set to the name of the service it is part of.
+ * The underlying C# type must be an `int`.
+
+##### Examples
+
+ * Declare an enumeration type with two values:
+
+   ```csharp
+   [KRPCEnum (Service = "EVA")]
+   public enum FlagState {
+       Raised,
+       Lowered
+   }
+   ```
+
+   This can be used from a python client as follows:
+   ```python
+   import krpc
+   conn = krpc.connect()
+   state = conn.eva.FlagState.lowered
+   ```
 
 ### Identifiers
 
-An identifier must only contain letters from the English alphabet, numbers and underscores. An identifier must not start with an underscore. Identifiers should follow [CamelCase](http://en.wikipedia.org/wiki/CamelCase) capitalization conventions.
+An identifier must only contain alphanumeric characters and underscores. An identifier must not start with an underscore. Identifiers should follow [CamelCase](http://en.wikipedia.org/wiki/CamelCase) capitalization conventions.
 
 > Note: Although underscores are permitted, they should be avoided as they are used for internal name mangling.
 
 ### Serializable Types
 
-A type can only be used as a parameter or return type if the server knows how to serialize it. The following types are serializable:
+A type can only be used as a parameter or return type if kRPC knows how to serialize it. The following types are serializable:
 
  * The C# types `double`, `float`, `int`, `long`, `uint`, `ulong`, `bool`, `string` and `byte[]`
  * Any protocol buffer message type
  * Any [kRPC class](#krpcclass)
  * Any [kRPC enumeration](#krpcenum)
+ * Collections of serializable types:
+   * `System.Collections.Generic.IList<T>` where `T` is a serializable type
+   * `System.Collections.Generic.IDictionary<K,V>` where `K` is one of `int`, `long`, `uint`, `ulong`, `bool` or `string` and `V` is a serializable type
+   * `System.Collections.HashSet<K>` where `K` is a serializable type
  * Return types can be `void`
 
-### Example
+### Further Examples
 
-The following combines all the previous examples into a single example that demonstrates the use of all the kRPC attributes.
-
-```cs
-[KRPCService]
-public static class EVA {
-  [KRPCProcedure]
-  public static Flag PlantFlag (string name, string description)
-  {
-    ...
-  }
-
-  [KRPCProperty]
-  public Flag LastFlag {
-    get { ... }
-  }
-}
-
-[KRPCClass (Service = "EVA")]
-public class Flag {
-  [KRPCProperty]
-  void Name { get; set; }
-
-  [KRPCProperty]
-  void Description { get; set; }
-}
-```
+See the [SpaceCenter service](SpaceCenter-Service) implementation for more extensive examples:  
+https://github.com/djungelorm/krpc/tree/latest-version/src/kRPCSpaceCenter/Services
