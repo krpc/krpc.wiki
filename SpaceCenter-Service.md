@@ -95,16 +95,7 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
    Gets a _[Control](#control-objects)_ object used to manipulate the control inputs, such as pitch/yaw/roll control and RCS for the vessel.
 
  * _[Resources](#resources-objects)_ Vessel.**resources**  
-   Gets a _[Resources](#resources-objects)_ object, used to get information about resources on the vessel, and manage them. For example moving resources between parts.
-
- * _List(Part)_ Vessel.**parts**  
-   Gets a list of all parts on the vessel.
-
- * _[Part](#part-objects)_ Vessel.**root_part**  
-   Gets the root part of the vessel.
-
- * _[Part](#part-objects)_ Vessel.**controlling_part**  
-   Gets the part that is controlling the vessel (the part designated using "Control from here").
+   Gets a _[Resources](#resources-objects)_ object, used to get information about resources on the vessel, and manage them.
 
 #### Methods
 
