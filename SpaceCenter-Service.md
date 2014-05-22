@@ -26,13 +26,19 @@ The SpaceCenter service provides basic functionality to interact with vessels in
  * _[Vessel](#vessel-objects)_ space_center.**active_vessel**  
    Gets a _[Vessel](#vessel-objects)_ object for the currently active vessel.
 
+ * _List([Vessel](#vessel-objects))_ space_center.**vessels**  
+   Gets all vessels in the game, as a list of _[Vessel](#vessel-objects)_ objects.
+
+ * _Dictionary(string,[CelestialBody](#celestial-body-objects))_ space_center.**bodies**  
+   Gets all celestial bodies (planets, moons, etc.) in the game, as a dictionary mapping strings to _[CelestialBody](#celestial-body-objects)_ objects.
+
  * _double_ space_center.**ut**  
    Gets the current universal time in seconds.
 
-#### Procedures
+ * _double_ space_center.**g**  
+   Gets the value of the [gravitational constant](http://en.wikipedia.org/wiki/Gravitational_constant) G, in N(m/kg)^2.
 
- * _[CelestialBody](#celestial-body-objects)_ space_center.**body** (_string_ name)  
-   Gets a _[CelestialBody](#celestial-body-objects)_ object for the planet or moon with the given name.
+#### Procedures
 
  * _void_ space_center.**warp_to** (_double_ ut, _double_ max_rate = 100000)  
    Warps to the given universal time in seconds. Uses regular or physical time warp depending on the vessel's situtation.
@@ -49,8 +55,12 @@ conn = krpc.connect()
 vessel = conn.space_center.active_vessel
 print vessel.name
 
+# Print out the names of all the vessels in the game
+for vessel in conn.space_center.vessels:
+    print vessel.name
+
 # Print out the mass of Kerbin
-kerbin = conn.space_center.body('Kerbin')
+kerbin = conn.space_center.bodies['Kerbin']
 print kerbin.mass
 
 # Time warp to 1 hour (3600 seconds) from now
@@ -86,6 +96,15 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
 
  * _[Resources](#resources-objects)_ Vessel.**resources**  
    Gets a _[Resources](#resources-objects)_ object, used to get information about resources on the vessel, and manage them. For example moving resources between parts.
+
+ * _List(Part)_ Vessel.**parts**  
+   Gets a list of all parts on the vessel.
+
+ * _[Part](#part-objects)_ Vessel.**root_part**  
+   Gets the root part of the vessel.
+
+ * _[Part](#part-objects)_ Vessel.**controlling_part**  
+   Gets the part that is controlling the vessel (the part designated using "Control from here").
 
 #### Methods
 
@@ -208,11 +227,20 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
  * _double_ Orbit.**semi_major_axis_altitude**  
    Gets the semi-major axis of the orbit in meters from the sea level of the body.
 
+ * _double_ Orbit.**radius**  
+   Gets the current radius of the orbit in meters. This is the distance between the object in orbit, and the center of the body around which it is orbiting. This value will change over time if the orbit is eliptical.
+
+ * _double_ Orbit.**speed**  
+   Gets the current orbital speed of the object in meters per second. This value will change over time if the orbit is eliptical.
+
  * _double_ Orbit.**time_to_apoapsis**  
-   Gets the number of seconds until the vessel reaches apoapsis.
+   Gets the number of seconds until the object reaches apoapsis (the highest point in the orbit).
 
  * _double_ Orbit.**time_to_periapsis**  
-   Gets the number of seconds until the vessel reaches periapsis.
+   Gets the number of seconds until the object reaches periapsis (the lowest point in the orbit).
+
+ * _double_ Orbit.**time_to_soi_change**  
+   Gets the number of seconds until the object changes sphere of influence.
 
  * _double_ Orbit.**eccentricity**  
    Gets the eccentricity of the orbit.
@@ -229,6 +257,9 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
  * _double_ Orbit.**mean_anomaly_at_epoch**  
    Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
 
+ * _Orbit_ Orbit.**next_orbit**  
+   If there is an upcoming sphere of influence change, returns the orbit after this change. Otherwise returns null.
+
 ### Control Objects
 
 A _Control_ object is used to manipulate the controls of a vessel. This includes adjusting the throttle, enabling/disabling systems such as SAS and RCS, or altering the direction in which the vessel is pointing.
@@ -242,13 +273,16 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
    True to enable RCS.
 
  * _boolean_ Control.**gear**  
-   True to deploy landing gear or legs, False to retract them.
+   True to deploy landing gear or legs, false to retract them.
 
  * _boolean_ Control.**lights**  
    True to enable lights.
 
  * _boolean_ Control.**brakes**  
    True to engage wheel brakes.
+
+ * _boolean_ Control.**abort**  
+   True to trigger the abort action group.
 
  * _double_ Control.**throttle**  
    A value between 0 and 1, to set the throttle.
@@ -277,13 +311,13 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
    Activates the next stage. Equivalent to pressing the space bar.
 
  * _boolean_ Control.**get_action_group** (_uint16_ group)  
-   Returns true if the given action group (a value between 1 and 9 inclusive) is enabled.
+   Returns true if the given action group (a value between 0 and 9 inclusive) is enabled.
 
  * _boolean_ Control.**set_action_group** (_uint16_ group, _boolean_ state)  
-   Sets the state of the given action group (a value between 1 and 9 inclusive).
+   Sets the state of the given action group (a value between 0 and 9 inclusive).
 
  * _boolean_ Control.**toggle_action_group** (_uint16_ group)  
-   Toggles the state of the given action group (a value between 1 and 9 inclusive).
+   Toggles the state of the given action group (a value between 0 and 9 inclusive).
 
  * _[Node](#node-objects)_ Control.**add_node** (_double_ ut, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
    Creates a maneuver node at the given univeral time, and returns a _[Node](#node-objects)_ object that can be used to modify it. Optionally sets the magnitude of the delta-v for the maneuver node in the prograde, normal and radial directions.
@@ -293,8 +327,7 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
 
 ### Node Objects
 
-Represents a maneuver node.
-Created using a Control object.
+Represents a maneuver node. Can be created using [Control](#control-objects).**add_node**.
 
 #### Properties
 
@@ -308,10 +341,7 @@ Created using a Control object.
    Gets/sets the magnitude of the delta-v in the radial direction.
 
  * _Geometry.Vector3_ Node.**vector**  
-   Gets/sets the vector for the maneuver. The magnitude of the vector is the delta-v in meters per second. The direction of the vector is the direction of the maneuver.
-
- * _Geometry.Vector3_ Node.**direction**  
-   Gets/sets the direction of the maneuver.
+   Gets the burn vector for the maneuver, in the maneuver reference frame. The magnitude of the vector is the delta-v in meters per second. The direction of the vector is the direction of the burn.
 
  * _double_ Node.**delta_v**  
    Gets/sets the delta-v of the maneuver in meters per second.
@@ -322,6 +352,9 @@ Created using a Control object.
  * _double_ Node.**time_to**  
    Gets the time until the maneuver node will be encountered, in seconds.
 
+ * _[Orbit](#orbit-objects)_ Node.**orbit**  
+   Gets the orbit that would result from executing the maneuver node.
+
 #### Procedures
 
  * _void_ Node.**remove** ()
@@ -331,7 +364,7 @@ Created using a Control object.
 
 #### Properties
 
- * _Schema.Resources.Names_ Resources.**resource_names**  
+ * _List(string)_ Resources.**names**  
    Gets a list of resource names that are present for the current vessel.
 
 #### Methods
@@ -339,63 +372,60 @@ Created using a Control object.
  * _boolean_ Resources.**has_resource** (_string_ name)  
    Returns true if the vessel can store the given resource.
 
- * _double_ Resources.**max** (_string_ name, _uint32_ stage = 0)
+ * _double_ Resources.**max** (_string_ name, _uint32_ stage = -1)
    Returns the total amount that can be stored in the vessel, for a given
-   resource.
-   If stage is non-zero, returns the total amount that can be stored in the
+   resource. If stage is non-negative, returns the total amount that can be stored in the
    given stage.
 
- * _double_ Resources.**amount** (_string_ name, _uint32_ stage = 0)  
+ * _double_ Resources.**amount** (_string_ name, _uint32_ stage = -1)  
    Returns the amount of a resource that is present in the vessel.
-   If stage is non-zero, returns the amount of resource that is present in the
+   If stage is non-negative, returns the amount of resource that is present in the
    given stage.
 
 ### Celestial Body Objects
 
-Represents a celestial body. Used to get things like the equatorial radius or mass of planets/moon in the solar system.
+Represents a celestial body. Used to get things like the equatorial radius, orbital characteristics or mass of planets/moons.
 
 #### Properties
 
  * _string_ CelestialBody.**name**  
-   The name of the body.
+   Gets the name of the body.
+
+ * _List(CelestialBody)_ CelestialBody.**satellites**  
+   Gets a list of celestial bodys that are in orbit around the celestial body. For example, the moons of a planet.
 
  * _double_ CelestialBody.**mass**  
-   The mass of the body in kilograms.
+   Gets the mass of the body in kilograms.
 
  * _double_ CelestialBody.**gravitational_parameter**  
-   The [standard gravitational parameter](http://en.wikipedia.org/wiki/Standard_gravitational_parameter) of the body in m^3s^-2.
+   Gets the [standard gravitational parameter](http://en.wikipedia.org/wiki/Standard_gravitational_parameter) of the body in m^3s^-2.
 
  * _double_ CelestialBody.**surface_gravity**  
-   Acceleration due to gravity on the surface in m/s^2.
+   Gets the acceleration due to gravity on the surface in m/s^2.
 
  * _double_ CelestialBody.**rotational_period**  
-   Rotational period of the body in seconds.
+   Gets the rotational period of the body in seconds.
 
  * _double_ CelestialBody.**equatorial_radius**  
-   Equatorial radius of the body in meters.
+   Gets the equatorial radius of the body in meters.
 
  * _double_ CelestialBody.**sphere_of_influence**  
-   Radius of the sphere of influence of the body in meters.
+   Gets the radius of the sphere of influence of the body in meters.
 
  * _[Orbit](#orbit-objects)_ CelestialBody.**orbit**  
-   The orbit of the body.
+   Gets the orbit of the body.
 
  * _bool_ CelestialBody.**has_atmosphere**  
-   True if the body has an atmosphere.
+   Returns true if the body has an atmosphere.
 
  * _double_ CelestialBody.**atmosphere_pressure**  
-   Pressure of the atmosphere at the surface in kPa.
+   Gets the pressure of the atmosphere at the surface in Pascals.
 
  * _double_ CelestialBody.**atmosphere_scale_height**  
-   [Scale height](http://wiki.kerbalspaceprogram.com/wiki/Kerbin#Atmosphere) of the atmosphere in meters.
+   Gets the [scale height](http://wiki.kerbalspaceprogram.com/wiki/Kerbin#Atmosphere) of the atmosphere in meters.
 
  * _double_ CelestialBody.**atmosphere_max_altitude**  
-   Maximum altitude of the atmosphere in meters.
-
-#### Methods
-
- * _boolean_ Resources.**has_resource** (_string_ name)  
-   Returns true if the vessel can store the given resource.
+   Gets the maximum altitude of the atmosphere in meters.
 
 ### Auto-Pilot Objects
 
