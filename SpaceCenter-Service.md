@@ -155,13 +155,13 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
    Gets a unit vector indicating the direction towards north, in the current
    reference frame. This is perpendicular to Flight.**up_direction**.
 
- * _double_ pitch  
+ * _double_ Flight.**pitch**  
    Gets the pitch angle of the vessel in degrees, between -90&deg; and +90&deg; relative to the horizon.
 
- * _double_ heading  
+ * _double_ Flight.**heading**  
    Gets the heading angle of the vessel in degrees, between 0&deg; and 360&deg; relative to the north direction.
 
- * _double_ roll  
+ * _double_ Flight.**roll**  
    Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg; relative to the horizon.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**prograde**  
