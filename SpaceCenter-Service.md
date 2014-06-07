@@ -201,7 +201,7 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
 
 #### Properties
 
- * [_CelestialBody_](#body-objects) Orbit.**body**  
+ * [_CelestialBody_](#celestial-body-objects) Orbit.**body**  
    Gets the body around which the object is orbiting.
 
  * _double_ Orbit.**apoapsis**  
