@@ -416,7 +416,7 @@ Represents a celestial body. Used to get things like the equatorial radius, orbi
    Returns true if the body has an atmosphere.
 
  * _double_ CelestialBody.**atmosphere_pressure**  
-   Gets the pressure of the atmosphere at the surface in Pascals.
+   Gets the pressure of the atmosphere at the surface (at mean sea level) in Pascals.
 
  * _double_ CelestialBody.**atmosphere_scale_height**  
    Gets the [scale height](http://wiki.kerbalspaceprogram.com/wiki/Kerbin#Atmosphere) of the atmosphere in meters.
