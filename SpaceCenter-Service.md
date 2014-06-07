@@ -201,8 +201,8 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
 
 #### Properties
 
- * _string_ Orbit.**body**  
-   Gets the name of the body around which the object is orbiting.
+ * [_CelestialBody_](#body-objects) Orbit.**body**  
+   Gets the body around which the object is orbiting.
 
  * _double_ Orbit.**apoapsis**  
    Gets the apoapsis of the orbit, in meters from the center of the body being orbited.
