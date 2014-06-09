@@ -117,19 +117,19 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
 #### Properties
 
  * _double_ Flight.**g_force**  
-   Get the current G force acting on the vessel in ms^2.
+   Get the current G force acting on the vessel in m/s^2.
 
  * _double_ Flight.**true_altitude**  
    Gets the altitude above sea level in meters.
 
  * _double_ Flight.**absolute_altitude**  
-   Gets the altitude above the surface or sea in meters.
+   Gets the altitude above the surface of the body or sea level (whichever is closer) in meters.
 
  * _double_ Flight.**surface_altitude**  
-   Gets the altitude above the surface in meters. When over water, this is the altitude above the sea floor.
+   Gets the altitude above the surface of the body in meters. When over water, this is the altitude above the sea floor.
 
  * _double_ Flight.**elevation**  
-   Gets the elevation of the terrain under the vessel in meters. This is the height of the terrain above sea level.
+   Gets the elevation of the terrain under the vessel in meters. This is the height of the terrain above sea level, and is negative when the vessel is over the sea.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**velocity**  
    Gets the velocity vector of the vessel, as a [_Geometry.Vector3_](#vector-types) object. The magnitude of the vector is the speed of the vessel in meters per second. The direction of the vector indicates the direction of the vessels motion.
