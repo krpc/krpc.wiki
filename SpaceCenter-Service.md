@@ -98,6 +98,9 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
  * _[Resources](#resources-objects)_ Vessel.**resources**  
    Gets a _[Resources](#resources-objects)_ object, used to get information about resources on the vessel, and manage them.
 
+ * _[AutoPilot](#auto-pilot-objects)_ Vessel.**auto_pilot**  
+   Gets an _[AutoPilot][#auto-pilot-objects)_ object, used to control the vessel via high-level auto-pilot commands.
+
 #### Methods
 
  * _[Flight](#flight-objects)_ Vessel.**flight** (_[ReferenceFrame](#referenceframe)_ reference_frame = _[ReferenceFrame](#referenceframe)_.Orbital)  
