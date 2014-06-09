@@ -226,7 +226,7 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
    Gets the semi-major axis of the orbit in meters from the center of the body being orbited.
 
  * _double_ Orbit.**semi_major_axis_altitude**  
-   Gets the semi-major axis of the orbit in meters from the sea level of the body.
+   Gets the semi-major axis of the orbit in meters above sea level of the body.
 
  * _double_ Orbit.**radius**  
    Gets the current radius of the orbit in meters. This is the distance between the object in orbit, and the center of the body around which it is orbiting. This value will change over time if the orbit is eliptical.
@@ -235,19 +235,19 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
    Gets the current orbital speed of the object in meters per second. This value will change over time if the orbit is eliptical.
 
  * _double_ Orbit.**time_to_apoapsis**  
-   Gets the number of seconds until the object reaches apoapsis (the highest point in the orbit).
+   Gets the number of seconds until the object reaches apoapsis.
 
  * _double_ Orbit.**time_to_periapsis**  
-   Gets the number of seconds until the object reaches periapsis (the lowest point in the orbit).
+   Gets the number of seconds until the object reaches periapsis.
 
  * _double_ Orbit.**time_to_soi_change**  
-   Gets the number of seconds until the object changes sphere of influence.
+   Gets the number of seconds until the object changes sphere of influence. Returns NaN if the object is not going to change sphere of influence.
 
  * _double_ Orbit.**eccentricity**  
-   Gets the eccentricity of the orbit.
+   Gets the [eccentricity](http://en.wikipedia.org/wiki/Orbital_eccentricity) of the orbit.
 
  * _double_ Orbit.**inclination**  
-   Gets the inclination of the orbit in degrees.
+   Gets the [inclination](http://en.wikipedia.org/wiki/Orbital_inclination) of the orbit in degrees.
 
  * _double_ Orbit.**longitude_of_ascending_node**  
    Gets the [longitude of ascending node](http://en.wikipedia.org/wiki/Longitude_of_the_ascending_node) in degrees.
@@ -259,7 +259,7 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
    Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
 
  * _Orbit_ Orbit.**next_orbit**  
-   If there is an upcoming sphere of influence change, returns the orbit after this change. Otherwise returns null.
+   If the object is going to change sphere of influence in the future, returns the new orbit after the change. Otherwise returns null.
 
 ### Control Objects
 
