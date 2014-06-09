@@ -434,12 +434,12 @@ These objects provide high-level auto-pilot utilities for a given vessel.
 #### Methods
 
  * _void_ AutoPilot.**set_rotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ reference_frame = _[ReferenceFrame](#referenceframe)_.orbital)  
-   Points the vessels Vessel.**up_direction** in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the orbital reference frame. Disengaged when AutoPilot.**clear_heading** is called.
+   Points the vessels Vessel.**up_direction** in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
 
  * _void_ AutoPilot.**set_direction** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ reference_frame = _[ReferenceFrame](#referenceframe)_.orbital)  
-   Points the vessels Vessel.**up_direction** along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the orbital reference frame. Disengaged when AutoPilot.**clear_heading** is called.
+   Points the vessels Vessel.**up_direction** along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
 
- * _void_ AutoPilot.**clear_heading** ()  
+ * _void_ AutoPilot.**disengage** ()  
    Disengage a heading set using a previous call to AutoPilot.**set_rotation** or AutoPilot.**set_direction**.
 
 ### Enumeration Types
