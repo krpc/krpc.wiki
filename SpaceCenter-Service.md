@@ -392,7 +392,7 @@ Represents a celestial body. Used to get things like the equatorial radius, orbi
    Gets the name of the body.
 
  * _List(CelestialBody)_ CelestialBody.**satellites**  
-   Gets a list of celestial bodys that are in orbit around the celestial body. For example, the moons of a planet.
+   Gets a list of celestial bodies that are in orbit around the celestial body. For example, the moons of a planet.
 
  * _double_ CelestialBody.**mass**  
    Gets the mass of the body in kilograms.
