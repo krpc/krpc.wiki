@@ -87,6 +87,7 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
 
  * _[Vessel](#vessel-objects)_ Vessel.**target**  
    Get/set the current target vessel. Returns null if there is no target. Must be different to the current vessel.
+   > Note: this has not yet been implemented
 
  * _[Orbit](#orbit-objects)_ Vessel.**orbit**  
    Gets an _[Orbit](#orbit-objects)_ object containing information about the vessel's orbit.
