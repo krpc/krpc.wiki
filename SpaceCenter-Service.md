@@ -41,7 +41,7 @@ The SpaceCenter service provides functionality to interact with vessels in Kerba
 #### Procedures
 
  * _void_ space_center.**warp_to** (_double_ ut, _double_ max_rate = 100000)  
-   Warps to the given universal time in seconds. Uses regular or physical time warp depending on the vessel's situtation.
+   Warps to the given universal time in seconds. Uses regular or physical time warp depending on the vessel's situtation. When using physical time warp, warps at at most 2x.
 
 #### Examples
 
