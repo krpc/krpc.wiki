@@ -220,7 +220,7 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
    Gets the apoapsis of the orbit in meters above sea level of the body being orbited. This is equal to Orbit.**apoapsis** minus the equatorial radius of the body.
 
  * _double_ Orbit.**periapsis_altitude**  
-   Gets the periapsis of the orbit in meters from the sea level of the body being orbited. This is equal to Orbit.**periapsis** minus the equatorial radius of the body.
+   Gets the periapsis of the orbit in meters above sea level of the body being orbited. This is equal to Orbit.**periapsis** minus the equatorial radius of the body.
 
  * _double_ Orbit.**semi_major_axis**  
    Gets the semi-major axis of the orbit in meters from the center of the body being orbited.
