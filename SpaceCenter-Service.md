@@ -442,6 +442,11 @@ These objects provide high-level auto-pilot utilities for a given vessel.
  * _void_ AutoPilot.**disengage** ()  
    Disengage a heading set using a previous call to AutoPilot.**set_rotation** or AutoPilot.**set_direction**.
 
+#### Properties
+
+ * _double_ AutoPilot.**error**  
+   Gets the error, in degrees, between the direction the ship has been asked to point in and the actual direction it is pointing in.
+
 ### Enumeration Types
 
 #### VesselType
