@@ -306,10 +306,13 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
  * _double_ Control.**yaw**  
    A value between -1 and 1 controlling yaw movement. Equivalent to the a,d keys.
 
+ * _int_ Control.**current_stage**  
+   The current stage of the vessel. Corresponds to the stage number in the in-game UI.
+
 #### Methods
 
  * _void_ Control.**activate_next_stage** ()  
-   Activates the next stage. Equivalent to pressing the space bar.
+   Activates the next stage. Equivalent to pressing the space bar in-game.
 
  * _boolean_ Control.**get_action_group** (_uint16_ group)  
    Returns true if the given action group (a value between 0 and 9 inclusive) is enabled.
@@ -320,7 +323,7 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
  * _boolean_ Control.**toggle_action_group** (_uint16_ group)  
    Toggles the state of the given action group (a value between 0 and 9 inclusive).
 
- * _[Node](#node-objects)_ Control.**add_node** (_double_ ut, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
+ * _[Node](#node-objects)_ Control.**add_node** (_uint64_ ut, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
    Creates a maneuver node at the given univeral time, and returns a _[Node](#node-objects)_ object that can be used to modify it. Optionally sets the magnitude of the delta-v for the maneuver node in the prograde, normal and radial directions.
 
  * _void_ Control.**remove_nodes** ()  
