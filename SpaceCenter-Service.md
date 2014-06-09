@@ -361,7 +361,7 @@ Represents a maneuver node. Can be created using [Control](#control-objects).**a
 
 #### Procedures
 
- * _void_ Node.**remove** ()
+ * _void_ Node.**remove** ()  
    Removes the node from the game.
 
 ### Resources Objects
