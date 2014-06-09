@@ -376,15 +376,11 @@ Represents a maneuver node. Can be created using [Control](#control-objects).**a
  * _boolean_ Resources.**has_resource** (_string_ name)  
    Returns true if the vessel can store the given resource.
 
- * _double_ Resources.**max** (_string_ name, _uint32_ stage = -1)
-   Returns the total amount that can be stored in the vessel, for a given
-   resource. If stage is non-negative, returns the total amount that can be stored in the
-   given stage.
+ * _double_ Resources.**max** (_string_ name, _int32_ stage = -1, _boolean_ cumulative = true)
+   Returns the total amount that can be stored in the vessel, for a given resource. If stage is non-negative, returns the total amount that can be stored in the given stage, and all subsequent stages. If cumulative is false, returns the total amount that can be stored in just the specified stage.
 
- * _double_ Resources.**amount** (_string_ name, _uint32_ stage = -1)  
-   Returns the amount of a resource that is present in the vessel.
-   If stage is non-negative, returns the amount of resource that is present in the
-   given stage.
+ * _double_ Resources.**amount** (_string_ name, _int32_ stage = -1, _boolean_ cumulative = true)  
+   Returns the total amount of a resource that is present in the vessel. If stage is non-negative, returns the total amount of resource that is present in the given stage, and all subsequent stages. If cumulative is false, returns the total amount that is present in just the specified stage.
 
 ### Celestial Body Objects
 
