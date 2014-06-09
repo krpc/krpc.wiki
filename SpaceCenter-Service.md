@@ -1,4 +1,4 @@
-The SpaceCenter service provides basic functionality to interact with vessels in Kerbal Space Program. This includes controlling the vessel, managing it's resources, planning maneuver nodes and basic auto-piloting.
+The SpaceCenter service provides functionality to interact with vessels in Kerbal Space Program. This includes controlling the vessel, managing it's resources, planning maneuver nodes and auto-piloting.
 
 > Note: The python client automatically renames properties and procedures to use [snake_case](http://en.wikipedia.org/wiki/Snake_case). The same naming convention is used below.
 
