@@ -4,16 +4,16 @@ The following details the changes to the Space Center service in the upcoming ve
 
 Added:
 
- * _Vector_ SpaceCenter.**transform_position** (_Vector_ position, _ReferenceFrame_ from, _ReferenceFrame_ to)  
+ * _[Vector](#geometry-types)_ SpaceCenter.**transform_position** (_[Vector](#geometry-types)_ position, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a position in reference frame _from_ to the corresponding position in reference frame _to_.
 
- * _Vector_ SpaceCenter.**transform_direction** (_Vector_ _direction_, _ReferenceFrame_ from, _ReferenceFrame_ to)  
+ * _[Vector](#geometry-types)_ SpaceCenter.**transform_direction** (_[Vector](#geometry-types)_ _direction_, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a direction in reference frame _from_ to the corresponding direction in reference frame _to_.
 
- * _Quaternion_ SpaceCenter.**transform_rotation** (Quaternion _rotation_, ReferenceFrame _from_, ReferenceFrame _to_)  
+ * __[Quaternion](#geometry-types)__ SpaceCenter.**transform_rotation** (_[Quaternion](#geometry-types)_ _rotation_, ReferenceFrame _from_, ReferenceFrame _to_)  
    Converts a rotation in reference frame _from_ to the corresponding rotation in reference frame _to_.
 
- * _Vector_ SpaceCenter.**transform_velocity** (Vector _velocity_, ReferenceFrame _from_, ReferenceFrame _to_)  
+ * _[Vector](#geometry-types)_ SpaceCenter.**transform_velocity** (Vector _velocity_, ReferenceFrame _from_, ReferenceFrame _to_)  
    Converts a velocity in reference frame _from_ to the corresponding velocity in reference frame _to_.
 
  * _(double,double)_ SpaceCenter.**get_pitch_heading** (Vector _direction_)  
@@ -51,8 +51,8 @@ Added:
    Returns the position of the center of mass of the vessel in the given reference frame.
 
 Removed:
- * _Vector_ Vessel.**up_direction**
- * _Vector_ Vessel.**north_direction**
+ * _[Vector](#geometry-types)_ Vessel.**up_direction**
+ * _[Vector](#geometry-types)_ Vessel.**north_direction**
 
 #### Celestial Body Objects
 
@@ -85,7 +85,7 @@ Added:
    The y-axis points normal to the body being orbited (from the center of the
    body being orbited towards the vessel).
 
- * _Vector_ CelestialBody.**position** (_ReferenceFrame_ reference_frame)  
+ * _[Vector](#geometry-types)_ CelestialBody.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the center of the body in the given reference frame.
 
 #### Maneuver Node Objects
@@ -98,7 +98,7 @@ Added:
    The x-axis points in the orbit prograde direction along the original orbit.
    The y-axis points in the orbit normal direction along the original orbit.
 
- * _Vector_ Node.**position** (_ReferenceFrame_ reference_frame)  
+ * _[Vector](#geometry-types)_ Node.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the maneuver node in the given reference frame.
 
 #### Orbit Objects
@@ -114,10 +114,10 @@ Added:
  * _double_ Orbit.**eccentric_anomaly**  
    Gets the [eccentric anomaly](http://en.wikipedia.org/wiki/Eccentric_anomaly).
 
- * _Vector_ Orbit.**reference_plane_normal**  
+ * _[Vector](#geometry-types)_ Orbit.**reference_plane_normal**  
    Gets the normal to the reference plane from which the orbits inclination is measured.
 
- * _Vector_ Orbit.**reference_plane_direction**  
+ * _[Vector](#geometry-types)_ Orbit.**reference_plane_direction**  
    Gets the direction in the reference plane from which the orbits longitude of ascending node is measured.
 
  * _ReferenceFrame_ Orbit.**reference_frame**  
@@ -142,10 +142,10 @@ Removed:
 
 These objects provide no methods or properties.
 
-#### Types
+#### Geometry Types
 
 _Vector_ is a 3-tuple containing the x, y and z components of the vector.
-_Quaternion_ is a 4-tuple containing the x, y, z and w components of the quaternion.
+__Quaternion__ is a 4-tuple containing the x, y, z and w components of the quaternion.
 
 #### TODO
 
