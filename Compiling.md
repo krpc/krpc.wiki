@@ -26,15 +26,25 @@
  apt-get install monodevelop-latest
  ```
 
-2. Compile the plugin binaries.
+1. Set the path to your KSP directory.
+
+ The build scripts need to know where your KSP directory is. This is specified by the `KSP_DIR` environment variable. In Linux this can be set using:
+
+ ```
+ export KSP_DIR="/path/to/Kerbal\\ Space\\ Program"
+ ```
+
+ Note: The path needs to be an absolute path and any spaces need to be escaped using `\\`
+
+1. Compile the plugin binaries.
 
  Running `make build` compiles the protocol buffer .proto files into C# classes, and compiles kRPC.dll and kRPCSpaceCenter.dll using the MonoDevelop command line tool.
 
-3. Collect together all the plugin files.
+1. Collect together all the plugin files.
 
  Running `make dist` will collect together all of the plugin files that need to go into your GameData directory, and places them in a directory called `dist`.
 
-4. Copy the plugin files to KSP's GameData directory.
+1. Copy the plugin files to KSP's GameData directory.
 
  You can either manually copy the files from the `dist` directory to your GameData directory, or run the following command (passing the path to your KSP install directory):
 
