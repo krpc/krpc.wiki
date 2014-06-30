@@ -27,8 +27,8 @@ Added:
  * _ReferenceFrame_ Vessel.**reference_frame**  
    Gets the reference frame that is fixed relative to this vessel.
    The origin is at the center of mass of the vessel.
-   The x-axis points in the direction of the vessel.
-   The y-axis points out to the side of the vessel.
+   The y-axis points in the direction the vessel is pointing.
+   The z-axis points to the side of the vessel.
 
  * _ReferenceFrame_ Vessel.**non_rotating_reference_frame**  
    Gets the reference frame whose
@@ -38,14 +38,14 @@ Added:
  * _ReferenceFrame_ Vessel.**orbital_reference_frame**  
    Gets the reference frame relative to the orbit of this vessel.
    The origin is at the center of mass of the vessel.
-   The x-axis points in the north direction.
-   The y-axis points normal to the body being orbited (from the center of the body to the vessel).
+   The y-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
+   The z-axis points to the north pole of the body being orbited.
 
  * _ReferenceFrame_ Vessel.**surface_reference_frame**  
    Gets the reference frame relative to the surface of the body being orbited by this vessel.
    The origin is at the center of mass of the vessel.
-   The x-axis points in the north direction.
-   The y-axis points normal to the body being orbited (from the center of the body towards the vessel).
+   The y-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
+   The z-axis points to the north pole of the body being orbited.
 
  * _ReferenceFrame_ Vessel.**position** (ReferenceFrame reference_frame)  
    Returns the position of the center of mass of the vessel in the given reference frame.
@@ -64,8 +64,8 @@ Added:
  * _ReferenceFrame_ CelestialBody.**reference_frame**  
    Gets the reference frame that is fixed relative to this body.
    The origin is at the center of the body.
-   The x-axis points from the center of the body towards the north pole.
-   The y-axis points from the center of the body, to the prime meridian on the equator (0 degrees longitude, 0 degrees latitude).
+   The y-axis points from the center of the body towards the north pole.
+   The z-axis points from the center of the body towards the intersection of the prime meridian and equator (the position at 0 degrees longitude, 0 degrees latitude).
 
  * _ReferenceFrame_ CelestialBody.**non_rotating_reference_frame**  
    Gets the reference frame whose
@@ -75,15 +75,14 @@ Added:
  * _ReferenceFrame_ CelestialBody.**orbital_reference_frame**  
    Gets the reference frame relative to the orbit of this body.
    The origin is at the center of the body.
-   The x-axis points in the north direction of the body being orbited.
-   The y-axis points normal to the body being orbited (from the center of the body being orbited to the center of this body).
+   The y-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
+   The z-axis points towards the north pole of the body being orbited.
 
  * _ReferenceFrame_ CelestialBody.**surface_reference_frame**  
    Gets the reference frame relative to the surface of the body being orbited by this vessel.
    The origin is at the center of the body.
-   The x-axis points in the north direction of the body being orbited.
-   The y-axis points normal to the body being orbited (from the center of the
-   body being orbited towards the vessel).
+   The y-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
+   The z-axis points towards the north pole of the body being orbited.
 
  * _[Vector](#geometry-types)_ CelestialBody.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the center of the body in the given reference frame.
@@ -95,8 +94,8 @@ Added:
  * _ReferenceFrame_ Node.**reference_frame**  
    Gets the reference frame that is fixed relative to this maneuver node.
    The origin is at the position of the maneuver node.
-   The x-axis points in the orbit prograde direction along the original orbit.
    The y-axis points in the orbit normal direction along the original orbit.
+   The z-axis points in the orbit prograde direction along the original orbit.
 
  * _[Vector](#geometry-types)_ Node.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the maneuver node in the given reference frame.
