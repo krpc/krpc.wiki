@@ -1,8 +1,8 @@
 1. [Compiling the Server Plugin](#compiling-the-server-plugin)
  1. [Using the Makefile](#using-the-makefile)
- 2. [Using an IDE](#using-an-ide)
-3. [Compiling the Python Client Library](#compiling-the-python-client-library)
-4. [Running the Tests](#running-the-tests)
+ 1. [Using an IDE](#using-an-ide)
+1. [Compiling the Python Client Library](#compiling-the-python-client-library)
+1. [Running the Tests](#running-the-tests)
 
 ### Compiling the Server Plugin
 
@@ -58,11 +58,11 @@
 
  `apt-get install protobuf-compiler`
 
-2. Compile the protocol buffer .proto files into C# classes:
+1. Compile the protocol buffer .proto files into C# classes:
 
  `make protobuf-csharp`
 
-3. Open the solution file `kRPC.sln` in your IDE.
+1. Open the solution file `kRPC.sln` in your IDE.
 
 ### Compiling the Python Client Library
 
@@ -74,11 +74,11 @@ The source code for the python client library can be found in the directory `pyt
 
    Or, alternatively, you can install it from source: https://code.google.com/p/protobuf
 
-2. Compile the Protocol Buffers .proto files to .py files using:
+1. Compile the Protocol Buffers .proto files to .py files using:
 
    `make protobuf`
 
-3. Install the krpc python package:
+1. Install the krpc python package:
 
    `python setup.py install`
 
