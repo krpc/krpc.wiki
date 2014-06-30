@@ -145,7 +145,7 @@ These objects provide no methods or properties.
 #### Geometry Types
 
 _Vector_ is a 3-tuple containing the x, y and z components of the vector.
-__Quaternion__ is a 4-tuple containing the x, y, z and w components of the quaternion.
+_Quaternion_ is a 4-tuple containing the x, y, z and w components of the quaternion.
 
 #### TODO
 
