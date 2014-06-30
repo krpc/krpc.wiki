@@ -128,9 +128,9 @@ Added:
 
 Changed:
 
- * _double_Orbit.**inclination**  
+ * _double_ Orbit.**inclination**  
    _double_ Orbit.**longitude_of_ascending_node**  
-   _double_Orbit.**argument_of_periapsis**  
+   _double_ Orbit.**argument_of_periapsis**  
    These properties now return the angle in radians instead of degrees.
 
 Removed:
