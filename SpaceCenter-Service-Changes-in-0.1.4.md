@@ -10,7 +10,7 @@ Added:
  * _[Vector](#geometry-types)_ SpaceCenter.**transform_direction** (_[Vector](#geometry-types)_ _direction_, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a direction in reference frame _from_ to the corresponding direction in reference frame _to_.
 
- * __[Quaternion](#geometry-types)__ SpaceCenter.**transform_rotation** (_[Quaternion](#geometry-types)_ _rotation_, ReferenceFrame _from_, ReferenceFrame _to_)  
+ * _[Quaternion](#geometry-types)_ SpaceCenter.**transform_rotation** (_[Quaternion](#geometry-types)_ _rotation_, ReferenceFrame _from_, ReferenceFrame _to_)  
    Converts a rotation in reference frame _from_ to the corresponding rotation in reference frame _to_.
 
  * _[Vector](#geometry-types)_ SpaceCenter.**transform_velocity** (Vector _velocity_, ReferenceFrame _from_, ReferenceFrame _to_)  
