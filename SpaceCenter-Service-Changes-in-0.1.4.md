@@ -145,7 +145,7 @@ These objects provide no methods or properties.
 
 Vectors in 3D space are encoded as a 3-tuple containing the x, y and z components of the vector.
 
-### Quaternions
+#### Quaternions
 
 Quaternions are encoded as a 4-tuple containing the quaternion's x, y, z and w components.
 
