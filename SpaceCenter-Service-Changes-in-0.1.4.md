@@ -24,6 +24,20 @@ Added:
 
 Added:
 
+ * _double_ Vessel.**mass**  
+   Returns the total mass of the vessel (including resources) in kg.
+
+ * _double_ Vessel.**dry_mass**  
+   Returns the total mass of the vessel (excluding resources) in kg.
+
+ * _double_ Vessel.**cross_sectional_area**  
+   Returns the cross sectional area of the vessel in m^3.
+   > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
+
+ * _double_ Vessel.**drag_coefficient**  
+   Returns the drag coefficient for the vessel. This is a dimensionless quantity.
+   > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
+
  * _ReferenceFrame_ Vessel.**reference_frame**  
    Gets the reference frame that is fixed relative to this vessel.
    The origin is at the center of mass of the vessel.
@@ -50,7 +64,13 @@ Added:
  * _ReferenceFrame_ Vessel.**position** (ReferenceFrame reference_frame)  
    Returns the position of the center of mass of the vessel in the given reference frame.
 
+Changed:
+
+ * Vessel.**flight**  
+   Default value for reference_frame argument is now null, and defaults to using Vessel.**orbital_reference_frame**
+
 Removed:
+
  * _[Vector](#vectors)_ Vessel.**up_direction**
  * _[Vector](#vectors)_ Vessel.**north_direction**
 
@@ -59,7 +79,16 @@ Removed:
 Added:
 
  * _double_ CelestialBody.**rotational_speed**  
-   Returns the rotational speed of the body in radians per second
+   Returns the rotational speed of the body in radians per second.
+
+ * _double_ CelestialBody.**atmopshere_density**  
+   Returns the density of the atmosphere at mean sea level in kg/m^3.
+
+ * _double_ CelestialBody.**atmopshere_pressure_at** (_double_ altitude)  
+   Returns the atmospheric pressure in Pascals at the given altitude above mean sea level in meters.
+
+ * _double_ CelestialBody.**atmopshere_density_at** (_double_ altitude)  
+   Returns the density of the atmosphere in kg/m^3 at the given altitude above mean sea level in meters.
 
  * _ReferenceFrame_ CelestialBody.**reference_frame**  
    Gets the reference frame that is fixed relative to this body.
@@ -140,6 +169,48 @@ Removed:
 #### Reference Frame Objects
 
 These objects provide no methods or properties.
+
+#### Control Objects
+
+Added:
+
+ * _List(Node)_ Control.**nodes**  
+   Returns a list of all existing maneuver nodes, ordered by time from first to last.
+
+Changed:
+
+ * _Node_ Control.**add_node** (_double_ ut, _double_ prograde = 0, _double_ normal = 0, _double_ radial = 0)  
+   UT parameter type changed from _ulong_ to _double_
+
+#### Flight Objects
+
+Added:
+
+ * _double_ Flight.**drag**  
+   The aerodynamic drag currently acting on the vessel in kg m/s^2.
+   > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
+
+Changed:
+
+ * Renamed Flight.**true_altitude** to Flight.**mean_altitude**
+
+ * Renamed Flight.**absolute_altitude** to Flight.**surface_altitude**
+
+ * Renamed Flight.**surface_altitude** to Flight.**bedrock_altitude**
+
+Removed:
+
+ * Flight.**up_direction**  
+
+ * Flight.**north_direction**  
+
+#### Auto Pilot Objects
+
+Changed:
+
+ * _void_ AutoPilot.**set_rotation**  
+   _void_ AutoPilot.**set_direction**  
+   Default value for reference_frame argument is now null, and defaults to using Vessel.**orbital_reference_frame**
 
 #### Vectors
 
