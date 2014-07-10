@@ -71,6 +71,9 @@ Added:
  * _[Quaternion](#quaternions)_ Vessel.**rotation** (_ReferenceFrame_ reference_frame)  
    Returns the rotation of the vessel, as a quaternion, in the given reference frame.
 
+ * _[Vector](#vectors)_ Vessel.**angular_velocity** (_ReferenceFrame_ reference_frame)  
+   Returns the angular velocity of the vessel in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
+
 Changed:
 
  * Vessel.**flight**  
@@ -130,7 +133,7 @@ Added:
    Returns the rotation of the body, as a quaternion, in the given reference frame.
 
  * _[Vector](#vectors)_ CelestialBody.**angular_velocity** (_ReferenceFrame_ reference_frame)  
-   Returns the angular velocity the body in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
+   Returns the angular velocity of the body in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
 
 #### Maneuver Node Objects
 
