@@ -226,7 +226,3 @@ Vectors in 3D space are encoded as a 3-tuple containing the x, y and z component
 #### Quaternions
 
 Quaternions are encoded as a 4-tuple containing the quaternion's x, y, z and w components.
-
-#### TODO
-
-Add Object.**velocity** (_ReferenceFrame_ reference_frame)
