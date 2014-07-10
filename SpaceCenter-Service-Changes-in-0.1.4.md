@@ -116,6 +116,9 @@ Added:
  * _[Vector](#vectors)_ CelestialBody.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the center of the body in the given reference frame.
 
+ * _[Vector](#vectors)_ CelestialBody.**velocity** (_ReferenceFrame_ reference_frame)  
+   Returns the velocity of the body in the given reference frame.
+
 #### Maneuver Node Objects
 
 Added:
