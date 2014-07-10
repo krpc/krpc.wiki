@@ -62,11 +62,14 @@ Added:
    The y-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
    The z-axis points to the north pole of the body being orbited.
 
- * _ReferenceFrame_ Vessel.**position** (ReferenceFrame reference_frame)  
+ * _[Vector](#vectors)_ Vessel.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the center of mass of the vessel in the given reference frame.
 
- * _ReferenceFrame_ Vessel.**velocity** (ReferenceFrame reference_frame)  
+ * _[Vector](#vectors)_ Vessel.**velocity** (_ReferenceFrame_ reference_frame)  
    Returns the velocity of the vessel in the given reference frame.
+
+ * _[Quaternion](#quaternions)_ Vessel.**rotation** (_ReferenceFrame_ reference_frame)  
+   Returns the rotation of the vessel, as a quaternion, in the given reference frame.
 
 Changed:
 
