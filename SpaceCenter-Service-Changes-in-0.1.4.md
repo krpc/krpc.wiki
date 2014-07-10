@@ -202,6 +202,9 @@ Changed:
 
 Added:
 
+ * _[Quaternion](#quaternions)_ Flight.**rotation**  
+   Returns the rotation of the vessel, as a quaternion, in the current reference frame.
+
  * _double_ Flight.**drag**  
    The aerodynamic drag currently acting on the vessel in kg m/s^2.
    > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
