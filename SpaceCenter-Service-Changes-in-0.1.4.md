@@ -64,6 +64,9 @@ Added:
  * _ReferenceFrame_ Vessel.**position** (ReferenceFrame reference_frame)  
    Returns the position of the center of mass of the vessel in the given reference frame.
 
+ * _ReferenceFrame_ Vessel.**velocity** (ReferenceFrame reference_frame)  
+   Returns the velocity of the vessel in the given reference frame.
+
 Changed:
 
  * Vessel.**flight**  
