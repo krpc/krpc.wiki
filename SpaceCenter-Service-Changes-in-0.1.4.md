@@ -123,6 +123,12 @@ Added:
  * _[Vector](#vectors)_ CelestialBody.**velocity** (_ReferenceFrame_ reference_frame)  
    Returns the velocity of the body in the given reference frame.
 
+ * _[Quaternion](#quaternions)_ CelestialBody.**rotation** (_ReferenceFrame_ reference_frame)  
+   Returns the rotation of the body, as a quaternion, in the given reference frame.
+
+ * _[Vector](#vectors)_ CelestialBody.**angular_velocity** (_ReferenceFrame_ reference_frame)  
+   Returns the angular velocity the body in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
+
 #### Maneuver Node Objects
 
 Added:
