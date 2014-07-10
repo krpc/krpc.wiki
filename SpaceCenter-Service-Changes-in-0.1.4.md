@@ -7,17 +7,17 @@ Added:
  * _[Vector](#vectors)_ SpaceCenter.**transform_position** (_[Vector](#geometry-types)_ position, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a position in reference frame _from_ to the corresponding position in reference frame _to_.
 
- * _[Vector](#vectors)_ SpaceCenter.**transform_direction** (_[Vector](#vectors)_ _direction_, _ReferenceFrame_ from, _ReferenceFrame_ to)  
+ * _[Vector](#vectors)_ SpaceCenter.**transform_direction** (_[Vector](#vectors)_ direction, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a direction in reference frame _from_ to the corresponding direction in reference frame _to_.
 
- * _[Quaternion](#quaternions)_ SpaceCenter.**transform_rotation** (_[Quaternion](#vectors)_ _rotation_, ReferenceFrame _from_, ReferenceFrame _to_)  
+ * _[Quaternion](#quaternions)_ SpaceCenter.**transform_rotation** (_[Quaternion](#vectors)_ rotation, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a rotation in reference frame _from_ to the corresponding rotation in reference frame _to_.
 
- * _[Vector](#vectors)_ SpaceCenter.**transform_velocity** (_Vector_ position, _Vector_ velocity, ReferenceFrame _from_, ReferenceFrame _to_)  
+ * _[Vector](#vectors)_ SpaceCenter.**transform_velocity** (_Vector_ position, _Vector_ velocity, _ReferenceFrame_ from, _ReferenceFrame_ to)  
    Converts a velocity at the given position in reference frame _from_ to the corresponding velocity in reference frame _to_.
    > Note: The position is required to take into account the angular velocity of the reference frames.
 
- * _(double,double)_ SpaceCenter.**get_pitch_heading** (Vector _direction_)  
+ * _(double,double)_ SpaceCenter.**get_pitch_heading** (_Vector_ direction)  
    Returns the pitch and heading (in degrees) for the given direction.
    TODO: needs refactoring
 
