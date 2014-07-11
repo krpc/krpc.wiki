@@ -17,10 +17,6 @@ Added:
    Converts a velocity at the given position in reference frame _from_ to the corresponding velocity in reference frame _to_.
    > Note: The position is required to take into account the angular velocity of the reference frames.
 
- * _(double,double)_ SpaceCenter.**get_pitch_heading** (_Vector_ direction)  
-   Returns the pitch and heading (in degrees) for the given direction.
-   TODO: needs refactoring
-
 #### Vessel Objects
 
 Added:
