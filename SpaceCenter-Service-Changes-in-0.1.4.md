@@ -43,7 +43,7 @@ Added:
    Gets the reference frame that is fixed relative to this vessel.
    The origin is at the center of mass of the vessel.
    The y-axis points in the direction the vessel is pointing.
-   The z-axis points to the side of the vessel.
+   The x-axis and z-axis point in perpendicular directions out to the side of the vessel.
 
  * _ReferenceFrame_ Vessel.**non_rotating_reference_frame**  
    Gets the reference frame whose
@@ -53,14 +53,14 @@ Added:
  * _ReferenceFrame_ Vessel.**orbital_reference_frame**  
    Gets the reference frame relative to the orbit of this vessel.
    The origin is at the center of mass of the vessel.
-   The y-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
-   The z-axis points to the north pole of the body being orbited.
+   The x-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
+   The y-axis points to the north pole of the body being orbited.
 
  * _ReferenceFrame_ Vessel.**surface_reference_frame**  
    Gets the reference frame relative to the surface of the body being orbited by this vessel.
    The origin is at the center of mass of the vessel.
-   The y-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
-   The z-axis points to the north pole of the body being orbited.
+   The x-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
+   The y-axis points to the north pole of the body being orbited.
 
  * _[Vector](#vectors)_ Vessel.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the center of mass of the vessel in the given reference frame.
@@ -104,7 +104,7 @@ Added:
    Gets the reference frame that is fixed relative to this body.
    The origin is at the center of the body.
    The y-axis points from the center of the body towards the north pole.
-   The z-axis points from the center of the body towards the intersection of the prime meridian and equator (the position at 0 degrees longitude, 0 degrees latitude).
+   The x-axis points from the center of the body towards the intersection of the prime meridian and equator (the position at 0 degrees longitude, 0 degrees latitude).
 
  * _ReferenceFrame_ CelestialBody.**non_rotating_reference_frame**  
    Gets the reference frame whose
@@ -114,14 +114,14 @@ Added:
  * _ReferenceFrame_ CelestialBody.**orbital_reference_frame**  
    Gets the reference frame relative to the orbit of this body.
    The origin is at the center of the body.
-   The y-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
-   The z-axis points towards the north pole of the body being orbited.
+   The x-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
+   The y-axis points towards the north pole of the body being orbited.
 
  * _ReferenceFrame_ CelestialBody.**surface_reference_frame**  
    Gets the reference frame relative to the surface of the body being orbited by this vessel.
    The origin is at the center of the body.
-   The y-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
-   The z-axis points towards the north pole of the body being orbited.
+   The x-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
+   The y-axis points towards the north pole of the body being orbited.
 
  * _[Vector](#vectors)_ CelestialBody.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the center of the body in the given reference frame.
