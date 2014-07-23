@@ -67,6 +67,9 @@ Added:
  * _[Quaternion](#quaternions)_ Vessel.**rotation** (_ReferenceFrame_ reference_frame)  
    Returns the rotation of the vessel, as a quaternion, in the given reference frame.
 
+ * _[Vector](#vectors)_ Vessel.**direction** (_ReferenceFrame_ reference_frame)  
+   Returns the direction in which the vessel is pointing, as a unit vector, in the given reference frame.
+
  * _[Vector](#vectors)_ Vessel.**angular_velocity** (_ReferenceFrame_ reference_frame)  
    Returns the angular velocity of the vessel in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
 
@@ -127,6 +130,9 @@ Added:
 
  * _[Quaternion](#quaternions)_ CelestialBody.**rotation** (_ReferenceFrame_ reference_frame)  
    Returns the rotation of the body, as a quaternion, in the given reference frame.
+
+ * _[Vector](#vectors)_ CelestialBody.**direction** (_ReferenceFrame_ reference_frame)  
+   Returns the direction in which the north pole of the celestial body is pointing, as a unit vector, in the given reference frame.
 
  * _[Vector](#vectors)_ CelestialBody.**angular_velocity** (_ReferenceFrame_ reference_frame)  
    Returns the angular velocity of the body in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
