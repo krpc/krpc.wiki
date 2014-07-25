@@ -157,11 +157,20 @@ Added:
  * _double_ Orbit.**semi_minor_axis**  
    Gets the semi-minor axis of the orbit in meters from the center of the body being orbited.
 
+ * _double_ Orbit.**period**  
+   Gets the orbital period in seconds.
+
  * _double_ Orbit.**mean_anomaly**  
    Gets the [mean anomaly](http://en.wikipedia.org/wiki/Mean_anomaly).
 
  * _double_ Orbit.**eccentric_anomaly**  
    Gets the [eccentric anomaly](http://en.wikipedia.org/wiki/Eccentric_anomaly).
+
+ * _double_ Orbit.**mean_anomaly_at_epoch**  
+   Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
+
+ * _double_ Orbit.**mean_anomaly**  
+   Gets the time since the epoch (the point at which the [mean anomaly at epoch was measured](http://en.wikipedia.org/wiki/Mean_anomaly)).
 
  * _[Vector](#vectors)_ Orbit.**reference_plane_normal**  
    Gets the normal to the reference plane from which the orbits inclination is measured.
