@@ -20,6 +20,8 @@ Performing this communication manually requires a lot of boilerplate code, there
 
    `pip install krpc`
 
+   > Note: The python client currently only supports Python 2
+
 3. Launch KSP, switch to a vessel and start the server using the kRPC window.
 
 4. Write a python script that connects to the server and sends commands to KSP. Here's a simple example that connects to the server at activates the current vessel's next stage:
@@ -44,7 +46,7 @@ There are two components that you need to install:
 
    If you prefer to compile the plugin binaries yourself, [see here for instructions](Compiling).
 
-2. A kRPC client library for the language you want to use. Currently, kRPC only comes with support for python.
+2. A kRPC client library for the language you want to use. Currently, kRPC only comes with support for python (version 2.x).
 
   The python client library can be installed using pip, by running the following command:
 
