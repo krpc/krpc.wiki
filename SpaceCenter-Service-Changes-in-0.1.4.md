@@ -150,6 +150,16 @@ Added:
  * _[Vector](#vectors)_ Node.**position** (_ReferenceFrame_ reference_frame)  
    Returns the position of the maneuver node in the given reference frame.
 
+ * _[Vector](#vectors)_ Node.**direction** (_ReferenceFrame_ reference_frame)  
+   Returns the direction of the maneuver node burn in the given reference frame.
+
+ * _[Vector](#vectors)_ Node.**burn_vector** (_ReferenceFrame_ reference_frame)  
+   Returns a vector in the specified direction, in the direction of the maneuver node burn with a magnitude equal to the delta-v of the maneuver node burn.
+
+Removed:
+
+ * _[Vector](#vectors)_ Node.**vector**
+
 #### Orbit Objects
 
 Added:
