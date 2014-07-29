@@ -179,7 +179,7 @@ Added:
  * _double_ Orbit.**mean_anomaly_at_epoch**  
    Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
 
- * _double_ Orbit.**mean_anomaly**  
+ * _double_ Orbit.**epoch**  
    Gets the time since the epoch (the point at which the [mean anomaly at epoch was measured](http://en.wikipedia.org/wiki/Mean_anomaly)).
 
  * _[Vector](#vectors)_ Orbit.**reference_plane_normal**  
