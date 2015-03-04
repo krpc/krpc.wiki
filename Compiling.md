@@ -18,13 +18,7 @@
 
  Alternatively, you can install the Protocol Buffers compiler from source: https://code.google.com/p/protobuf/
 
- On Ubuntu 13.10, you may want to use a more recent version of MonoDevelop than that provided in the apt repositories. The latest version can be installed from a ppa as follows:
-
- ```
- add-apt-repository ppa:keks9n/monodevelop-latest
- apt-get update
- apt-get install monodevelop-latest
- ```
+ On Ubuntu, you may want to use a more recent version of MonoDevelop than that provided in the apt repositories. The latest version can be installed from http://www.monodevelop.com/download/linux/#debian-ubuntu-and-derivatives
 
 1. Set the path to your KSP directory.
 
