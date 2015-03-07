@@ -10,7 +10,6 @@ Performing this communication manually requires a lot of boilerplate code, there
 4. [kRPC Architecture](#krpc-architecture)
 5. [Writing 3rd Party Plugins](#writing-3rd-party-plugins)
 6. [Adding Support for New Languages](#adding-support-for-new-languages)
-7. [Connection Protocol](#connection-protocol)
 
 ### Quick Start Guide
 
