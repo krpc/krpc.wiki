@@ -50,18 +50,18 @@ For example, this python code will connect to the RPC server at address
 
 ```python
 import socket
-conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-conn.connect(('127.0.0.1', 50000))
+rpc_conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+rpc_conn.connect(('127.0.0.1', 50000))
 # Send the 12 byte hello message
-conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x52\x50\x43\x00\x00\x00')
+rpc_conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x52\x50\x43\x00\x00\x00')
 # Send the 32 byte client name 'Jeb' padded with zeroes
 name = 'Jeb'.encode('utf-8')
 name += (b'\x00' * (32-len(name)))
-conn.sendall(name)
+rpc_conn.sendall(name)
 # Receive the 16 byte client identifier
 identifier = b''
 while len(identifier) < 16:
-    identifier += conn.recv(16 - len(identifier))
+    identifier += rpc_conn.recv(16 - len(identifier))
 # Connection successful. Print out a message along with the client identifier.
 identifier = ''.join('%02x' % ord(c) for c in identifier)
 print 'Connected to RPC server, client idenfitier = %s' % identifier
@@ -88,16 +88,16 @@ by connecting to the RPC server (as above).
 
 ```python
 import socket
-conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-conn.connect(('127.0.0.1', 50001))
+stream_conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+stream_conn.connect(('127.0.0.1', 50001))
 # Send the 12 byte hello message
-conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x53\x54\x52\x45\x41\x4D')
+stream_conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x53\x54\x52\x45\x41\x4D')
 # Send the 16 byte client identifier
-conn.sendall(identifier)
+stream_conn.sendall(identifier)
 # Receive the 2 byte OK message
 ok_message = b''
 while len(ok_message) < 2:
-    ok_message += conn.recv(2 - len(ok_message))
+    ok_message += stream_conn.recv(2 - len(ok_message))
 # Connection successful
 print 'Connected to stream server'
 ```
@@ -190,12 +190,12 @@ request.procedure = 'GetStatus'
 # Encode and send the request
 data = request.SerializeToString()
 header = EncodeVarint(len(data))
-conn.sendall(header + data)
+rpc_conn.sendall(header + data)
 
 # Receive the size of the response data
 data = b''
 while True:
-    data += conn.recv(1)
+    data += rpc_conn.recv(1)
     try:
         (size, position) = DecodeVarint(data)
         break
@@ -205,7 +205,7 @@ while True:
 # Receive the response data
 data = b''
 while len(data) < size:
-    data += conn.recv(size - len(data))
+    data += rpc_conn.recv(size - len(data))
 
 # Decode the response message
 response = krpc.schema.KRPC.Response()
