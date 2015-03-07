@@ -55,8 +55,9 @@ conn.connect(('127.0.0.1', 50000))
 # Send the 12 byte hello message
 conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x52\x50\x43\x00\x00\x00')
 # Send the 32 byte client name 'Jeb' padded with zeroes
-conn.sendall(b'\xA4\x65\x62')
-conn.sendall(b'\x00' * 29)
+name = 'Jeb'.encode('utf-8')
+name += (b'\x00' * (32-len(name)))
+conn.sendall(name)
 # Receive the 16 byte client identifier
 identifier = b''
 while len(identifier) < 16:
@@ -82,7 +83,7 @@ To establish a connection to the Stream server, a client must do the following:
     This indicates a successful connection.
 
 For example, this python code will connect to the Stream server at address
-127.0.0.1:50001. Note that `client_identifier` is the client identifier received
+127.0.0.1:50001. Note that `identifier` is the client identifier received
 by connecting to the RPC server (as above).
 
 ```python
@@ -92,7 +93,7 @@ conn.connect(('127.0.0.1', 50001))
 # Send the 12 byte hello message
 conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x53\x54\x52\x45\x41\x4D')
 # Send the 16 byte client identifier
-conn.sendall(client_identifier)
+conn.sendall(identifier)
 # Receive the 2 byte OK message
 ok_message = b''
 while len(ok_message) < 2:
