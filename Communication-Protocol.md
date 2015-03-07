@@ -199,7 +199,7 @@ while True:
     try:
         (size, position) = DecodeVarint(data)
         break
-    except:
+    except IndexError:
         pass
 
 # Receive the response data
