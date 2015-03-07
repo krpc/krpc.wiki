@@ -1,6 +1,8 @@
 Clients invoke Remote Procedure Calls by communicating with the server using Protocol Buffer messages sent over a TCP/IP connection. The Protocol Buffer language is documented here: https://developers.google.com/protocol-buffers/docs/proto
 
  1. [Establishing a connection](#establishing-a-connection)
+    1. [Connecting to the RPC Server](#connecting-to-the-rpc-server)
+    2. [Connecting to the Stream Server](#connecting-to-the-stream-server)
  2. [Remote Procedures](#remote-procedures)
     1. [Invoking Remote Procedures](#invoking-remote-procedures)
     2. [Anatomy of a Request](#anatomy-of-a-request)
@@ -18,29 +20,87 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
         * [Attributes](#attributes)
  5. [Type Names](#type-names)
  6. [Proxy Objects](#proxy-objects)
+ 7. [Streams](#streams)
 
 ### Establishing a connection
 
-To establish a connection with the server, a client must do the following:
+kRPC consists of two servers: the RPC server and the Stream server. A client should connect to the RPC server first, and then the Stream server.
 
- 1. Open a TCP socket to the server.
+#### Connecting to the RPC Server
 
- 2. Send this 8-byte hello message: `0x48 0x45 0x4C 0x4C 0x4F 0xBA 0xDA 0x55`
-    This message is used to check that the client is likely to be a kRPC client.
+To establish a connection to the RPC server, a client must do the following:
+
+ 1. Open a TCP socket to the server on its RPC port.
+
+ 2. Send this 12 byte hello message:
+    `0x48 0x45 0x4C 0x4C 0x4F 0x2D 0x52 0x50 0x43 0x00 0x00 0x00`
 
  3. Send a 32 byte message containing a string to identify the new connection.
     This should be a UTF-8 encoded string, up to a maximum of 32 bytes in length.
     If the string is shorter than 32 bytes, it should be padded with zeroes.
 
-For example, this python code will connect to the server at address 127.0.0.1:50000 using a blank identifier:
+ 4. Receive a 16 byte unique client identifier. This is sent to the client when
+    the connection is granted, for example after the user has clicked 'accept'
+    in the in-game GUI.
+
+For example, this python code will connect to the RPC server at address
+127.0.0.1:50000 using the identifier 'Jeb':
 
 ```python
 import socket
 conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 conn.connect(('127.0.0.1', 50000))
-conn.send(b'\x48\x45\x4C\x4C\x4F\xBA\xDA\x55')
-conn.send(b'\x00' * 32)
+# Send the 12 byte hello message
+conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x52\x50\x43\x00\x00\x00')
+# Send the 32 byte client name 'Jeb' padded with zeroes
+conn.sendall(b'\xA4\x65\x62')
+conn.sendall(b'\x00' * 29)
+# Receive the 16 byte client identifier
+identifier = b''
+while len(identifier) < 16:
+    identifier += conn.recv(16 - len(identifier))
+# Connection successful. Print out a message along with the client identifier.
+identifier = ''.join('%02x' % ord(c) for c in identifier)
+print 'Connected to RPC server, client idenfitier = %s' % identifier
 ```
+
+#### Connecting to the Stream Server
+
+To establish a connection to the Stream server, a client must do the following:
+
+ 1. Open a TCP socket to the server on its Stream port.
+
+ 2. Send this 12 byte hello message:
+    `0x48 0x45 0x4C 0x4C 0x4F 0x2D 0x53 0x54 0x52 0x45 0x41 0x4D`
+
+ 3. Send a 16 byte message containing the client's unique identifier.
+    This identifier is given to the client when connecting to the RPC server.
+
+ 4. Receive a 2 byte OK message: `0x4F 0x4B`
+    This indicates a successful connection.
+
+For example, this python code will connect to the Stream server at address
+127.0.0.1:50001. Note that `client_identifier` is the client identifier received
+by connecting to the RPC server (as above).
+
+```python
+import socket
+conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+conn.connect(('127.0.0.1', 50001))
+# Send the 12 byte hello message
+conn.sendall(b'\x48\x45\x4C\x4C\x4F\x2D\x53\x54\x52\x45\x41\x4D')
+# Send the 16 byte client identifier
+conn.sendall(client_identifier)
+# Receive the 2 byte OK message
+ok_message = b''
+while len(ok_message) < 2:
+    ok_message += conn.recv(2 - len(ok_message))
+# Connection successful
+print 'Connected to stream server'
+```
+
+Connecting to the Stream Server is optional. If the client doesn't require
+Stream functionality, there is no need to connect to the Stream Server.
 
 ### Remote Procedures
 
@@ -127,13 +187,22 @@ request.procedure = 'GetStatus'
 # Encode and send the request
 data = request.SerializeToString()
 header = EncodeVarint(len(data))
-conn.send(header + data)
+conn.sendall(header + data)
+
+# Receive the size of the response data
+data = b''
+while True:
+    data += conn.recv(1)
+    try:
+        (size, position) = DecodeVarint(data)
+        break
+    except:
+        pass
 
 # Receive the response data
-MAX_MESSAGE_SIZE = 10240
-data = conn.recv(MAX_MESSAGE_SIZE)
-(size, position) = DecodeVarint(data)
-data = data[position:position+size]
+data = b''
+while len(data) < size:
+    data += conn.recv(size - len(data))
 
 # Decode the response message
 response = krpc.schema.KRPC.Response()
@@ -322,3 +391,7 @@ kRPC allows procedures to create objects on the server, and pass handles to them
 When a procedure returns a proxy object, the procedure will have the attribute `ReturnType.Class(ClassName)` where `ClassName` is the name of the class.
 
 When a procedure takes a proxy object as a parameter, the procedure will have the attribute `ParameterType(n).Class(ClassName)` where `n` is the position of the parameter and `ClassName` is the name of the class.
+
+### Streams
+
+TODO
