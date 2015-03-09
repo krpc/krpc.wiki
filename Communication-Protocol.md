@@ -24,13 +24,13 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
 
 ### Establishing a connection
 
-kRPC consists of two servers: the RPC server and the Stream server. A client should connect to the RPC server first, and then the Stream server.
+kRPC consists of two servers: an _RPC server_ (over which the client sends and receives RPCs) and a _Stream server_ (over which the client receives [streams](#streams)). A client first connects to the RPC server, then the Stream server.
 
 #### Connecting to the RPC Server
 
 To establish a connection to the RPC server, a client must do the following:
 
- 1. Open a TCP socket to the server on its RPC port.
+ 1. Open a TCP socket to the server on its RPC port (which defaults to 50000)
 
  2. Send this 12 byte hello message:
     `0x48 0x45 0x4C 0x4C 0x4F 0x2D 0x52 0x50 0x43 0x00 0x00 0x00`
@@ -41,7 +41,7 @@ To establish a connection to the RPC server, a client must do the following:
 
  4. Receive a 16 byte unique client identifier. This is sent to the client when
     the connection is granted, for example after the user has clicked 'accept'
-    in the in-game GUI.
+    on the in-game UI.
 
 For example, this python code will connect to the RPC server at address
 127.0.0.1:50000 using the identifier 'Jeb':
@@ -67,22 +67,24 @@ print 'Connected to RPC server, client idenfitier = %s' % identifier
 
 #### Connecting to the Stream Server
 
-To establish a connection to the Stream server, a client must do the following:
+To establish a connection to the Stream server, a client must first connect to the RPC server (as above), then do the following.
 
- 1. Open a TCP socket to the server on its Stream port.
+> Note: Connecting to the Stream Server is optional. If the client doesn't require stream functionality, there is no need to connect.
+
+ 1. Open a TCP socket to the server on its Stream port (which defaults to 50000)
 
  2. Send this 12 byte hello message:
     `0x48 0x45 0x4C 0x4C 0x4F 0x2D 0x53 0x54 0x52 0x45 0x41 0x4D`
 
  3. Send a 16 byte message containing the client's unique identifier.
-    This identifier is given to the client when connecting to the RPC server.
+    This identifier is given to the client after it successfully connects to the RPC server.
 
  4. Receive a 2 byte OK message: `0x4F 0x4B`
     This indicates a successful connection.
 
 For example, this python code will connect to the Stream server at address
-127.0.0.1:50001. Note that `identifier` is the client identifier received
-by connecting to the RPC server (as above).
+127.0.0.1:50001. (Note that `identifier` is the client identifier received
+by connecting to the RPC server - as above).
 
 ```python
 import socket
@@ -100,16 +102,13 @@ while len(ok_message) < 2:
 print 'Connected to stream server'
 ```
 
-Connecting to the Stream Server is optional. If the client doesn't require
-Stream functionality, there is no need to connect to the Stream Server.
-
 ### Remote Procedures
 
 Remote procedures are arranged into groups called services. These act as a single-level namespacing to keep things organized. Each service has a unique name used to identify it, and within a service each procedure has a unique name.
 
 #### Invoking Remote Procedures
 
-Remote procedures are invoked by sending a request message to the server, and waiting for a response message. These messages are encoded using Protocol Buffers.
+Remote procedures are invoked by sending a request message to the RPC server, and waiting for a response message. These messages are encoded using Protocol Buffers.
 
 The request message contains the name of the procedure to invoke, and the values of the arguments to pass it. The response message contains the value returned by the procedure, or is a blank response if the procedure does not return a value.
 
