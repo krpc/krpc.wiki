@@ -33,9 +33,7 @@ Performing this communication manually requires a lot of boilerplate code, there
 
 Documentation for all of the procedures provided by kRPC [can be found here](SpaceCenter-Service).
 
-More example python scripts [can be found here](Example-Scripts).
-
-A more extensive example [can be found here](/djungelorm/krpc/blob/latest-version/python/bin/example.py).
+Example python scripts [can be found here](Example-Scripts).
 
 ### Installation
 
