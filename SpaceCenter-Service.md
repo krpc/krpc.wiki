@@ -382,6 +382,37 @@ Represents a maneuver node. Can be created using [Control](#control-objects).**a
  * _double_ Resources.**amount** (_string_ name, _int32_ stage = -1, _boolean_ cumulative = true)  
    Returns the total amount of a resource that is present in the vessel. If stage is non-negative, returns the total amount of resource that is present in the given stage, and all subsequent stages. If cumulative is false, returns the total amount that is present in just the specified stage.
 
+#### Examples
+ 
+
+```python
+#examples using "Kerbal X" Stock rocket
+# Get total amount of liquid fuel in craft at the moment. (similar to resource box)
+resources.amount("LiquidFuel", -1, cumulative=False)
+# or 
+resources.amount("LiquidFuel", 8, cumulative=True)
+  
+# Get amount of liquid fuel that would be jettisoned if changing from stage 5
+resources.amount("LiquidFuel", 5, cumulative=False)
+  
+# Get amount of liquid fuel remaining from stage 5 through stage 0
+resources.amount("LiquidFuel", 5, cumulative=True)
+```
+#### Comparison of output values of resources for "Kerbal X"
+|stage|stage only|cumulative|  
+|-----|----------|----------|  
+|-1|8280|8280|  
+|0|0|0|  
+|1|0|0|  
+|2|720|720|  
+|3|0|720|
+|4|4320|5040|  
+|5|1080|6120|  
+|6|1080|7200|  
+|7|1080|8280|  
+|8|0|8280|  
+
+
 ### Celestial Body Objects
 
 Represents a celestial body. Used to get things like the equatorial radius, orbital characteristics or mass of planets/moons.
