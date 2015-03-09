@@ -234,6 +234,10 @@ http://code.google.com/p/protobuf/downloads/list
 And there are implementations available for most popular languages here:  
 http://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
 
+### Streams
+
+TODO
+
 ### KRPC Service
 
 The server provides a service called 'KRPC' containing procedures that can be used to retrieve information about the server.
@@ -391,7 +395,3 @@ kRPC allows procedures to create objects on the server, and pass handles to them
 When a procedure returns a proxy object, the procedure will have the attribute `ReturnType.Class(ClassName)` where `ClassName` is the name of the class.
 
 When a procedure takes a proxy object as a parameter, the procedure will have the attribute `ParameterType(n).Class(ClassName)` where `n` is the position of the parameter and `ClassName` is the name of the class.
-
-### Streams
-
-TODO
