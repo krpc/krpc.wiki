@@ -17,7 +17,8 @@ The SpaceCenter service provides functionality to interact with vessels in Kerba
  * [Enumeration Types](#enumeration-types)
   * [VesselType](#vesseltype)
   * [VesselSituation](#vesselsituation)
- * [Vector Types](#vector-types)
+ * [Vectors](#vectors)
+ * [Quaternions](#quaternions)
 
 ### SpaceCenter Service
 
