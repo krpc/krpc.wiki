@@ -1,5 +1,3 @@
-> Note: the following is the communication protocol for the upcoming version 0.1.4. It is not compatible with 0.1.3
-
 Clients invoke Remote Procedure Calls by communicating with the server using Protocol Buffer messages sent over a TCP/IP connection. The Protocol Buffer language is documented here: https://developers.google.com/protocol-buffers/docs/proto
 
  1. [Establishing a connection](#establishing-a-connection)
