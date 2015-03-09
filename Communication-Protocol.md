@@ -281,7 +281,7 @@ The `RemoveStream` procedure removes a stream from the server.
 
 TODO
 
-### Service Message Description
+### Service Description Message
 
 The [`GetServices`](#getservices) procedure returns information about all of the services provided by the server. Details about a service are given by a `Service` message, with the format:
 
