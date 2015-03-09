@@ -203,8 +203,8 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
  * _double_ Flight.**elevation**  
    Gets the elevation of the terrain under the vessel in meters. This is the height of the terrain above sea level, and is negative when the vessel is over the sea.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**velocity**  
-   Gets the velocity vector of the vessel, as a [_Geometry.Vector3_](#vector-types) object. The magnitude of the vector is the speed of the vessel in meters per second. The direction of the vector indicates the direction of the vessels motion.
+ * _[Vector](#vectors)_ Flight.**velocity**  
+   Gets the velocity vector of the vessel, as a _[Vector](#vectors)_ object. The magnitude of the vector is the speed of the vessel in meters per second. The direction of the vector indicates the direction of the vessels motion.
 
  * _double_ Flight.**speed**  
    Gets the speed of the vessel in meters per second. This is the magnitude of Flight.**Velocity**.
@@ -215,14 +215,14 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
  * _double_ Flight.**vertical_speed**  
    Gets the vertical speed of the vessel in meters per second. This is the component of the vessels velocity in the direction of Flight.**up_direction**. For example, relative to the surface of the body being orbited, this is the vertical speed relative to the surface of the body.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**center_of_mass**  
+ * _[Vector](#vectors)_ Flight.**center_of_mass**  
    Gets the position of the center of mass of the vessel.
 
  * _double_ Flight.**drag**  
    The aerodynamic drag currently acting on the vessel in kg m/s^2.
    > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
 
- * [_Geometry.Vector3_](#vector-types) Flight.**direction**  
+ * _[Vector](#vectors)_ Flight.**direction**  
    Gets a unit vector indicating the direction that the vessel is pointing in, in the current reference frame.
 
  * _[Quaternion](#quaternions)_ Flight.**rotation**  
@@ -237,22 +237,22 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
  * _double_ Flight.**roll**  
    Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg; relative to the horizon in the current reference frame.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**prograde**  
+ * _[Vector](#vectors)_ Flight.**prograde**  
    Gets a unit vector pointing in the prograde direction (direction of motion).
 
- * [_Geometry.Vector3_](#vector-types) Flight.**retrograde**  
+ * _[Vector](#vectors)_ Flight.**retrograde**  
    Gets a unit vector pointing in the retrograde direction.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**normal**  
+ * _[Vector](#vectors)_ Flight.**normal**  
    Gets a unit vector pointing in the direction normal to the orbit.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**normal_neg**  
+ * _[Vector](#vectors)_ Flight.**normal_neg**  
    Gets a unit vector pointing in a direction opposite to Flight.**normal**.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**radial**  
+ * _[Vector](#vectors)_ Flight.**radial**  
    Gets a unit vector pointing in the radial direction to the orbit.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**radial_neg**  
+ * _[Vector](#vectors)_ Flight.**radial_neg**  
    Gets a unit vector pointing in a direction opposite to Flight.**radial**.
 
 #### Examples
@@ -633,7 +633,7 @@ These objects provide high-level auto-pilot utilities for a given vessel.
  * _void_ AutoPilot.**set_rotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#reference-frame-objects)_ reference_frame = _[Vessel](#vessel)_.**orbital_reference_frame**)  
    Points the vessels Vessel.**up_direction** in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the current vessel's orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
 
- * _void_ AutoPilot.**set_direction** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#reference-frame-objects)_ reference_frame = _[Vessel](#vessel)_.**orbital_reference_frame**)  
+ * _void_ AutoPilot.**set_direction** (_[Vector](#vectors)_ direction, _double_ roll = NaN, _[ReferenceFrame](#reference-frame-objects)_ reference_frame = _[Vessel](#vessel)_.**orbital_reference_frame**)  
    Points the vessels Vessel.**up_direction** along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the current vessel's orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
 
  * _void_ AutoPilot.**disengage** ()  
