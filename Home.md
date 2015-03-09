@@ -39,9 +39,9 @@ Example python scripts [can be found here](Example-Scripts).
 
 There are two components that you need to install:
 
-1. The kRPC server plugin. [Download the latest release](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your KSP installation.
+1. The kRPC server plugin. <a href="https://kerbalstuff.com/mod/636/kRPC:%20Remote%20Procedure%20Call%20Server" target="_blank">Download the plugin</a>, extract it and copy the GameData folder to your KSP installation.
 
-   If you prefer to compile the plugin binaries yourself, [see here for instructions](Compiling).
+   If you prefer to compile the plugin yourself, [see here for instructions](Compiling).
 
 2. A kRPC client library for the language you want to use. Currently, kRPC only comes with support for python (version 2.x).
 
