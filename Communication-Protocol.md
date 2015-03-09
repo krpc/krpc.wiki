@@ -13,14 +13,17 @@ Clients invoke Remote Procedure Calls by communicating with the server using Pro
  4. [kRPC Service](#krpc-service)
     1. [GetStatus](#getstatus)
     2. [GetServices](#getservices)
-        * [Services](#services)
-        * [Procedures](#procedures)
-        * [Classes](#classes)
-        * [Enumerations](#enumerations)
-        * [Attributes](#attributes)
- 5. [Type Names](#type-names)
- 6. [Proxy Objects](#proxy-objects)
- 7. [Streams](#streams)
+    3. [AddStream](#addstream)
+    4. [RemoveStream](#removestream)
+ 5. [Streams](#streams)
+ 6. [Service Description Message](#service-description-message)
+    * [Services](#services)
+    * [Procedures](#procedures)
+    * [Classes](#classes)
+    * [Enumerations](#enumerations)
+    * [Attributes](#attributes)
+    * [Type Names](#type-names)
+    * [Proxy Objects](#proxy-objects)
 
 ### Establishing a connection
 
@@ -240,7 +243,7 @@ TODO
 
 ### KRPC Service
 
-The server provides a service called 'KRPC' containing procedures that can be used to retrieve information about the server.
+The server provides a service called 'KRPC' containing procedures that are used to retrieve information about the server and add/remove streams.
 
 #### GetStatus
 
@@ -256,7 +259,7 @@ The field `version` is the version string of the server.
 
 #### GetServices
 
-The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and procedures provided by the server. It also provides additional type information about each procedure, in the form of [attributes](#attributes). The format of the message is:
+The `GetServices` procedure returns a Protocol Buffer message containing information about all of the services and procedures provided by the server. It also provides type information about each procedure, in the form of [attributes](#attributes). The format of the message is:
 
 ```protobuf
 message Services {
@@ -264,11 +267,23 @@ message Services {
 }
 ```
 
-This contains a single field, which is a list of `Service` messages with information about each service provided by the server.
+This contains a single field, which is a list of `Service` messages with information about each service provided by the server. The content of these `Service` messages are [documented below](#service-description-message).
 
-##### Services
+#### AddStream
 
-Details about a service are given by a `Service` message, with the format:
+The `AddStream` procedure adds a stream to the server.
+
+TODO
+
+#### RemoveStream
+
+The `RemoveStream` procedure removes a stream from the server.
+
+TODO
+
+### Service Message Description
+
+The [`GetServices`](#getservices) procedure returns information about all of the services provided by the server. Details about a service are given by a `Service` message, with the format:
 
 ```protobuf
 message Service {
@@ -287,7 +302,7 @@ The fields are:
 
 > Note: See the [Service API documentation](https://github.com/djungelorm/krpc/wiki/Service-API) for more details about `KRPCClass` and `KRPCEnum`.
 
-##### Procedures
+#### Procedures
 
 Details about a procedure are given by a `Procedure` message, with the format:
 
@@ -315,7 +330,7 @@ The fields are:
  * `return_type` - the [return type](#type-names) of the procedure.
  * `attributes` - the procedure's [attributes](#attributes).
 
-##### Classes
+#### Classes
 
 Details about each `KRPCClass` are specified in a `Class` message, with the format:
 
@@ -328,7 +343,7 @@ message Class {
 The fields are:
  * `name` - the name of the class.
 
-##### Enumerations
+#### Enumerations
 
 Details about each `KRPCEnum` are specified in an `Enumeration` message, with the format:
 
@@ -350,7 +365,7 @@ The fields are:
    * `name` - the name associated with the value for the enumeration.
    * `value` - the possible value for the enumeration as a 32-bit integer.
 
-##### Attributes
+#### Attributes
 
 Additional type information about a procedure is encoded as a list of attributes, and included in the `Procedure` message. For example, if the procedure implements a method for a class (see [proxy objects](#proxy-objects)) this fact will be specified in the attributes.
 
@@ -379,7 +394,7 @@ The following attributes specify more details about the return and parameter typ
  * `ParameterType(parameter-position).type-name`  
    Specifies the actual [parameter type](#type-names) of the procedure, if it differs to the type of the corresponding parameter specified in the `Parameter` message. For example, this is used with [proxy objects](#proxy-objects).
 
-### Type Names
+#### Type Names
 
 The `GetServices` procedure returns type information about parameters and return values as strings. Type names can be any of the following:
 
@@ -388,7 +403,7 @@ The `GetServices` procedure returns type information about parameters and return
  * A Protocol Buffer message type, in the format `ServiceName.MessageName`.
  * A Protocol Buffer enumeration type, in the format `ServiceName.EnumerationName`.
 
-### Proxy Objects
+#### Proxy Objects
 
 kRPC allows procedures to create objects on the server, and pass handles to them to the client. This allows the client to create a 'proxy' object for the actual object, whose methods and properties make remote procedure calls to the server. Handles to objects on the server are encoded using unique integer identifiers, with type `uint64`.
 
