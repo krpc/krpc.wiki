@@ -13,7 +13,7 @@ Performing this communication manually requires a lot of boilerplate code, there
 
 ### Quick Start Guide
 
-1. [Download the server plugin](https://github.com/djungelorm/krpc/releases), extract it and copy the GameData folder to your KSP installation.
+1. [Download the server plugin](https://kerbalstuff.com/mod/636/kRPC:%20Remote%20Procedure%20Call%20Server), extract it and copy the GameData folder to your KSP installation.
 
 2. Install the python client using pip, by running the following command:
 
