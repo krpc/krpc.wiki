@@ -273,7 +273,7 @@ A type can only be used as a parameter or return type if kRPC knows how to seria
  * Collections of serializable types:
    * `System.Collections.Generic.IList<T>` where `T` is a serializable type
    * `System.Collections.Generic.IDictionary<K,V>` where `K` is one of `int`, `long`, `uint`, `ulong`, `bool` or `string` and `V` is a serializable type
-   * `System.Collections.HashSet<K>` where `K` is a serializable type
+   * `System.Collections.HashSet<V>` where `V` is a serializable type
  * Return types can be `void`
 
 ### Further Examples
