@@ -684,12 +684,22 @@ Represents the situation that a vessel is in.
  * splashed
  * sub_orbital
 
-### Vector Types
+### Vectors
 
-3D vectors are represented using tuples. For example, in python:
+3D vectors are represented as a 3-tuple. For example, in python:
 
 ```python
 import krpc
 p = krpc.space_center.active_vessel.flight().prograde
 print p[0], p[1], p[2]
+```
+
+#### Quaternions
+
+Quaternions are encoded as a 4-tuple containing the quaternion's x, y, z and w components. For example, in python:
+
+```python
+import krpc
+p = krpc.space_center.active_vessel.flight().rotation
+print p[0], p[1], p[2], p[3]
 ```
