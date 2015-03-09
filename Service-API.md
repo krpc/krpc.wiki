@@ -1,4 +1,4 @@
-Third party mods can add functionality to kRPC using the _Service API_. This is done by adding C# attributes (defined `KRPC.Service.Attributes`) to your own C# classes, methods and properties to make them visible through the server. When the kRPC server starts, it scans all loaded assemblies looking for classes, methods and properties with these attributes.
+Third party mods can add functionality to kRPC using the _Service API_. This is done by adding C# attributes (defined in `KRPC.Service.Attributes`) to your own C# classes, methods and properties to make them visible through the server. When the kRPC server starts, it scans all loaded assemblies looking for classes, methods and properties with these attributes.
 
  1. [Introductory Example](#introductory-example)
  2. [Attributes](#attributes)
