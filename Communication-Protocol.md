@@ -405,7 +405,7 @@ The `GetServices` procedure returns type information about parameters and return
 
 #### Proxy Objects
 
-kRPC allows procedures to create objects on the server, and pass handles to them to the client. This allows the client to create a 'proxy' object for the actual object, whose methods and properties make remote procedure calls to the server. Handles to objects on the server are encoded using unique integer identifiers, with type `uint64`.
+kRPC allows procedures to create objects on the server, and passes unique identifiers for them to the client. This allows the client to create a 'proxy' object for the actual object, whose methods and properties make remote procedure calls to the server. Handles to objects on the server are encoded using unique integer identifiers, with type `uint64`.
 
 When a procedure returns a proxy object, the procedure will have the attribute `ReturnType.Class(ClassName)` where `ClassName` is the name of the class.
 
