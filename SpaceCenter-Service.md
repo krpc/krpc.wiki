@@ -13,10 +13,10 @@ The SpaceCenter service provides functionality to interact with vessels in Kerba
  * [Resources Objects](#resources-objects)
  * [Celestial Body Objects](#celestial-body-objects)
  * [Auto-Pilot Objects](#auto-pilot-objects)
+ * [Reference Frame Objects](#reference-frame-objects)
  * [Enumeration Types](#enumeration-types)
   * [VesselType](#vesseltype)
   * [VesselSituation](#vesselsituation)
-  * [ReferenceFrame](#referenceframe)
  * [Vector Types](#vector-types)
 
 ### SpaceCenter Service
@@ -42,6 +42,19 @@ The SpaceCenter service provides functionality to interact with vessels in Kerba
 
  * _void_ space_center.**warp_to** (_double_ ut, _double_ max_rate = 100000)  
    Warps to the given universal time in seconds. Uses regular or physical time warp depending on the vessel's situtation. When using physical time warp, warps at at most 2x.
+
+ * _[Vector](#vectors)_ SpaceCenter.**transform_position** (_[Vector](#geometry-types)_ position, _[ReferenceFrame](#reference-frame-objects)_ from, _[ReferenceFrame](#reference-frame-objects)_ to)  
+   Converts a position in reference frame _from_ to the corresponding position in reference frame _to_.
+
+ * _[Vector](#vectors)_ SpaceCenter.**transform_direction** (_[Vector](#vectors)_ direction, _[ReferenceFrame](#reference-frame-objects)_ from, _[ReferenceFrame](#reference-frame-objects)_ to)  
+   Converts a direction in reference frame _from_ to the corresponding direction in reference frame _to_.
+
+ * _[Quaternion](#quaternions)_ SpaceCenter.**transform_rotation** (_[Quaternion](#vectors)_ rotation, _[ReferenceFrame](#reference-frame-objects)_ from, _[ReferenceFrame](#reference-frame-objects)_ to)  
+   Converts a rotation in reference frame _from_ to the corresponding rotation in reference frame _to_.
+
+ * _[Vector](#vectors)_ SpaceCenter.**transform_velocity** (_Vector_ position, _Vector_ velocity, _[ReferenceFrame](#reference-frame-objects)_ from, _[ReferenceFrame](#reference-frame-objects)_ to)  
+   Converts a velocity at the given position in reference frame _from_ to the corresponding velocity in reference frame _to_.
+   > Note: The position is required to take into account the angular velocity of the reference frames.
 
 #### Examples
 
@@ -101,10 +114,68 @@ A _Vessel_ object is used to interact with a vessel in KSP. This includes gettin
  * _[AutoPilot](#auto-pilot-objects)_ Vessel.**auto_pilot**  
    Gets an _[AutoPilot](#auto-pilot-objects)_ object, used to control the vessel via high-level auto-pilot commands.
 
+ * _double_ Vessel.**mass**  
+   Returns the total mass of the vessel (including resources) in kg.
+
+ * _double_ Vessel.**dry_mass**  
+   Returns the total mass of the vessel (excluding resources) in kg.
+
+ * _double_ Vessel.**thrust**  
+   Returns the total thrust of all active engines combined in Newtons. Assumes the engines point in the same direction.
+
+ * _double_ Vessel.**specific_impulse**  
+   Returns the combined specific impulse of all active engines in seconds.
+
+ * _double_ Vessel.**cross_sectional_area**  
+   Returns the cross sectional area of the vessel in m^3.
+   > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
+
+ * _double_ Vessel.**drag_coefficient**  
+   Returns the drag coefficient for the vessel. This is a dimensionless quantity.
+   > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
+
+ * _[ReferenceFrame](#reference-frame-objects)_ Vessel.**reference_frame**  
+   Gets the reference frame that is fixed relative to this vessel.
+   The origin is at the center of mass of the vessel.
+   The y-axis points in the direction the vessel is pointing.
+   The x-axis and z-axis point in perpendicular directions out to the side of the vessel.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ Vessel.**non_rotating_reference_frame**  
+   Gets the reference frame whose
+   origin is at the center of mass of the vessel,
+   and whose axes point in an arbitrary but fixed direction.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ Vessel.**orbital_reference_frame**  
+   Gets the reference frame relative to the orbit of this vessel.
+   The origin is at the center of mass of the vessel.
+   The x-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
+   The y-axis points to the north pole of the body being orbited.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ Vessel.**surface_reference_frame**  
+   Gets the reference frame relative to the surface of the body being orbited by this vessel.
+   The origin is at the center of mass of the vessel.
+   The x-axis points normal to the body being orbited (from the center of the body towards the center of mass of the vessel).
+   The y-axis points to the north pole of the body being orbited.
+
+ * _[Vector](#vectors)_ Vessel.**position** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the position of the center of mass of the vessel in the given reference frame.
+
+ * _[Vector](#vectors)_ Vessel.**velocity** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the velocity of the vessel in the given reference frame.
+
+ * _[Quaternion](#quaternions)_ Vessel.**rotation** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the rotation of the vessel, as a quaternion, in the given reference frame.
+
+ * _[Vector](#vectors)_ Vessel.**direction** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the direction in which the vessel is pointing, as a unit vector, in the given reference frame.
+
+ * _[Vector](#vectors)_ Vessel.**angular_velocity** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the angular velocity of the vessel in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
+
 #### Methods
 
- * _[Flight](#flight-objects)_ Vessel.**flight** (_[ReferenceFrame](#referenceframe)_ reference_frame = _[ReferenceFrame](#referenceframe)_.Orbital)  
-   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the orbital reference frame.
+ * _[Flight](#flight-objects)_ Vessel.**flight** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame = _[Vessel](#vessel-objects)_.Orbital)  
+   Gets a _[Flight](#flight-objects)_ object used to get flight telemetry, in the specified reference frame. By default, uses the current vessel's orbital reference frame.
 
 ### Flight Objects
 
@@ -119,13 +190,13 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
  * _double_ Flight.**g_force**  
    Get the current G force acting on the vessel in m/s^2.
 
- * _double_ Flight.**true_altitude**  
+ * _double_ Flight.**mean_altitude**  
    Gets the altitude above sea level in meters.
 
- * _double_ Flight.**absolute_altitude**  
+ * _double_ Flight.**surface_altitude**  
    Gets the altitude above the surface of the body or sea level (whichever is closer) in meters.
 
- * _double_ Flight.**surface_altitude**  
+ * _double_ Flight.**bedrock_altitude**  
    Gets the altitude above the surface of the body in meters. When over water, this is the altitude above the sea floor.
 
  * _double_ Flight.**elevation**  
@@ -146,24 +217,24 @@ The information returned by a _Flight_ object is relative to a chosen 'reference
  * [_Geometry.Vector3_](#vector-types) Flight.**center_of_mass**  
    Gets the position of the center of mass of the vessel.
 
+ * _double_ Flight.**drag**  
+   The aerodynamic drag currently acting on the vessel in kg m/s^2.
+   > Note: This is calculated using [KSP's basic aerodynamic model](http://wiki.kerbalspaceprogram.com/wiki/Atmosphere).
+
  * [_Geometry.Vector3_](#vector-types) Flight.**direction**  
-   Gets a unit vector indicating the direction that the vessel is pointing in.
+   Gets a unit vector indicating the direction that the vessel is pointing in, in the current reference frame.
 
- * [_Geometry.Vector3_](#vector-types) Flight.**up_direction**  
-   Gets a unit vector indicating the up direction. This depends on the reference frame for the _Flight_ object. For example, in the orbital reference frame, this is a vector pointing from the center of the body being orbited to the center of mass of vessel. In the surface reference frame, this is a vector perpendicular to the surface of the body underneath the vessel.
-
- * [_Geometry.Vector3_](#vector-types) Flight.**north_direction**  
-   Gets a unit vector indicating the direction towards north, in the current
-   reference frame. This is perpendicular to Flight.**up_direction**.
+ * _[Quaternion](#quaternions)_ Flight.**rotation**  
+   Returns the rotation of the vessel, as a quaternion, in the current reference frame.
 
  * _double_ Flight.**pitch**  
-   Gets the pitch angle of the vessel in degrees, between -90&deg; and +90&deg; relative to the horizon.
+   Gets the pitch angle of the vessel in degrees, between -90&deg; and +90&deg; relative to the horizon in the current reference frame.
 
  * _double_ Flight.**heading**  
-   Gets the heading angle of the vessel in degrees, between 0&deg; and 360&deg; relative to the north direction.
+   Gets the heading angle of the vessel in degrees, between 0&deg; and 360&deg; relative to the north direction in the current reference frame.
 
  * _double_ Flight.**roll**  
-   Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg; relative to the horizon.
+   Gets the roll angle of the vessel in degrees, between -180&deg; and +180&deg; relative to the horizon in the current reference frame.
 
  * [_Geometry.Vector3_](#vector-types) Flight.**prograde**  
    Gets a unit vector pointing in the prograde direction (direction of motion).
@@ -225,9 +296,6 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
  * _double_ Orbit.**semi_major_axis**  
    Gets the semi-major axis of the orbit in meters from the center of the body being orbited.
 
- * _double_ Orbit.**semi_major_axis_altitude**  
-   Gets the semi-major axis of the orbit in meters above sea level of the body.
-
  * _double_ Orbit.**radius**  
    Gets the current radius of the orbit in meters. This is the distance between the object in orbit, and the center of the body around which it is orbiting. This value will change over time if the orbit is eliptical.
 
@@ -247,19 +315,46 @@ An _Orbit_ object encapsulate all of the information that describes the orbit of
    Gets the [eccentricity](http://en.wikipedia.org/wiki/Orbital_eccentricity) of the orbit.
 
  * _double_ Orbit.**inclination**  
-   Gets the [inclination](http://en.wikipedia.org/wiki/Orbital_inclination) of the orbit in degrees.
+   Gets the [inclination](http://en.wikipedia.org/wiki/Orbital_inclination) of the orbit in radians.
 
  * _double_ Orbit.**longitude_of_ascending_node**  
-   Gets the [longitude of ascending node](http://en.wikipedia.org/wiki/Longitude_of_the_ascending_node) in degrees.
+   Gets the [longitude of ascending node](http://en.wikipedia.org/wiki/Longitude_of_the_ascending_node) in radians.
 
  * _double_ Orbit.**argument_of_periapsis**  
-   Gets the [argument of periapsis](http://en.wikipedia.org/wiki/Argument_of_periapsis) in degrees.
+   Gets the [argument of periapsis](http://en.wikipedia.org/wiki/Argument_of_periapsis) in radians.
+
+ * _Orbit_ Orbit.**next_orbit**  
+   If the object is going to change sphere of influence in the future, returns the new orbit after the change. Otherwise returns null.
+
+ * _double_ Orbit.**semi_minor_axis**  
+   Gets the semi-minor axis of the orbit in meters from the center of the body being orbited.
+
+ * _double_ Orbit.**period**  
+   Gets the orbital period in seconds.
+
+ * _double_ Orbit.**mean_anomaly**  
+   Gets the [mean anomaly](http://en.wikipedia.org/wiki/Mean_anomaly).
+
+ * _double_ Orbit.**eccentric_anomaly**  
+   Gets the [eccentric anomaly](http://en.wikipedia.org/wiki/Eccentric_anomaly).
 
  * _double_ Orbit.**mean_anomaly_at_epoch**  
    Gets the [mean anomaly at epoch](http://en.wikipedia.org/wiki/Mean_anomaly).
 
- * _Orbit_ Orbit.**next_orbit**  
-   If the object is going to change sphere of influence in the future, returns the new orbit after the change. Otherwise returns null.
+ * _double_ Orbit.**epoch**  
+   Gets the time since the epoch (the point at which the [mean anomaly at epoch was measured](http://en.wikipedia.org/wiki/Mean_anomaly)).
+
+ * _[Vector](#vectors)_ Orbit.**reference_plane_normal**  
+   Gets the normal to the reference plane from which the orbits inclination is measured.
+
+ * _[Vector](#vectors)_ Orbit.**reference_plane_direction**  
+   Gets the direction in the reference plane from which the orbits longitude of ascending node is measured.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ Orbit.**reference_frame**  
+   Gets the reference frame relative to this orbit.
+   The origin is at the position of the object in orbit.
+   The x-axis points in the north direction of the body being orbited.
+   The y-axis points normal to the body being orbited (from the center of the body to the object in orbit).
 
 ### Control Objects
 
@@ -309,6 +404,9 @@ A _Control_ object is used to manipulate the controls of a vessel. This includes
  * _int_ Control.**current_stage**  
    The current stage of the vessel. Corresponds to the stage number in the in-game UI.
 
+ * _List(Node)_ Control.**nodes**  
+   Returns a list of all existing maneuver nodes, ordered by time from first to last.
+
 #### Methods
 
  * _void_ Control.**activate_next_stage** ()  
@@ -344,11 +442,11 @@ Represents a maneuver node. Can be created using [Control](#control-objects).**a
  * _double_ Node.**radial**  
    Gets/sets the magnitude of the delta-v in the radial direction.
 
- * _Geometry.Vector3_ Node.**vector**  
-   Gets the burn vector for the maneuver, in the maneuver reference frame. The magnitude of the vector is the delta-v in meters per second. The direction of the vector is the direction of the burn.
-
  * _double_ Node.**delta_v**  
-   Gets/sets the delta-v of the maneuver in meters per second.
+   Gets/sets the delta-v of the maneuver in meters per second. Does not change when the vessel modifies it's orbit.
+
+ * _double_ Node.**remaining_delta_v**  
+   Gets the remaining delta-v of the maneuver in meters per second. Changes to track modifications to the vessel's orbit.
 
  * _double_ Node.**ut**  
    Gets/sets the universal time at which the maneuver will occur.
@@ -359,10 +457,25 @@ Represents a maneuver node. Can be created using [Control](#control-objects).**a
  * _[Orbit](#orbit-objects)_ Node.**orbit**  
    Gets the orbit that would result from executing the maneuver node.
 
+ * _[ReferenceFrame](#reference-frame-objects)_ Node.**reference_frame**  
+   Gets the reference frame that is fixed relative to this maneuver node.
+   The origin is at the position of the maneuver node.
+   The y-axis points in the orbit normal direction along the original orbit.
+   The z-axis points in the orbit prograde direction along the original orbit.
+
 #### Procedures
 
  * _void_ Node.**remove** ()  
    Removes the node from the game.
+
+ * _[Vector](#vectors)_ Node.**position** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the position of the maneuver node in the given reference frame.
+
+ * _[Vector](#vectors)_ Node.**direction** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the direction of the maneuver node burn in the given reference frame.
+
+ * _[Vector](#vectors)_ Node.**burn_vector** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns a vector in the specified direction, in the direction of the maneuver node burn with a magnitude equal to the delta-v of the maneuver node burn.
 
 ### Resources Objects
 
@@ -437,6 +550,9 @@ Represents a celestial body. Used to get things like the equatorial radius, orbi
  * _double_ CelestialBody.**rotational_period**  
    Gets the rotational period of the body in seconds.
 
+ * _double_ CelestialBody.**rotational_speed**  
+   Returns the rotational speed of the body in radians per second.
+
  * _double_ CelestialBody.**equatorial_radius**  
    Gets the equatorial radius of the body in meters.
 
@@ -458,17 +574,66 @@ Represents a celestial body. Used to get things like the equatorial radius, orbi
  * _double_ CelestialBody.**atmosphere_max_altitude**  
    Gets the maximum altitude of the atmosphere in meters.
 
+ * _double_ CelestialBody.**atmopshere_density**  
+   Returns the density of the atmosphere at mean sea level in kg/m^3.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ CelestialBody.**reference_frame**  
+   Gets the reference frame that is fixed relative to this body.
+   The origin is at the center of the body.
+   The y-axis points from the center of the body towards the north pole.
+   The x-axis points from the center of the body towards the intersection of the prime meridian and equator (the position at 0 degrees longitude, 0 degrees latitude).
+
+ * _[ReferenceFrame](#reference-frame-objects)_ CelestialBody.**non_rotating_reference_frame**  
+   Gets the reference frame whose
+   origin is at the center of the body,
+   and whose axes point in an arbitrary but fixed direction.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ CelestialBody.**orbital_reference_frame**  
+   Gets the reference frame relative to the orbit of this body.
+   The origin is at the center of the body.
+   The x-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
+   The y-axis points towards the north pole of the body being orbited.
+
+ * _[ReferenceFrame](#reference-frame-objects)_ CelestialBody.**surface_reference_frame**  
+   Gets the reference frame relative to the surface of the body being orbited by this vessel.
+   The origin is at the center of the body.
+   The x-axis points normal to the body being orbited (from the center of the body being orbited towards the center of this body).
+   The y-axis points towards the north pole of the body being orbited.
+
+#### Methods
+
+ * _double_ CelestialBody.**atmopshere_pressure_at** (_double_ altitude)  
+   Returns the atmospheric pressure in Pascals at the given altitude above mean sea level in meters.
+
+ * _double_ CelestialBody.**atmopshere_density_at** (_double_ altitude)  
+   Returns the density of the atmosphere in kg/m^3 at the given altitude above mean sea level in meters.
+
+ * _[Vector](#vectors)_ CelestialBody.**position** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the position of the center of the body in the given reference frame.
+
+ * _[Vector](#vectors)_ CelestialBody.**velocity** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the velocity of the body in the given reference frame.
+
+ * _[Quaternion](#quaternions)_ CelestialBody.**rotation** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the rotation of the body, as a quaternion, in the given reference frame.
+
+ * _[Vector](#vectors)_ CelestialBody.**direction** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the direction in which the north pole of the celestial body is pointing, as a unit vector, in the given reference frame.
+
+ * _[Vector](#vectors)_ CelestialBody.**angular_velocity** (_[ReferenceFrame](#reference-frame-objects)_ reference_frame)  
+   Returns the angular velocity of the body in the given reference frame. The magnitude of the vector is the rotational speed in radians per second, and the direction of the vector indicates the axis of rotation.
+
 ### Auto-Pilot Objects
 
 These objects provide high-level auto-pilot utilities for a given vessel.
 
 #### Methods
 
- * _void_ AutoPilot.**set_rotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ reference_frame = _[ReferenceFrame](#referenceframe)_.orbital)  
-   Points the vessels Vessel.**up_direction** in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
+ * _void_ AutoPilot.**set_rotation** (_double_ pitch, _double_ heading, _double_ roll = NaN, _[ReferenceFrame](#reference-frame-objects)_ reference_frame = _[Vessel](#vessel)_.**orbital_reference_frame**)  
+   Points the vessels Vessel.**up_direction** in the direction of the given pitch and heading angles, and holds it there. Optionally sets the roll angle of the vessel. By default the pitch and heading angle are treated as being in the current vessel's orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
 
- * _void_ AutoPilot.**set_direction** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#referenceframe)_ reference_frame = _[ReferenceFrame](#referenceframe)_.orbital)  
-   Points the vessels Vessel.**up_direction** along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
+ * _void_ AutoPilot.**set_direction** (_[Geometry.Vector3](#vector-types)_ direction, _double_ roll = NaN, _[ReferenceFrame](#reference-frame-objects)_ reference_frame = _[Vessel](#vessel)_.**orbital_reference_frame**)  
+   Points the vessels Vessel.**up_direction** along the given vector, and holds it there. Optionally sets the roll angle of the vessel. By default the direction vector is treated as being in the current vessel's orbital reference frame. Disengaged when AutoPilot.**disengage** is called.
 
  * _void_ AutoPilot.**disengage** ()  
    Disengage a heading set using a previous call to AutoPilot.**set_rotation** or AutoPilot.**set_direction**.
@@ -477,6 +642,10 @@ These objects provide high-level auto-pilot utilities for a given vessel.
 
  * _double_ AutoPilot.**error**  
    Gets the error, in degrees, between the direction the ship has been asked to point in and the actual direction it is pointing in.
+
+### Reference Frame Objects
+
+These objects have no properties or methods.
 
 ### Enumeration Types
 
@@ -515,20 +684,12 @@ Represents the situation that a vessel is in.
  * splashed
  * sub_orbital
 
-#### ReferenceFrame
-
- * orbital
- * surface
- * target
- * maneuver
- * docking
-
 ### Vector Types
 
-3D vectors are represented using _Geometry.Vector3_ objects. The components of the vector can be accessed via the properties x, y and z. For example, in python:
+3D vectors are represented using tuples. For example, in python:
 
 ```python
 import krpc
 p = krpc.space_center.active_vessel.flight().prograde
-print p.x, p.y, p.z
+print p[0], p[1], p[2]
 ```
