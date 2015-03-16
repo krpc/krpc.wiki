@@ -60,6 +60,8 @@ The type to which this attribute is applied must satisfy the following criteria:
  * The name of the class (or the `Name` parameter) must be a valid [kRPC identifier](#identifiers).
  * The class must not be declared within another class that has the `KRPCService` attribute.
 
+Services can be configured to run in specific game scenes. By default, a service is available in all scenes. Scenes include the Space Center (when viewing the buildings at KSC), flight, the tracking station and the editor (VAB and SPH).
+
 ##### Examples
 
  * Declare a service called `EVA`:
@@ -74,6 +76,14 @@ The type to which this attribute is applied must satisfy the following criteria:
    ```cs
    [KRPCService (Name = "MyEVAService")]
    public static class EVA {
+       ...
+   }
+   ```
+
+ * Declare a serivce called `FlightTools` that is only available during the `Flight` game scene:
+   ```cs
+   [KRPCService (GameScene = GameScene.Flight)]
+   public static class FlightTools {
        ...
    }
    ```
