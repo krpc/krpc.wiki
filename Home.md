@@ -1,2 +1,3 @@
 Documentation: http://djungelorm.github.io/krpc/docs
-Forum development thread: http://forum.kerbalspaceprogram.com/threads/69313
+
+Forum thread: http://forum.kerbalspaceprogram.com/threads/69313
